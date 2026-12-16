@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visora · Hiểu bằng hình động</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#0B1120">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--line:#DCE3EE;--soft:#EEF3FB;--acc:#2563EB;--head:#0B1120;--ink:#334155;--mute:#64748B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1000px 500px at 80% -10%,#26326B,#0B1120 65%);color:#CBD5E1;padding:28px 0 56px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:22px}
+.brand img{width:40px;height:40px}
+.hero h1{color:#fff;font-size:clamp(32px,6vw,56px);line-height:1.1;letter-spacing:-.02em;margin:40px 0 12px;max-width:760px}
+.hero h1 span{background:linear-gradient(90deg,#A5B4FC,#F9A8D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;font-size:18px;margin:0}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;animation:float 12s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-26px 0 24px;position:relative}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 16px 0 46px;font:inherit;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.search svg{position:absolute;left:16px;top:16px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink);min-height:40px}
+.chips button.on{background:var(--head);color:#fff;border-color:var(--head)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:60px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,23,42,.12)}
+.thumb{height:150px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:56px}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb .em{position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.card h2{margin:0;font-size:19px;line-height:1.3;color:var(--head)}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+.meta span{font-size:12px;background:var(--soft);border-radius:999px;padding:2px 10px}
+.empty{color:var(--mute);padding:30px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="orb" style="width:280px;height:280px;background:#6366F1;right:8%;top:-60px"></div>
+  <div class="orb" style="width:200px;height:200px;background:#EC4899;right:30%;top:80px;animation-delay:-5s"></div>
+  <div class="wrap" style="position:relative">
+    <div class="brand"><img src="/favicon.svg" alt="">Visora</div>
+    <h1>Hiểu kiến thức bằng <span>hình động</span></h1>
+    <p>Thư viện các chủ đề khó được vẽ thành minh họa chuyển động: xem cho hiểu, đoán trước, rồi tự kiểm tra.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Tìm chủ đề, ví dụ: giấc ngủ, CAL, Sharpe…" aria-label="Tìm chủ đề"></label></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+let topics = [], cat = 'Tất cả';
+const wave = c => `<svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="150" fill="${c}" opacity=".12"/>
+  <path fill="${c}" opacity=".18"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M0 100 Q75 70 150 100 T300 100 V150 H0Z;M0 100 Q75 130 150 100 T300 100 V150 H0Z;M0 100 Q75 70 150 100 T300 100 V150 H0Z"/></path>
+  <path fill="${c}" opacity=".28"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M0 120 Q75 140 150 120 T300 120 V150 H0Z;M0 120 Q75 100 150 120 T300 120 V150 H0Z;M0 120 Q75 140 150 120 T300 120 V150 H0Z"/></path>
+  <circle r="4" fill="${c}"><animateMotion dur="7s" repeatCount="indefinite" path="M20 40 C 90 10, 200 70, 280 30"/></circle></svg>`;
+function render() {
+  const cats = ['Tất cả', ...new Set(topics.map(t => t.category))];
+  $('#chips').innerHTML = cats.map(c => `<button class="${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const nq = norm($('#q').value.trim());
+  const list = topics.filter(t => (cat === 'Tất cả' || t.category === cat) && (!nq || norm([t.title, t.summary, t.category, ...(t.tags || [])].join(' ')).includes(nq)));
+  $('#grid').innerHTML = list.length ? list.map(t => `<a class="card" href="${esc(t.path)}">
+    <div class="thumb">${wave(t.color || '#6366F1')}<span class="em">${esc(t.emoji || '✨')}</span></div>
+    <div class="body"><span class="cat" style="color:${esc(t.color)}">${esc(t.category)}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p>
+    <div class="meta">${t.parts ? `<span>${t.parts} phần</span>` : ''}${(t.tags || []).slice(0, 3).map(g => `<span>#${esc(g)}</span>`).join('')}</div></div></a>`).join('')
+    : '<p class="empty">Không có chủ đề nào khớp.</p>';
+}
+$('#chips').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; render(); } };
+$('#q').oninput = render;
+fetch('topics.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { topics = j; render(); }).catch(() => { $('#grid').innerHTML = '<p class="empty">Chưa tải được danh sách chủ đề.</p>'; });
+</script>
+</body>
+</html>

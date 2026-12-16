@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khoa học giấc ngủ · Visora</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#0B1120">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#F8FAFC;--card:#FFFFFF;--line:#DCE3EE;--soft:#EEF3FB;--acc:#2563EB;--pri:#172554;--head:#0B1120;--ink:#334155;--mute:#64748B;
+--night:#0B1120;--night2:#16223b;--moon:#FDE68A;
+--w:#F59E0B;--n1:#A5B4FC;--n2:#6366F1;--n3:#312E81;--rem:#EC4899;--teal:#14B8A6;--green:#22C55E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(24px,4.2vw,34px);letter-spacing:-.015em}
+h3{font-size:18px}
+p{margin:.5em 0}
+b,strong{color:var(--head)}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(4vw,18px)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,18px);background:rgba(11,17,32,.82);backdrop-filter:blur(10px);color:#E2E8F0;font-size:14px}
+.top a{color:#E2E8F0;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600}
+.top img{width:28px;height:28px}
+.toc{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{white-space:nowrap;padding:6px 10px;border-radius:999px;font-weight:500;color:#CBD5E1}
+.toc a:hover{background:rgba(255,255,255,.1)}
+@media(max-width:760px){.toc{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:radial-gradient(1200px 600px at 70% 10%,#1E2A55 0%,var(--night) 60%);color:#E2E8F0;overflow:hidden;padding:56px 0 40px}
+.hero h1{color:#fff;font-size:clamp(34px,6.5vw,60px);letter-spacing:-.025em;font-weight:800}
+.hero .lead{font-size:clamp(16px,2.2vw,19px);color:#CBD5E1;max-width:560px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}}
+.kick{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--moon);margin-bottom:10px}
+.stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.facts span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px}
+.facts b{color:#fff}
+.zz{animation:zz 4s ease-in infinite;opacity:0}
+.zz:nth-of-type(2){animation-delay:1.3s}.zz:nth-of-type(3){animation-delay:2.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(40px,-90px) scale(1.3)}}
+.breath{animation:breath 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
+.glow{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:.9}}
+
+/* ---------- sections ---------- */
+section.s{padding:64px 0;border-bottom:1px solid var(--line)}
+section.dark{background:var(--night);color:#CBD5E1;border-bottom:none}
+section.dark h2,section.dark h3,section.dark b{color:#fff}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+section.dark .num{background:var(--acc)}
+.intro{max-width:720px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+section.dark .card{background:var(--night2);border-color:#24324d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.two,.three{grid-template-columns:1fr}}
+.fig{margin-top:26px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+section.dark .cap{color:#8A97B0}
+svg{display:block;max-width:100%;height:auto}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:600;cursor:pointer;color:var(--head)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section.dark .btn{background:var(--night2);border-color:#2b3a5a;color:#E2E8F0}
+section.dark .btn.on{background:var(--acc);border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{border-left:4px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;font-size:15px}
+section.dark .note{background:#111A2E}
+.note.warn{border-color:var(--w)}
+
+/* stage cards */
+.stage{position:relative;overflow:hidden}
+.stage .bar{height:6px;border-radius:6px;margin-bottom:12px}
+.stage h3{display:flex;align-items:center;gap:8px}
+.stage ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+
+/* hypnogram */
+.hyp{background:var(--night);border-radius:20px;padding:18px 16px 12px;color:#CBD5E1}
+.hyp .now{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:8px}
+.hyp .clock{font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.hyp .st{font-weight:700}
+.hyp svg{touch-action:none;cursor:ew-resize}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* eeg */
+.eeg{background:#0F172A;border-radius:20px;padding:16px;color:#CBD5E1}
+.eeg canvas{width:100%;height:auto;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid #2b3a5a;background:#111A2E;color:#CBD5E1;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+.tabs button.on{color:#0B1120;border-color:transparent}
+.eegtxt{font-size:15px;margin-top:10px;min-height:3.2em}
+
+/* caffeine */
+.syn .rec{transition:fill .4s}
+.mol{transition:transform 1.2s cubic-bezier(.3,.9,.3,1),opacity .6s}
+.meter{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--n1),var(--n3));transition:width 1s}
+
+/* flip-flop */
+.seesaw{transition:transform 1.4s cubic-bezier(.5,0,.3,1);transform-origin:300px 170px;transform-box:view-box}
+
+/* light → melatonin */
+.flow-dash{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+
+/* tips */
+.tip{display:flex;gap:14px}
+.tip .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--soft)}
+.src{font-size:14px}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:700px){.sx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding-bottom:4px}.sx>svg,.sx>canvas{min-width:760px}.hyp svg{touch-action:pan-x}.swipe{display:block}}
+.src li{margin:4px 0}
+footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a href="/"><img src="/favicon.svg" alt="">← Visora</a>
+  <div class="toc">
+    <a href="#chu-ky">Chu kỳ</a><a href="#song-nao">Sóng não</a><a href="#ap-luc">Áp lực ngủ</a><a href="#cong-tac">Công tắc</a><a href="#nhip">Đồng hồ sinh học</a><a href="#rem">REM</a><a href="#don-dep">Dọn dẹp não</a><a href="#tri-nho">Trí nhớ</a><a href="#ap-dung">Áp dụng</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="wrap grid">
+    <div>
+      <span class="kick">Khoa học thần kinh về giấc ngủ</span>
+      <h1>Một đêm trong bộ não đang ngủ</h1>
+      <p class="lead">Ngủ không phải là “tắt máy”. Mỗi đêm, não chạy qua 4–6 chu kỳ, đổi hẳn kiểu sóng điện, đổi chất dẫn truyền, củng cố trí nhớ và điều chỉnh cảm xúc. Kéo xuống để xem từng phần chuyển động.</p>
+      <div class="facts">
+        <span>⏱ Chu kỳ <b>~90 phút</b></span>
+        <span>🔁 <b>4–6</b> chu kỳ/đêm</span>
+        <span>🌊 NREM <b>75–80%</b></span>
+        <span>💭 REM <b>20–25%</b></span>
+      </div>
+    </div>
+    <svg viewBox="0 0 420 360" role="img" aria-label="Người đang ngủ dưới trăng, bộ não phát sáng">
+      <defs>
+        <radialGradient id="mg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FEF3C7"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+      </defs>
+      <circle cx="330" cy="70" r="70" fill="url(#mg)" class="glow"/>
+      <circle cx="330" cy="70" r="30" fill="#FDE68A"/>
+      <circle cx="342" cy="62" r="26" fill="#1E2A55"/>
+      <!-- bed -->
+      <rect x="40" y="250" width="320" height="26" rx="10" fill="#24324d"/>
+      <rect x="40" y="276" width="14" height="40" rx="4" fill="#24324d"/><rect x="346" y="276" width="14" height="40" rx="4" fill="#24324d"/>
+      <rect x="54" y="222" width="80" height="34" rx="16" fill="#E2E8F0"/>
+      <!-- blanket body -->
+      <path class="breath" d="M120 252 C 140 205, 230 200, 340 220 L 350 252 Z" fill="#3B4FA8"/>
+      <!-- head -->
+      <circle cx="108" cy="222" r="24" fill="#F5D0B5"/>
+      <path d="M86 214 C 90 192, 128 190, 132 212 C 120 204, 100 204, 86 214Z" fill="#1F2937"/>
+      <path d="M100 226 q6 4 12 0" stroke="#7C4A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- brain bubble -->
+      <g transform="translate(150 70)">
+        <circle cx="70" cy="60" r="74" fill="url(#bg1)" opacity=".18" class="glow"/>
+        <path d="M20 70 C 8 40, 34 12, 62 16 C 76 0, 110 4, 118 26 C 142 30, 146 62, 128 78 C 130 100, 100 112, 82 102 C 66 116, 36 110, 34 92 C 18 92, 12 80, 20 70Z" fill="#C7D2FE" stroke="#A5B4FC" stroke-width="2"/>
+        <path d="M44 40 q14 10 6 26 M70 26 q-4 18 12 26 M100 34 q-10 16 4 30 M60 80 q12-10 26 0 M40 64 q14 0 18 14" stroke="#818CF8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M80 102 q4 16 -4 30" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- sparks -->
+        <circle r="4" fill="#FDE68A"><animateMotion dur="3s" repeatCount="indefinite" path="M30 70 C 50 30, 90 20, 120 50"/></circle>
+        <circle r="4" fill="#F9A8D4"><animateMotion dur="4s" begin="1s" repeatCount="indefinite" path="M120 70 C 100 100, 60 100, 40 60"/></circle>
+      </g>
+      <circle cx="140" cy="200" r="4" fill="#C7D2FE" opacity=".7"/><circle cx="152" cy="185" r="6" fill="#C7D2FE" opacity=".7"/>
+      <g font-weight="800" fill="#C7D2FE" font-family="Be Vietnam Pro">
+        <text class="zz" x="120" y="190" font-size="18">z</text><text class="zz" x="126" y="186" font-size="24">z</text><text class="zz" x="132" y="182" font-size="30">Z</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- ================= 1. Two kinds ================= -->
+<section class="s" id="hai-loai">
+  <div class="wrap">
+    <span class="num">1</span>
+    <h2>Hai “chế độ” ngủ khác hẳn nhau</h2>
+    <p class="intro">Từ thập niên 1950, các nhà khoa học chia giấc ngủ thành <b>NREM</b> (không chuyển động mắt nhanh, gồm 3 giai đoạn N1–N3) và <b>REM</b> (chuyển động mắt nhanh). Mỗi giai đoạn có kiểu sóng não, cử động mắt và độ căng cơ riêng.</p>
+    <div class="three fig">
+      <div class="card stage reveal"><div class="bar" style="background:var(--n1)"></div><h3>N1 · Lơ mơ</h3>
+        <ul><li>1–5 phút, cửa ngõ vào giấc ngủ</li><li>Sóng theta (4–7 Hz), mắt đảo chậm</li><li>Dễ giật mình tỉnh, có thể “hụt chân”</li></ul></div>
+      <div class="card stage reveal"><div class="bar" style="background:var(--n2)"></div><h3>N2 · Ngủ nông</h3>
+        <ul><li>Chiếm khoảng một nửa đêm ngủ</li><li>Có <b>thoi ngủ</b> (11–16 Hz) và <b>phức hợp K</b></li><li>Thoi ngủ giúp “đóng cổng” tiếng ồn và ghi nhớ</li></ul></div>
+      <div class="card stage reveal"><div class="bar" style="background:var(--n3)"></div><h3>N3 · Ngủ sâu</h3>
+        <ul><li>Sóng chậm delta (0,5–2 Hz), biên độ lớn</li><li>Rất khó đánh thức, tỉnh dậy thấy lừ đừ</li><li>Dồn nhiều ở <b>nửa đầu đêm</b></li></ul></div>
+    </div>
+    <div class="card stage reveal" style="margin-top:16px"><div class="bar" style="background:var(--rem)"></div><h3>REM · Ngủ mơ</h3>
+      <ul><li>Sóng não nhanh, gần giống lúc thức — nên còn gọi là “giấc ngủ nghịch lý”</li><li>Mắt đảo nhanh, nhưng cơ bắp gần như <b>tê liệt tạm thời</b> (trừ cơ hô hấp và cơ mắt) để ta không “diễn” giấc mơ</li><li>Giai đoạn REM <b>dài dần về sáng</b></li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 2. Hypnogram ================= -->
+<section class="s" id="chu-ky">
+  <div class="wrap">
+    <span class="num">2</span>
+    <h2>Bản đồ một đêm: biểu đồ giấc ngủ</h2>
+    <p class="intro">Đây là <b>hypnogram</b> — cách phòng thí nghiệm giấc ngủ vẽ lại một đêm. Đường càng xuống thấp là ngủ càng sâu. Kim chạy tự động; bạn có thể <b>chạm và kéo</b> trên biểu đồ để tua.</p>
+    <div class="hyp fig reveal">
+      <div class="now"><span class="clock" id="hClock">23:00</span><span class="st" id="hStage">Thức</span><span id="hDesc" style="font-size:15px"></span></div>
+      <div class="sx"><svg id="hyp" viewBox="0 0 960 300" aria-label="Biểu đồ giai đoạn ngủ trong 8 tiếng"></svg></div><p class="swipe" style="color:#8A97B0">Chạm để tua · vuốt ngang để xem cả đêm</p>
+      <div class="legend">
+        <span><i style="background:var(--w)"></i>Thức</span><span><i style="background:var(--rem)"></i>REM</span><span><i style="background:var(--n1)"></i>N1</span><span><i style="background:var(--n2)"></i>N2</span><span><i style="background:var(--n3)"></i>N3 ngủ sâu</span>
+        <span class="row" style="margin-left:auto"><button class="btn" id="hPlay" style="min-height:34px;padding:0 12px">⏸ Tạm dừng</button></span>
+      </div>
+    </div>
+    <div class="two fig">
+      <div class="note reveal"><b>Đầu đêm: ngủ sâu.</b> Hai chu kỳ đầu có nhiều N3 nhất — não ưu tiên “sửa chữa” khi áp lực ngủ còn cao.</div>
+      <div class="note reveal" style="border-color:var(--rem)"><b>Gần sáng: nhiều REM.</b> Nếu bạn cắt bớt 2 tiếng cuối đêm, phần mất đi chủ yếu là REM.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. EEG ================= -->
+<section class="s dark" id="song-nao">
+  <div class="wrap">
+    <span class="num">3</span>
+    <h2>Nghe trộm não: 3 tín hiệu trong phòng đo giấc ngủ</h2>
+    <p class="intro">Phép đo đa ký giấc ngủ (polysomnography) ghi cùng lúc <b>sóng não (EEG)</b>, <b>cử động mắt (EOG)</b> và <b>độ căng cơ (EMG)</b>. Chọn từng giai đoạn để xem tín hiệu thay đổi thế nào.</p>
+    <div class="eeg fig reveal">
+      <div class="tabs" id="eegTabs"></div>
+      <div class="sx"><canvas id="eeg" width="1000" height="240"></canvas></div>
+      <div class="eegtxt" id="eegTxt"></div>
+    </div>
+    <p class="cap">Tín hiệu được mô phỏng theo đặc điểm điển hình của từng giai đoạn, không phải bản ghi thật.</p>
+  </div>
+</section>
+
+<!-- ================= 4. Two-process ================= -->
+<section class="s" id="ap-luc">
+  <div class="wrap">
+    <span class="num">4</span>
+    <h2>Vì sao ta buồn ngủ? Mô hình hai quá trình</h2>
+    <p class="intro">Năm 1982, Alexander Borbély đề xuất: buồn ngủ là kết quả của hai lực. <b style="color:#4F46E5">Quá trình S</b> — áp lực ngủ tăng dần mỗi giờ thức và xả ra khi ngủ. <b style="color:#D97706">Quá trình C</b> — đồng hồ sinh học 24 giờ đẩy ta tỉnh táo vào ban ngày. Khoảng cách giữa hai đường càng lớn, ta càng buồn ngủ.</p>
+    <div class="card fig reveal">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><b id="pClock" style="font-size:22px;font-variant-numeric:tabular-nums">07:00</b><span id="pState" class="pill" style="background:#FEF3C7;color:#92400E">Đang thức</span></div>
+      <div class="sx"><svg id="proc" viewBox="0 0 960 320" aria-label="Mô hình hai quá trình điều hòa giấc ngủ trong 48 giờ"></svg></div><p class="swipe">↔ Vuốt ngang để xem toàn bộ hình</p>
+      <div class="legend" style="margin-top:4px"><span><i style="background:#4F46E5"></i>S · áp lực ngủ (adenosine)</span><span><i style="background:#D97706"></i>C · tín hiệu tỉnh táo (đồng hồ sinh học)</span><span><i style="background:#C7D2FE"></i>khoảng cách = mức buồn ngủ</span></div>
+      <div style="margin-top:10px"><div class="row" style="justify-content:space-between;font-size:14px"><span>Áp lực ngủ cảm nhận</span><b id="pPct">0%</b></div><div class="meter"><i id="pBar"></i></div></div>
+    </div>
+    <div class="two fig">
+      <div class="card reveal"><h3>🧪 Adenosine — “đồng hồ cát” hóa học</h3><p>Não đốt năng lượng (ATP) cả ngày, để lại <b>adenosine</b>. Chất này tích dần, gắn vào thụ thể trên tế bào thần kinh vùng thức tỉnh và làm chúng chậm lại → ta thấy nặng mí. Ngủ giúp dọn adenosine đi.</p></div>
+      <div class="card reveal"><h3>🌀 Cú “sụp” buổi chiều</h3><p>Khoảng 13–15 giờ, tín hiệu tỉnh táo của đồng hồ sinh học hơi chững lại trong khi áp lực ngủ đã cao → buồn ngủ sau bữa trưa không hẳn chỉ do ăn no.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. Caffeine ================= -->
+<section class="s" id="ca-phe">
+  <div class="wrap">
+    <span class="num">5</span>
+    <h2>Cà phê “lừa” não như thế nào</h2>
+    <p class="intro">Phân tử caffeine có hình dạng gần giống adenosine, nên chiếm chỗ trên thụ thể mà <b>không kích hoạt</b> nó. Adenosine vẫn còn đó, chỉ là não không “nghe” được. Bấm nút để xem.</p>
+    <div class="card fig reveal">
+      <div class="row" style="margin-bottom:10px"><button class="btn on" id="cNo">Không cà phê</button><button class="btn" id="cYes">☕ Uống cà phê</button></div>
+      <div class="sx"><svg class="syn" id="syn" viewBox="0 0 960 300" aria-label="Thụ thể adenosine và caffeine"></svg></div>
+      <p id="cTxt" style="margin-top:8px"></p>
+    </div>
+    <div class="note fig reveal warn"><b>Thời gian bán thải của caffeine khoảng 5 tiếng</b> (dao động rộng, từ 2 đến hơn 8 tiếng tùy người). Một ly lúc 15 giờ thì khoảng 20 giờ vẫn còn chừng một nửa trong máu. Khi caffeine hết, lượng adenosine dồn lại ập đến cùng lúc — đó là cảm giác “sập nguồn”.</div>
+  </div>
+</section>
+
+<!-- ================= 6. Flip-flop ================= -->
+<section class="s dark" id="cong-tac">
+  <div class="wrap">
+    <span class="num">6</span>
+    <h2>Công tắc bập bênh giữa thức và ngủ</h2>
+    <p class="intro">Trong vùng dưới đồi có nhóm tế bào <b>VLPO</b> tiết GABA, ức chế các trung tâm giữ ta tỉnh táo (noradrenaline, histamine, serotonin, acetylcholine). Hai bên ức chế lẫn nhau như cái bập bênh: một bên thắng thì bên kia tắt — nên ta chuyển trạng thái <b>nhanh và dứt khoát</b>, không lưng chừng. <b>Orexin</b> đóng vai trò cái chốt giữ công tắc ổn định.</p>
+    <div class="card fig reveal">
+      <svg viewBox="0 0 600 260" aria-label="Công tắc bập bênh thức-ngủ">
+        <polygon points="300,170 270,230 330,230" fill="#334155"/>
+        <g class="seesaw" id="seesaw">
+          <rect x="70" y="160" width="460" height="14" rx="7" fill="#64748B"/>
+          <g id="sWake"><rect x="70" y="80" width="160" height="80" rx="16" fill="#F59E0B"/>
+            <text x="150" y="112" text-anchor="middle" fill="#0B1120" font-weight="800" font-size="18">HỆ THỨC TỈNH</text>
+            <text x="150" y="136" text-anchor="middle" fill="#0B1120" font-size="12">noradrenaline · histamine</text><text x="150" y="152" text-anchor="middle" fill="#0B1120" font-size="12">serotonin · acetylcholine</text></g>
+          <g><rect x="370" y="80" width="160" height="80" rx="16" fill="#6366F1"/>
+            <text x="450" y="114" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">VLPO</text>
+            <text x="450" y="138" text-anchor="middle" fill="#E0E7FF" font-size="13">GABA · galanin</text></g>
+          <circle cx="300" cy="167" r="12" fill="#14B8A6"/><text x="300" y="150" text-anchor="middle" fill="#5EEAD4" font-size="13" font-weight="700">orexin</text>
+        </g>
+        <text id="sLabel" x="300" y="40" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">☀️ THỨC</text>
+      </svg>
+      <p class="cap" style="text-align:center">Bập bênh tự đổi bên sau vài giây. Áp lực adenosine và tín hiệu đồng hồ sinh học là “sức nặng” đẩy nó nghiêng.</p>
+    </div>
+    <div class="note fig reveal"><b>Khi thiếu orexin</b>, công tắc trở nên lỏng lẻo: người bệnh chứng ngủ rũ (narcolepsy) có thể rơi vào giấc ngủ, thậm chí vào thẳng REM, giữa ban ngày.</div>
+  </div>
+</section>
+
+<!-- ================= 7. Circadian ================= -->
+<section class="s" id="nhip">
+  <div class="wrap">
+    <span class="num">7</span>
+    <h2>Ánh sáng lên dây cót đồng hồ sinh học</h2>
+    <p class="intro">Võng mạc có một loại tế bào đặc biệt chứa <b>melanopsin</b>, nhạy nhất với ánh sáng xanh. Chúng báo tin “trời sáng hay tối” tới <b>nhân trên giao thoa thị giác (SCN)</b> — đồng hồ chủ của cơ thể. Khi trời tối, SCN để <b>tuyến tùng</b> tiết <b>melatonin</b>, tín hiệu “đêm đã đến” gửi khắp cơ thể.</p>
+    <div class="card fig reveal" style="background:linear-gradient(180deg,var(--card),var(--soft))">
+      <div class="sx"><svg viewBox="0 0 960 330" aria-label="Đường đi từ ánh sáng tới melatonin">
+        <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" id="skyA" stop-color="#BFDBFE"/><stop offset="1" stop-color="#EFF6FF"/></linearGradient></defs>
+        <rect x="10" y="20" width="210" height="290" rx="20" id="skyBox" fill="#BFDBFE"/>
+        <g id="sun"><circle cx="115" cy="95" r="34" fill="#FBBF24"/><g stroke="#FBBF24" stroke-width="5" stroke-linecap="round"><path d="M115 40v-12M115 150v12M60 95H48M170 95h12M76 56l-8-8M154 134l8 8M154 56l8-8M76 134l-8 8"/></g></g>
+        <g id="moon" opacity="0"><circle cx="115" cy="95" r="30" fill="#FDE68A"/><circle cx="128" cy="86" r="26" fill="#1E2A55"/></g>
+        <text x="115" y="230" text-anchor="middle" font-weight="800" font-size="22" id="dayTxt" fill="#0B1120">Ban ngày</text>
+        <text x="115" y="258" text-anchor="middle" font-size="14" id="dayTxt2" fill="#334155">ánh sáng xanh mạnh</text>
+        <!-- head profile -->
+        <path d="M300 300 C 290 220, 280 160, 320 100 C 360 40, 520 30, 600 80 C 660 120, 680 200, 640 260 L 640 300 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+        <ellipse cx="330" cy="170" rx="18" ry="12" fill="#fff" stroke="#64748B" stroke-width="2"/><circle cx="324" cy="170" r="6" fill="#1E3A8A"/>
+        <path d="M400 120 C 440 80, 560 80, 600 130 C 620 170, 600 210, 560 215 C 520 230, 440 220, 420 200 C 390 180, 385 145, 400 120Z" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="2"/>
+        <path id="ray" d="M220 140 L 318 168" stroke="#FBBF24" stroke-width="4" class="flow-dash"/>
+        <path d="M336 172 C 380 190, 420 196, 455 196" stroke="#2563EB" stroke-width="4" fill="none" class="flow-dash"/>
+        <circle cx="462" cy="196" r="11" fill="#2563EB"/><text x="462" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">SCN</text><text x="462" y="256" text-anchor="middle" font-size="12" fill="#475569">đồng hồ chủ</text>
+        <path d="M473 192 C 510 175, 530 160, 548 158" stroke="#6366F1" stroke-width="4" fill="none" class="flow-dash"/>
+        <circle cx="556" cy="157" r="10" fill="#6366F1"/><text x="560" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#312E81">tuyến tùng</text>
+        <g id="melaG"></g>
+        <text x="330" y="205" text-anchor="middle" font-size="12" fill="#475569">võng mạc</text>
+        <!-- melatonin gauge -->
+        <rect x="720" y="40" width="210" height="270" rx="20" fill="#fff" stroke="#DCE3EE"/>
+        <text x="825" y="74" text-anchor="middle" font-weight="800" font-size="17" fill="#0B1120">Melatonin</text>
+        <rect x="800" y="90" width="50" height="190" rx="12" fill="#EEF3FB"/>
+        <rect x="800" y="280" width="50" height="0" rx="12" fill="#818CF8" id="melaLevel"/>
+        <text x="825" y="300" text-anchor="middle" font-size="13" fill="#64748B" id="melaTxt">thấp</text>
+      </svg></div><p class="swipe">↔ Vuốt ngang để xem toàn bộ hình</p>
+      <p class="cap">Vòng lặp 12 giây: ngày → tối. Ánh sáng ban ngày kìm melatonin; trời tối, tuyến tùng “mở van”.</p>
+    </div>
+    <div class="two fig">
+      <div class="note reveal"><b>Melatonin là tín hiệu thời gian, không phải thuốc an thần mạnh.</b> Nó báo “đã đến đêm” chứ không “đánh gục” bạn.</div>
+      <div class="note reveal"><b>Ánh sáng buổi sáng</b> là cách mạnh nhất để chỉnh đồng hồ: nó kéo giờ buồn ngủ tối hôm đó sớm hơn. Ánh sáng mạnh buổi tối thì đẩy lùi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. REM ================= -->
+<section class="s dark" id="rem">
+  <div class="wrap">
+    <span class="num">8</span>
+    <h2>REM: não bật đèn, cơ thể khóa lại</h2>
+    <p class="intro">Trong REM, thân não (cầu não) phát lệnh <b>khóa cơ</b> qua tủy sống, trong khi <b>đồi thị</b> lại hoạt động, gửi hình ảnh và âm thanh lên vỏ não. <b>Hạch hạnh nhân</b> (cảm xúc) sáng rực; vùng vỏ não trước trán (lý trí, phán đoán) dịu đi — vì thế giấc mơ giàu cảm xúc và phi logic. Hóa học cũng đảo chiều: acetylcholine cao, còn noradrenaline gần như tắt.</p>
+    <div class="card fig reveal">
+      <div class="sx"><svg viewBox="0 0 960 330" aria-label="Não trong giấc ngủ REM">
+        <!-- brain side view -->
+        <g transform="translate(40 20)">
+          <path d="M40 170 C 10 110, 60 30, 160 20 C 230 0, 320 20, 360 80 C 400 120, 390 190, 340 210 C 300 230, 240 220, 210 215 C 170 235, 90 230, 60 210 C 40 200, 40 185, 40 170Z" fill="#1E2A55" stroke="#4F5F8F" stroke-width="2"/>
+          <path d="M90 90 q30 20 20 50 M150 50 q-10 40 20 60 M230 50 q-20 30 10 60 M300 80 q-20 30 0 60 M120 180 q40-20 80 0" stroke="#33406A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- cerebellum + brainstem -->
+          <path d="M280 210 C 300 240, 350 250, 370 225 C 360 205, 330 205, 300 205Z" fill="#26335E"/>
+          <path d="M240 200 C 250 240, 255 280, 250 310 L 275 310 C 280 270, 280 235, 265 205Z" fill="#26335E"/>
+          <!-- prefrontal dim -->
+          <ellipse cx="85" cy="120" rx="40" ry="45" fill="#64748B" opacity=".25"/>
+          <text x="85" y="124" text-anchor="middle" font-size="12" fill="#94A3B8" font-weight="700">vỏ trước trán</text>
+          <!-- visual cortex lit -->
+          <ellipse cx="345" cy="130" rx="30" ry="40" fill="#F472B6" class="glow"/>
+          <text x="345" y="134" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">thị giác</text>
+          <!-- thalamus -->
+          <ellipse cx="215" cy="135" rx="26" ry="18" fill="#FBBF24" class="glow" style="animation-delay:.6s"/>
+          <text x="215" y="139" text-anchor="middle" font-size="12" fill="#0B1120" font-weight="700">đồi thị</text>
+          <!-- amygdala -->
+          <circle cx="175" cy="185" r="14" fill="#EC4899" class="glow" style="animation-delay:1.2s"/>
+          <text x="140" y="215" text-anchor="middle" font-size="12" fill="#F9A8D4" font-weight="700">hạch hạnh nhân</text>
+          <!-- pons -->
+          <circle cx="258" cy="240" r="12" fill="#14B8A6"/>
+          <text x="300" y="275" font-size="12" fill="#5EEAD4" font-weight="700">cầu não</text>
+          <!-- signals -->
+          <circle r="5" fill="#FDE68A"><animateMotion dur="1.6s" repeatCount="indefinite" path="M215 135 C 260 120, 300 120, 340 130"/></circle>
+          <circle r="5" fill="#FDE68A"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" path="M215 135 C 180 100, 150 80, 120 90"/></circle>
+          <circle r="5" fill="#5EEAD4"><animateMotion dur="1.4s" repeatCount="indefinite" path="M258 240 L 262 320"/></circle>
+        </g>
+        <!-- body: sleeper -->
+        <g transform="translate(470 120)">
+          <rect x="0" y="110" width="440" height="24" rx="10" fill="#24324d"/>
+          <path d="M80 112 C 120 70, 300 70, 430 90 L 440 112Z" fill="#3B4FA8"/>
+          <circle cx="56" cy="90" r="30" fill="#F5D0B5"/>
+          <path d="M30 80 C 34 54, 80 52, 86 78 C 70 70, 46 70, 30 80Z" fill="#1F2937"/>
+          <!-- eyes darting -->
+          <path d="M42 94 q8 6 16 0" stroke="#7C4A2E" stroke-width="2" fill="none"/>
+          <g><circle cx="50" cy="93" r="2.6" fill="#7C4A2E"><animate attributeName="cx" values="46;56;48;55;46" dur=".9s" repeatCount="indefinite"/></circle></g>
+          <!-- lock -->
+          <g transform="translate(250 30)"><rect x="0" y="16" width="34" height="28" rx="6" fill="#14B8A6"/><path d="M7 16 v-6 a10 10 0 0 1 20 0 v6" stroke="#14B8A6" stroke-width="5" fill="none"/></g>
+          <text x="300" y="58" font-size="14" fill="#5EEAD4" font-weight="700">cơ bắp bị khóa</text>
+          <!-- dream bubble -->
+          <g transform="translate(110 -90)">
+            <ellipse cx="120" cy="60" rx="130" ry="62" fill="#312E81" opacity=".9"/>
+            <circle cx="-4" cy="132" r="8" fill="#312E81"/><circle cx="-18" cy="160" r="5" fill="#312E81"/>
+            <g><circle cx="60" cy="60" r="16" fill="#F472B6"><animateTransform attributeName="transform" type="translate" values="0 0;20 -10;0 0" dur="3s" repeatCount="indefinite"/></circle>
+            <rect x="110" y="40" width="30" height="30" rx="6" fill="#FBBF24"><animateTransform attributeName="transform" type="rotate" values="0 125 55;360 125 55" dur="6s" repeatCount="indefinite"/></rect>
+            <path d="M170 80 l20 -40 l20 40z" fill="#5EEAD4"><animateTransform attributeName="transform" type="translate" values="0 0;-10 8;0 0" dur="2.4s" repeatCount="indefinite"/></path></g>
+          </g>
+          <text x="56" y="160" text-anchor="middle" font-size="13" fill="#F9A8D4" font-weight="700">mắt đảo nhanh</text>
+        </g>
+      </svg></div><p class="swipe">↔ Vuốt ngang để xem toàn bộ hình</p>
+    </div>
+    <div class="three fig">
+      <div class="card reveal"><h3>💗 Xử lý cảm xúc</h3><p>Một giả thuyết phổ biến: REM ôn lại ký ức cảm xúc trong môi trường ít noradrenaline (chất gây căng thẳng), giúp “tách” cảm xúc khỏi kỷ niệm.</p></div>
+      <div class="card reveal"><h3>🧩 Liên kết sáng tạo</h3><p>REM kết nối những ký ức xa nhau — có thể vì sao ta đôi khi thức dậy với lời giải bất ngờ.</p></div>
+      <div class="card reveal"><h3>🔒 Khi khóa cơ trục trặc</h3><p>Tỉnh lại khi khóa cơ chưa mở → <b>bóng đè</b> (liệt khi ngủ). Khóa không hoạt động → người ngủ có thể “diễn” giấc mơ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. Glymphatic ================= -->
+<section class="s" id="don-dep">
+  <div class="wrap">
+    <span class="num">9</span>
+    <h2>Não “tắm rửa” ban đêm? Hệ glymphatic</h2>
+    <p class="intro">Năm 2012, nhóm của Maiken Nedergaard mô tả <b>hệ glymphatic</b>: dịch não tủy chảy dọc khoảng quanh mạch máu, đi vào mô não nhờ kênh nước <b>AQP4</b> trên tế bào hình sao, cuốn theo chất thải như amyloid-β. Ở chuột, dòng chảy mạnh hơn khi ngủ NREM; nghiên cứu năm 2025 cho thấy <b>dao động chậm của noradrenaline</b> làm mạch máu co giãn nhịp nhàng như cái bơm.</p>
+    <div class="card fig reveal">
+      <div class="sx"><svg viewBox="0 0 960 300" aria-label="Dịch não tủy chảy quanh mạch máu cuốn chất thải">
+        <defs>
+          <linearGradient id="vs" x1="0" x2="1"><stop offset="0" stop-color="#FCA5A5"/><stop offset="1" stop-color="#F87171"/></linearGradient>
+          <path id="pv1" d="M20 112 C 240 92, 480 132, 940 108"/>
+          <path id="pv2" d="M20 188 C 240 208, 480 168, 940 192"/>
+          <path id="in1" d="M300 110 C 320 150, 360 210, 420 270"/>
+          <path id="in2" d="M560 118 C 600 170, 640 220, 700 270"/>
+        </defs>
+        <!-- brain tissue -->
+        <rect x="0" y="0" width="960" height="300" rx="18" fill="#EEF2FF"/>
+        <g fill="#C7D2FE" opacity=".8">
+          <circle cx="120" cy="260" r="22"/><circle cx="260" cy="40" r="18"/><circle cx="480" cy="270" r="24"/><circle cx="700" cy="36" r="20"/><circle cx="860" cy="262" r="22"/>
+        </g>
+        <!-- perivascular sheath -->
+        <path d="M20 112 C 240 92, 480 132, 940 108 L 940 192 C 480 168, 240 208, 20 188Z" fill="#BAE6FD" opacity=".7"/>
+        <!-- vessel pulsing -->
+        <g transform="translate(480 150)"><g>
+          <animateTransform attributeName="transform" type="scale" values="1 1;1 .8;1 1" dur="3s" repeatCount="indefinite"/>
+          <path transform="translate(-480 -150)" d="M20 128 C 240 110, 480 146, 940 124 L 940 176 C 480 154, 240 190, 20 172Z" fill="url(#vs)"/>
+        </g></g>
+        <!-- csf particles -->
+        <g fill="#0EA5E9">
+          <circle r="5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pv1"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5s" begin="1.2s" repeatCount="indefinite"><mpath href="#pv1"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite"><mpath href="#pv1"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5s" begin="3.7s" repeatCount="indefinite"><mpath href="#pv1"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5.5s" begin=".6s" repeatCount="indefinite"><mpath href="#pv2"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5.5s" begin="2.4s" repeatCount="indefinite"><mpath href="#pv2"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5.5s" begin="4.1s" repeatCount="indefinite"><mpath href="#pv2"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="3s" begin=".3s" repeatCount="indefinite"><mpath href="#in1"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="3s" begin="1.8s" repeatCount="indefinite"><mpath href="#in2"/></animateMotion></circle>
+        </g>
+        <!-- waste carried -->
+        <g fill="#A16207">
+          <rect width="9" height="9" rx="2"><animateMotion dur="4s" begin="1s" repeatCount="indefinite" path="M360 230 C 420 250, 520 270, 600 290"/><animate attributeName="opacity" values="1;1;0" dur="4s" begin="1s" repeatCount="indefinite"/></rect>
+          <rect width="9" height="9" rx="2"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" path="M620 230 C 700 250, 800 270, 900 290"/><animate attributeName="opacity" values="1;1;0" dur="4s" begin="2.5s" repeatCount="indefinite"/></rect>
+        </g>
+        <text x="30" y="30" font-size="14" font-weight="700" fill="#312E81">mô não</text>
+        <text x="40" y="154" font-size="14" font-weight="700" fill="#fff">mạch máu (co giãn theo nhịp noradrenaline)</text>
+        <text x="740" y="100" font-size="13" font-weight="700" fill="#0369A1">dịch não tủy</text>
+        <text x="740" y="296" font-size="13" font-weight="700" fill="#A16207">chất thải bị cuốn đi</text>
+      </svg></div><p class="swipe">↔ Vuốt ngang để xem toàn bộ hình</p>
+    </div>
+    <div class="note fig reveal warn"><b>Khoa học đang tranh luận.</b> Năm 2024, một nhóm ở Imperial College London đo bằng phương pháp khác và thấy việc dọn dẹp ở não chuột lại <b>giảm</b> khi ngủ và khi gây mê. Nhóm ủng hộ glymphatic phản biện về phương pháp đo. Hiện chưa có kết luận chung, và phần lớn bằng chứng vẫn đến từ chuột.</div>
+  </div>
+</section>
+
+<!-- ================= 10. Memory ================= -->
+<section class="s dark" id="tri-nho">
+  <div class="wrap">
+    <span class="num">10</span>
+    <h2>Ngủ để nhớ: ba nhịp sóng khớp nhau</h2>
+    <p class="intro">Ban ngày, <b>hồi hải mã</b> ghi tạm trải nghiệm. Ban đêm trong NREM, nó <b>phát lại</b> các ký ức dưới dạng “gợn sóng” rất nhanh (ripple). Khi ripple rơi đúng vào <b>thoi ngủ</b>, và thoi ngủ rơi đúng vào đỉnh <b>sóng chậm</b> của vỏ não, thông tin được chuyển sang vỏ não để lưu lâu dài. Ba nhịp khớp như bánh răng.</p>
+    <div class="card fig reveal">
+      <div class="sx"><canvas id="mem" width="1000" height="300" style="width:100%;height:auto;display:block"></canvas></div>
+      <div class="legend" style="color:#CBD5E1">
+        <span><i style="background:#818CF8"></i>Sóng chậm vỏ não (~1 Hz)</span><span><i style="background:#FBBF24"></i>Thoi ngủ (~13 Hz)</span><span><i style="background:#F472B6"></i>Gợn sóng hồi hải mã (~100–200 Hz)</span>
+      </div>
+    </div>
+    <div class="two fig">
+      <div class="card reveal"><h3>📚 Học trước khi ngủ</h3><p>Ôn bài rồi ngủ đủ giúp nhớ tốt hơn so với thức cùng khoảng thời gian. Thức trắng đêm làm giảm khả năng ghi nhớ thông tin mới vào hôm sau.</p></div>
+      <div class="card reveal"><h3>🗂 Sàng lọc</h3><p>Giấc ngủ không lưu mọi thứ như nhau — thông tin có ý nghĩa, liên quan tương lai hoặc gắn cảm xúc thường được ưu tiên củng cố.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. Apply ================= -->
+<section class="s" id="ap-dung">
+  <div class="wrap">
+    <span class="num">11</span>
+    <h2>Từ khoa học đến thói quen</h2>
+    <p class="intro">Người trưởng thành được khuyến nghị ngủ <b>từ 7 tiếng trở lên</b> mỗi đêm. Những thói quen dưới đây đi thẳng vào các cơ chế ở trên.</p>
+    <div class="two fig">
+      <div class="card tip reveal"><div class="ic">⏰</div><div><h3>Giờ thức dậy cố định</h3><p>Giữ cả cuối tuần. Đồng hồ SCN thích sự đều đặn hơn là “ngủ bù”.</p></div></div>
+      <div class="card tip reveal"><div class="ic">🌅</div><div><h3>Ra nắng buổi sáng</h3><p>10–30 phút ánh sáng ngoài trời sau khi dậy để lên dây cót đồng hồ và kéo giờ buồn ngủ tối về sớm.</p></div></div>
+      <div class="card tip reveal"><div class="ic">☕</div><div><h3>Cà phê trước đầu giờ chiều</h3><p>Cách giờ ngủ ít nhất 8 tiếng, vì caffeine còn chặn thụ thể adenosine rất lâu.</p></div></div>
+      <div class="card tip reveal"><div class="ic">🌙</div><div><h3>Hạ đèn 1–2 tiếng trước ngủ</h3><p>Ánh sáng mạnh, nhất là ánh xanh, kìm melatonin. Dùng đèn vàng, giảm độ sáng màn hình.</p></div></div>
+      <div class="card tip reveal"><div class="ic">❄️</div><div><h3>Phòng tối, mát, yên</h3><p>Thân nhiệt cần hạ nhẹ để vào giấc. Phòng mát giúp vào ngủ sâu dễ hơn.</p></div></div>
+      <div class="card tip reveal"><div class="ic">🍷</div><div><h3>Cẩn thận với rượu</h3><p>Rượu làm dễ thiếp đi nhưng cắt bớt REM và làm giấc ngủ nửa sau đêm vụn vặt.</p></div></div>
+      <div class="card tip reveal"><div class="ic">🛏</div><div><h3>Giường chỉ để ngủ</h3><p>Trằn trọc lâu (khoảng 20 phút) thì ra khỏi giường làm việc nhẹ nhàng, buồn ngủ lại mới quay vào — để não gắn giường với ngủ.</p></div></div>
+      <div class="card tip reveal"><div class="ic">😴</div><div><h3>Ngủ trưa ngắn</h3><p>10–20 phút, trước 15 giờ. Ngủ trưa dài sẽ xả bớt áp lực ngủ và rơi vào N3, dậy lừ đừ.</p></div></div>
+    </div>
+    <div class="note fig reveal">Mất ngủ kéo dài, ngáy to kèm ngưng thở, hay buồn ngủ ban ngày bất thường nên được bác sĩ chuyên khoa giấc ngủ kiểm tra.</div>
+  </div>
+</section>
+
+<section class="s" style="border:none">
+  <div class="wrap">
+    <h3>Nguồn tham khảo</h3>
+    <ul class="src">
+      <li><a href="https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep" target="_blank" rel="noopener">NINDS (NIH) — Brain Basics: Understanding Sleep</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK526132/" target="_blank" rel="noopener">StatPearls — Physiology, Sleep Stages</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/17468046/" target="_blank" rel="noopener">Neurobiology of REM and NREM sleep (Sleep Medicine)</a></li>
+      <li><a href="https://research.regionh.dk/da/publications/is-glymphatic-clearance-the-secret-to-restorative-sleep/" target="_blank" rel="noopener">Hauglund &amp; Nedergaard (2025) — Is glymphatic clearance the secret to restorative sleep?</a></li>
+      <li><a href="https://www.imperial.ac.uk/news/253273/scientists-find-sleep-clear-brain-toxins/" target="_blank" rel="noopener">Imperial College London — Scientists find sleep may not clear brain toxins (2024)</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12340669" target="_blank" rel="noopener">Nature Neuroscience (2025) — phản biện nghiên cứu Miao et al.</a></li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap">Visora · Trang minh họa khoa học giấc ngủ · Nội dung mang tính giáo dục, không thay cho tư vấn y khoa.</div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const visible = new Map();
+const io = new IntersectionObserver(es => es.forEach(e => { visible.set(e.target, e.isIntersecting); if (e.isIntersecting && e.target.classList.contains('reveal')) e.target.classList.add('in'); }), {rootMargin:'80px'});
+document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+const isVis = n => visible.get(n) !== false;
+
+/* stars */
+const st = $('#stars');
+for (let i = 0; i < 70; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = (Math.random() * 3) + 's'; s.style.opacity = .3; st.appendChild(s); }
+
+/* ---------- hypnogram ---------- */
+const C = {W:'#F59E0B', REM:'#EC4899', N1:'#A5B4FC', N2:'#6366F1', N3:'#312E81'};
+const NAME = {W:'Thức', REM:'REM · ngủ mơ', N1:'N1 · lơ mơ', N2:'N2 · ngủ nông', N3:'N3 · ngủ sâu'};
+const DESC = {W:'Tỉnh giấc ngắn — thường không nhớ.', REM:'Sóng não nhanh, mắt đảo, cơ bắp bị khóa. Giấc mơ sống động.', N1:'Chuyển tiếp, sóng theta, dễ tỉnh.', N2:'Thoi ngủ và phức hợp K xuất hiện.', N3:'Sóng delta chậm và lớn. Rất khó đánh thức.'};
+const LV = {W:0, REM:1, N1:2, N2:3, N3:4};
+const seq = [[0,'W'],[6,'N1'],[12,'N2'],[28,'N3'],[70,'N2'],[80,'REM'],[90,'N2'],[118,'N3'],[155,'N2'],[172,'REM'],[192,'N2'],[222,'N3'],[240,'N2'],[262,'REM'],[290,'N1'],[294,'N2'],[338,'REM'],[368,'W'],[371,'N2'],[408,'REM'],[452,'N1'],[458,'N2'],[468,'W'],[480,'W']];
+const H = $('#hyp'), X0 = 70, X1 = 940, Y0 = 30, DY = 50, T = 480;
+const xs = m => X0 + (X1 - X0) * m / T, ys = s => Y0 + LV[s] * DY;
+['W','REM','N1','N2','N3'].forEach(s => { el('line', {x1:X0, x2:X1, y1:ys(s), y2:ys(s), stroke:'#24324d', 'stroke-dasharray':'3 6'}, H); const t = el('text', {x:X0 - 10, y:ys(s) + 5, 'text-anchor':'end', fill:C[s], 'font-size':14, 'font-weight':700}, H); t.textContent = s === 'W' ? 'Thức' : s; });
+for (let h = 0; h <= 8; h++) { const t = el('text', {x:xs(h * 60), y:290, 'text-anchor':'middle', fill:'#64748B', 'font-size':13}, H); t.textContent = String((23 + h) % 24).padStart(2, '0') + ':00'; }
+// cycle bands
+[[0,90],[90,182],[182,272],[272,368],[368,480]].forEach(([a,b],i) => { const t = el('text', {x:(xs(a)+xs(b))/2, y:20, 'text-anchor':'middle', fill:'#475569', 'font-size':12}, H); t.textContent = 'Chu kỳ ' + (i + 1); el('line', {x1:xs(b), x2:xs(b), y1:26, y2:260, stroke:'#1E293B'}, H); });
+let d = '';
+seq.forEach(([m, s], i) => { d += (i ? ` L${xs(m)} ${ys(seq[i - 1][1])} L${xs(m)} ${ys(s)}` : `M${xs(m)} ${ys(s)}`); });
+const path = el('path', {d, fill:'none', stroke:'#94A3B8', 'stroke-width':2.5, 'stroke-linejoin':'round'}, H);
+seq.forEach(([m, s], i) => { if (i === seq.length - 1) return; const e = seq[i + 1][0]; el('rect', {x:xs(m), y:ys(s) - 5, width:Math.max(xs(e) - xs(m), 2), height:10, rx:4, fill:C[s]}, H); });
+const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; path.style.transition = 'stroke-dashoffset 3s ease';
+const ph = el('line', {y1:26, y2:262, stroke:'#fff', 'stroke-width':2, opacity:.8}, H);
+const dot = el('circle', {r:9, stroke:'#fff', 'stroke-width':3}, H);
+const stageAt = m => { let s = 'W'; for (const [a, b] of seq) { if (a <= m) s = b; else break; } return s; };
+let hm = 0, hPlay = true, hLast = 0, hDrawn = false;
+const setH = m => { hm = m; const s = stageAt(m); const x = xs(m); ph.setAttribute('x1', x); ph.setAttribute('x2', x); dot.setAttribute('cx', x); dot.setAttribute('cy', ys(s)); dot.setAttribute('fill', C[s]);
+  const tot = 23 * 60 + Math.floor(m); $('#hClock').textContent = String(Math.floor(tot / 60) % 24).padStart(2, '0') + ':' + String(tot % 60).padStart(2, '0');
+  $('#hStage').textContent = NAME[s]; $('#hStage').style.color = C[s] === '#312E81' ? '#A5B4FC' : C[s]; $('#hDesc').textContent = DESC[s]; };
+setH(0);
+const ptToM = e => { const r = H.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 960; return Math.min(T, Math.max(0, (x - X0) / (X1 - X0) * T)); };
+let drag = false;
+H.addEventListener('pointerdown', e => { drag = true; H.setPointerCapture(e.pointerId); setH(ptToM(e)); });
+H.addEventListener('pointermove', e => { if (drag) setH(ptToM(e)); });
+H.addEventListener('pointerup', () => drag = false);
+$('#hPlay').onclick = () => { hPlay = !hPlay; $('#hPlay').textContent = hPlay ? '⏸ Tạm dừng' : '▶ Chạy tiếp'; };
+
+/* ---------- EEG ---------- */
+const stages = [['W','Thức'],['N1','N1'],['N2','N2'],['N3','N3'],['REM','REM']];
+const EEGTXT = {
+ W:'<b>Thức:</b> sóng beta nhanh, biên độ nhỏ (nhắm mắt thư giãn thì có alpha 8–12 Hz). Mắt chớp, cơ căng.',
+ N1:'<b>N1:</b> alpha biến mất, thay bằng theta 4–7 Hz. Mắt đảo chậm qua lại, cơ bắt đầu chùng.',
+ N2:'<b>N2:</b> nền theta, xen <b style="color:#FBBF24">thoi ngủ</b> (chùm sóng 11–16 Hz kéo dài ~1 giây) và <b style="color:#F472B6">phức hợp K</b> (một nhịp lớn nhô xuống rồi lên).',
+ N3:'<b>N3:</b> sóng delta chậm, rất lớn — hàng triệu nơ-ron bật tắt đồng loạt. Mắt yên, cơ thả lỏng.',
+ REM:'<b>REM:</b> EEG nhanh, nhỏ giống lúc thức, có “sóng răng cưa”. Mắt giật nhanh từng loạt, còn cơ gần như <b>phẳng lặng</b>.'};
+const tabs = $('#eegTabs'); let eegS = 'W';
+stages.forEach(([k, n]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.k = k; b.onclick = () => { eegS = k; paintTabs(); }; tabs.appendChild(b); });
+const paintTabs = () => { tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.k === eegS; b.classList.toggle('on', on); b.style.background = on ? (eegS === 'N3' ? '#818CF8' : C[eegS]) : ''; }); $('#eegTxt').innerHTML = EEGTXT[eegS]; };
+paintTabs();
+const cv = $('#eeg'), cx = cv.getContext('2d');
+const noise = (() => { const a = new Float32Array(4096); let v = 0; for (let i = 0; i < a.length; i++) { v = v * .6 + (Math.random() - .5); a[i] = v; } return t => { const i = Math.floor(t * 400) & 4095, f = t * 400 - Math.floor(t * 400); return a[i] * (1 - f) + a[(i + 1) & 4095] * f; }; })();
+const noise2 = t => noise(t * 1.7 + 50);
+const md = (a, b) => ((a % b) + b) % b;
+const sig = {
+ W: {eeg: t => .18 * (Math.sin(2*Math.PI*18*t) + .7*Math.sin(2*Math.PI*23*t + 1) + .6*Math.sin(2*Math.PI*10*t)) + .25*noise(t),
+     eog: t => { const p = md(t, 3.1); return p < .25 ? -1.4 * Math.sin(Math.PI * p / .25) : .05*noise2(t); },
+     emg: t => .55 * noise(t * 7.3 + 9) * (1 + .4*Math.sin(t))},
+ N1: {eeg: t => .45 * (Math.sin(2*Math.PI*5.5*t) + .6*Math.sin(2*Math.PI*4.2*t + 2)) + .2*noise(t),
+     eog: t => .9 * Math.sin(2*Math.PI*.35*t) + .05*noise2(t),
+     emg: t => .3 * noise(t * 7.3 + 9)},
+ N2: {eeg: t => { const p = md(t, 4.5); let v = .38 * (Math.sin(2*Math.PI*5*t) + .5*Math.sin(2*Math.PI*3.3*t)) + .18*noise(t);
+       if (p > 1 && p < 2.1) { const e = Math.sin(Math.PI * (p - 1) / 1.1); v += .55 * e * e * Math.sin(2*Math.PI*13*t); }
+       const q = md(t + 2.2, 7); if (q < .9) v += -1.9 * Math.sin(Math.PI * q / .45) * Math.exp(-q * 2.2) * (q < .45 ? 1 : -.7); return v; },
+     eog: t => .06*noise2(t), emg: t => .2 * noise(t * 7.3 + 9)},
+ N3: {eeg: t => 1.25 * (Math.sin(2*Math.PI*1.1*t) + .5*Math.sin(2*Math.PI*.7*t + 1)) / 1.3 + .15*noise(t),
+     eog: t => .25 * Math.sin(2*Math.PI*1.1*t) * .4, emg: t => .12 * noise(t * 7.3 + 9)},
+ REM: {eeg: t => { let v = .22 * (Math.sin(2*Math.PI*7*t) + .8*Math.sin(2*Math.PI*19*t)) + .25*noise(t); const p = md(t, 5); if (p < 1.4) { const f = (p * 4) % 1; v += .5 * (f - .5) * 2 * (1 - p / 1.4); } return v; },
+     eog: t => { const p = md(t, 2.6); if (p > 1.6) return .05*noise2(t); const k = Math.floor(p / .32), f = (p % .32) / .32; const s = k % 2 ? -1 : 1; return s * 1.3 * (f < .25 ? f / .25 : 1) * (f > .8 ? (1 - f) / .2 : 1); },
+     emg: t => .03 * noise(t * 7.3 + 9)}
+};
+let eegT = 0; const WIN = 6;
+const drawEEG = () => { const W = cv.width, Hh = cv.height; cx.clearRect(0, 0, W, Hh);
+  const rows = [['EEG · sóng não', 'eeg', '#A5B4FC', 40], ['EOG · mắt', 'eog', '#5EEAD4', 26], ['EMG · cơ', 'emg', '#FCA5A5', 26]];
+  rows.forEach(([lab, k, col, amp], r) => { const y0 = 45 + r * 78; cx.strokeStyle = '#1E293B'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(130, y0); cx.lineTo(W, y0); cx.stroke();
+    cx.fillStyle = col; cx.font = '600 15px "Be Vietnam Pro", sans-serif'; cx.fillText(lab, 6, y0 + 5);
+    cx.strokeStyle = col; cx.lineWidth = 2; cx.beginPath();
+    for (let x = 130; x <= W; x += 2) { const t = eegT - WIN + (x - 130) / (W - 130) * WIN; const v = sig[eegS][k](t); const y = y0 - Math.max(-1.6, Math.min(1.6, v)) * amp; x === 130 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
+    cx.stroke(); });
+  cx.fillStyle = '#475569'; cx.font = '13px "Be Vietnam Pro", sans-serif'; cx.fillText('1 giây', W - 60, 232); cx.fillRect(W - 60 - 0, 236, (W - 130) / WIN, 2); };
+
+/* ---------- two-process ---------- */
+const P = $('#proc'), PX0 = 50, PX1 = 930, PY0 = 30, PY1 = 260, HRS = 48;
+const pxs = h => PX0 + (PX1 - PX0) * h / HRS, pys = v => PY1 - (PY1 - PY0) * v;
+const asleep = h => { const c = (h + 7) % 24; return c >= 23 || c < 7; }; // h=0 is 07:00
+const Sv = []; let s = .2;
+for (let i = 0; i <= HRS * 10; i++) { const h = i / 10; Sv.push(s); if (asleep(h)) s = s * Math.exp(-.1 / 4.2); else s = 1 - (1 - s) * Math.exp(-.1 / 18.2); }
+const Cv = h => .55 + .22 * Math.sin(2 * Math.PI * ((h + 7) - 10) / 24); // peak near 16-22h
+for (let d = 0; d < 2; d++) el('rect', {x:pxs(16 + d * 24), y:PY0 - 10, width:pxs(24) - pxs(16), height:PY1 - PY0 + 10, fill:'#EEF2FF'}, P);
+for (let h = 0; h <= HRS; h += 6) { const t = el('text', {x:pxs(h), y:PY1 + 24, 'text-anchor':'middle', fill:'#64748B', 'font-size':13}, P); t.textContent = String((h + 7) % 24).padStart(2, '0') + ':00'; }
+[[pxs(19.5), 'ngủ'], [pxs(43.5), 'ngủ']].forEach(([x, t]) => { const e = el('text', {x, y:PY0 + 10, 'text-anchor':'middle', fill:'#6366F1', 'font-size':13, 'font-weight':700}, P); e.textContent = '🌙 ' + t; });
+let sp = '', cp = '';
+Sv.forEach((v, i) => { const h = i / 10; sp += (i ? 'L' : 'M') + pxs(h).toFixed(1) + ' ' + pys(v).toFixed(1); cp += (i ? 'L' : 'M') + pxs(h).toFixed(1) + ' ' + pys(Cv(h)).toFixed(1); });
+const gap = el('path', {fill:'#6366F1', opacity:.13}, P);
+el('path', {d:cp, fill:'none', stroke:'#D97706', 'stroke-width':3, 'stroke-dasharray':'8 6'}, P);
+const sPath = el('path', {d:sp, fill:'none', stroke:'#4F46E5', 'stroke-width':3.5}, P);
+const pLine = el('line', {y1:PY0 - 10, y2:PY1, stroke:'#0B1120', 'stroke-width':1.5, opacity:.4}, P);
+const pDot = el('circle', {r:8, fill:'#4F46E5', stroke:'#fff', 'stroke-width':3}, P);
+const pDotC = el('circle', {r:7, fill:'#D97706', stroke:'#fff', 'stroke-width':3}, P);
+let ph2 = 0;
+const setP = h => { const i = Math.min(Sv.length - 1, Math.round(h * 10)); const v = Sv[i], c = Cv(h); const x = pxs(h);
+  pLine.setAttribute('x1', x); pLine.setAttribute('x2', x); pDot.setAttribute('cx', x); pDot.setAttribute('cy', pys(v)); pDotC.setAttribute('cx', x); pDotC.setAttribute('cy', pys(c));
+  let g = ''; for (let j = 0; j <= i; j++) g += (j ? 'L' : 'M') + pxs(j / 10).toFixed(1) + ' ' + pys(Sv[j]).toFixed(1); for (let j = i; j >= 0; j--) g += 'L' + pxs(j / 10).toFixed(1) + ' ' + pys(Math.min(Cv(j / 10), 1.2)).toFixed(1); gap.setAttribute('d', g + 'Z');
+  const clk = (h + 7) % 24; $('#pClock').textContent = String(Math.floor(clk)).padStart(2, '0') + ':' + String(Math.floor((clk % 1) * 60)).padStart(2, '0');
+  const sl = asleep(h); const ps = $('#pState'); ps.textContent = sl ? 'Đang ngủ · xả adenosine' : 'Đang thức · tích adenosine'; ps.style.background = sl ? '#E0E7FF' : '#FEF3C7'; ps.style.color = sl ? '#3730A3' : '#92400E';
+  const pct = Math.max(0, Math.min(100, Math.round((v - (1 - c) + .25) * 120))); $('#pPct').textContent = pct + '%'; $('#pBar').style.width = pct + '%'; };
+
+/* ---------- caffeine ---------- */
+const SY = $('#syn');
+el('rect', {x:0, y:200, width:960, height:100, rx:16, fill:'#E0E7FF'}, SY);
+const tx = el('text', {x:20, y:285, fill:'#3730A3', 'font-size':14, 'font-weight':700}, SY); tx.textContent = 'tế bào thần kinh vùng thức tỉnh';
+const recX = [120, 260, 400, 540, 680, 820], recs = [];
+recX.forEach(x => { const g = el('g', {}, SY); el('rect', {x:x - 18, y:170, width:36, height:44, rx:6, fill:'#818CF8'}, g); recs.push(el('path', {d:`M${x - 16} 172 l16 -18 l16 18 Z`, fill:'#C7D2FE', class:'rec'}, g)); });
+const adn = [], caf = [];
+for (let i = 0; i < 9; i++) { const c = el('circle', {r:13, fill:'#3B82F6', class:'mol'}, SY); adn.push(c); }
+for (let i = 0; i < 6; i++) { const g = el('g', {class:'mol', opacity:0}, SY); el('polygon', {points:'0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5', fill:'#92400E'}, g); const t = el('text', {y:5, 'text-anchor':'middle', fill:'#fff', 'font-size':12, 'font-weight':800}, g); t.textContent = 'C'; caf.push(g); }
+const lA = el('text', {x:20, y:30, fill:'#1D4ED8', 'font-size':14, 'font-weight':700}, SY); lA.textContent = '● adenosine';
+const lB = el('text', {x:140, y:30, fill:'#92400E', 'font-size':14, 'font-weight':700}, SY); lB.textContent = '⬢ caffeine';
+let coffee = false;
+const place = () => {
+  adn.forEach((c, i) => { let x, y; if (!coffee && i < 6) { x = recX[i]; y = 150; } else { x = 80 + ((i * 137) % 800); y = 60 + ((i * 53) % 70); } c.style.transform = `translate(${x}px,${y}px)`; });
+  caf.forEach((g, i) => { g.style.transform = coffee ? `translate(${recX[i]}px,150px)` : `translate(${recX[i]}px,-40px)`; g.style.opacity = coffee ? 1 : 0; });
+  recs.forEach(r => r.setAttribute('fill', coffee ? '#FDE68A' : '#60A5FA'));
+  $('#cTxt').innerHTML = coffee ? '<b>Có cà phê:</b> caffeine chiếm hết thụ thể. Adenosine vẫn tích tụ nhưng lơ lửng không gắn được → tín hiệu “mệt” bị chặn, ta thấy tỉnh.' : '<b>Không cà phê:</b> adenosine gắn vào thụ thể → tế bào vùng thức tỉnh bị “phanh” lại → buồn ngủ.';
+  $('#cYes').classList.toggle('on', coffee); $('#cNo').classList.toggle('on', !coffee); };
+$('#cYes').onclick = () => { coffee = true; place(); }; $('#cNo').onclick = () => { coffee = false; place(); };
+place();
+
+/* ---------- flip-flop ---------- */
+let awake = true;
+setInterval(() => { awake = !awake; $('#seesaw').style.transform = `rotate(${awake ? -10 : 10}deg)`; $('#sLabel').textContent = awake ? '☀️ THỨC' : '🌙 NGỦ'; }, 3800);
+$('#seesaw').style.transform = 'rotate(-10deg)';
+
+/* ---------- light → melatonin ---------- */
+const melaG = $('#melaG'); const drops = [];
+for (let i = 0; i < 5; i++) drops.push(el('circle', {r:6, fill:'#818CF8', opacity:0}, melaG));
+let lt = 0;
+const setLight = t => { const ph = (t % 12) / 12; const night = ph > .5; const k = night ? Math.min(1, (ph - .5) / .15) : Math.max(0, 1 - ph / .1);
+  const dark = night ? Math.min(1, (ph - .5) / .1) : Math.max(0, 1 - ph / .08);
+  $('#skyBox').setAttribute('fill', dark > .5 ? '#1E2A55' : '#BFDBFE'); $('#sun').setAttribute('opacity', 1 - dark); $('#moon').setAttribute('opacity', dark);
+  $('#dayTxt').textContent = dark > .5 ? 'Ban đêm' : 'Ban ngày'; $('#dayTxt').setAttribute('fill', dark > .5 ? '#fff' : '#0B1120');
+  $('#dayTxt2').textContent = dark > .5 ? 'tối, tuyến tùng hoạt động' : 'ánh sáng xanh mạnh'; $('#dayTxt2').setAttribute('fill', dark > .5 ? '#CBD5E1' : '#334155');
+  $('#ray').setAttribute('opacity', 1 - dark);
+  const lvl = night ? Math.min(1, (ph - .5) / .4) : Math.max(0, 1 - ph / .1) * .15; const hgt = 190 * lvl;
+  $('#melaLevel').setAttribute('y', 280 - hgt); $('#melaLevel').setAttribute('height', hgt); $('#melaTxt').textContent = lvl > .6 ? 'cao' : lvl > .2 ? 'đang tăng' : 'thấp';
+  drops.forEach((d, i) => { const q = ((t * .5 + i / 5) % 1); d.setAttribute('cx', 556 + q * 180); d.setAttribute('cy', 157 + Math.sin(q * 6 + i) * 18 - q * 30); d.setAttribute('opacity', night ? (1 - q) * .9 : 0); }); };
+
+/* ---------- memory coupling ---------- */
+const mv = $('#mem'), mx = mv.getContext('2d'); let mt = 0;
+const drawMem = () => { const W = mv.width, Hh = mv.height; mx.clearRect(0, 0, W, Hh);
+  const so = t => Math.sin(2 * Math.PI * .5 * t); // slowed for viewing
+  const lanes = [[70, '#818CF8', 'Vỏ não', t => so(t) * 40], [160, '#FBBF24', 'Đồi thị', t => { const u = Math.max(0, so(t - .15)); return u * u * Math.sin(2 * Math.PI * 6.5 * t) * 32; }], [250, '#F472B6', 'Hồi hải mã', t => { const u = Math.max(0, so(t - .2)); const e = Math.max(0, Math.sin(2 * Math.PI * 6.5 * t)); return u * u * e * e * Math.sin(2 * Math.PI * 45 * t) * 26 + 2 * noise(t); }]];
+  lanes.forEach(([y0, col, lab, f]) => { mx.fillStyle = col; mx.font = '600 15px "Be Vietnam Pro", sans-serif'; mx.fillText(lab, 6, y0 + 5);
+    mx.strokeStyle = col; mx.lineWidth = 2; mx.beginPath(); for (let x = 110; x <= W; x += 1.5) { const t = mt - 4 + (x - 110) / (W - 110) * 4; const y = y0 - f(t); x === 110 ? mx.moveTo(x, y) : mx.lineTo(x, y); } mx.stroke(); });
+  // highlight up-states
+  for (let k = Math.floor((mt - 4) * .5) - 1; k <= Math.ceil(mt * .5) + 1; k++) { const tc = k * 2 + .5; const x = 110 + (tc - (mt - 4)) / 4 * (W - 110); if (x < 110 || x > W) continue; mx.fillStyle = 'rgba(253,230,138,.07)'; mx.fillRect(x - 70, 20, 140, 270); mx.fillStyle = '#FDE68A'; mx.font = '12px "Be Vietnam Pro", sans-serif'; mx.fillText('đỉnh sóng chậm → truyền ký ức', x - 80, 292); } };
+
+/* ---------- main loop ---------- */
+let last = performance.now(); let started = false;
+const hypBox = $('.hyp'), eegBox = $('.eeg'), procBox = $('#proc').parentNode, memBox = $('#mem').parentNode, lightBox = $('#melaG').closest('.card');
+[hypBox, eegBox, procBox, memBox, lightBox].forEach(n => io.observe(n));
+const loop = now => { const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+  if (isVis(hypBox)) { if (!hDrawn) { hDrawn = true; requestAnimationFrame(() => path.style.strokeDashoffset = 0); } if (hPlay && !drag) { setH((hm + dt * 20) % T); const w = H.parentNode; if (w.scrollWidth > w.clientWidth + 4) w.scrollLeft = Math.max(0, H.clientWidth * xs(hm) / 960 - w.clientWidth / 2); } }
+  if (isVis(eegBox)) { eegT += dt; drawEEG(); }
+  if (isVis(procBox)) { ph2 = (ph2 + dt * 2.2) % HRS; setP(ph2); }
+  if (isVis(lightBox)) { lt += dt; setLight(lt); }
+  if (isVis(memBox)) { mt += dt * .8; drawMem(); }
+  requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
