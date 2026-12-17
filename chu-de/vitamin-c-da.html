@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitamin C và làn da · Visora</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#1C1206">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FBFAF7;--card:#FFFFFF;--line:#E7E1D6;--soft:#FBF3E4;--acc:#EA7A0C;--pri:#7C2D12;--head:#1C1206;--ink:#3F3A33;--mute:#736B60;
+--night:#1C1206;--night2:#2A1D0E;
+--c:#F59E0B;--c2:#FB923C;--sc:#E8C9A0;--epi:#F6D3B8;--der:#F9E4D4;--hyp:#FDF1C7;--col:#E11D48;--fib:#8B5CF6;--ros:#EF4444;--mel:#7C4A21;--blue:#2563EB;--green:#16A34A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(24px,4.2vw,34px);letter-spacing:-.015em}
+h3{font-size:18px}
+p{margin:.5em 0}
+b,strong{color:var(--head)}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(4vw,18px)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,18px);background:rgba(28,18,6,.84);backdrop-filter:blur(10px);color:#F3E8D8;font-size:14px}
+.top a{color:#F3E8D8;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600}
+.top img{width:28px;height:28px}
+.toc{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{white-space:nowrap;padding:6px 10px;border-radius:999px;font-weight:500;color:#E7D9C4}
+.toc a:hover{background:rgba(255,255,255,.1)}
+@media(max-width:760px){.toc{display:none}}
+
+.hero{position:relative;background:radial-gradient(1100px 600px at 75% 0%,#5A2E0A 0%,var(--night) 62%);color:#F3E8D8;overflow:hidden;padding:56px 0 44px}
+.hero h1{color:#fff;font-size:clamp(34px,6.5vw,58px);letter-spacing:-.025em;font-weight:800}
+.hero .lead{font-size:clamp(16px,2.2vw,19px);color:#E7D9C4;max-width:560px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}}
+.kick{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FCD34D;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.facts span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:14px}
+.facts b{color:#fff}
+.drip{animation:drip 3.2s cubic-bezier(.5,0,.8,.6) infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}10%{opacity:1}70%{transform:translateY(118px);opacity:1}80%,100%{transform:translateY(124px) scale(1.6,.3);opacity:0}}
+.sink{animation:sink 3.2s linear infinite;opacity:0}
+@keyframes sink{0%,72%{opacity:0;transform:translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(70px)}}
+
+section.s{padding:64px 0;border-bottom:1px solid var(--line)}
+section.dark{background:var(--night);color:#E7D9C4;border-bottom:none}
+section.dark h2,section.dark h3,section.dark b{color:#fff}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+section.dark .num{background:var(--acc)}
+.intro{max-width:740px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(28,18,6,.04)}
+section.dark .card{background:var(--night2);border-color:#3D2B15}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.two,.three{grid-template-columns:1fr}}
+.fig{margin-top:26px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+section.dark .cap{color:#B3A28B}
+svg{display:block;max-width:100%;height:auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:600;cursor:pointer;color:var(--head)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section.dark .btn{background:var(--night2);border-color:#4A361C;color:#F3E8D8}
+section.dark .btn.on{background:var(--acc);border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{border-left:4px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;font-size:15px}
+section.dark .note{background:#2A1D0E}
+.note.warn{border-color:var(--col)}
+.layer{cursor:pointer;transition:opacity .3s}
+.layer:hover{opacity:.85}
+.info{min-height:150px}
+.info .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:6px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.stat div{background:var(--soft);border-radius:12px;padding:8px 14px;font-size:14px}
+.stat b{font-size:20px;display:block}
+section.dark .stat div{background:#3D2B15;color:#E7D9C4}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bars .b{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:14px}
+@media(max-width:560px){.bars .b{grid-template-columns:1fr 52px}.bars .b .lab{grid-column:1/-1}}
+.track{height:18px;background:#3D2B15;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.6s cubic-bezier(.3,.9,.3,1)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:15px}
+.path .bx{padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);transition:all .5s}
+.path .ar{color:var(--mute);font-size:20px;transition:color .5s}
+.path .bx.dim{opacity:.35}
+.flow{stroke-dasharray:6 10;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--head);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.tw{overflow-x:auto}
+.tw table{min-width:560px}
+section.dark th{color:#fff}section.dark th,section.dark td{border-color:#3D2B15}
+.two.wide{grid-template-columns:1fr 2fr}@media(max-width:820px){.two.wide{grid-template-columns:1fr}}
+.lv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.q{margin-top:14px}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.q button{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#DCFCE7;border-color:var(--green)}
+.q button.no{background:#FFE4E6;border-color:var(--col)}
+.q .ex{font-size:15px;margin-top:8px;display:none}
+.q.done .ex{display:block}
+.tip{display:flex;gap:14px}
+.tip .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--soft)}
+.src li{margin:6px 0;font-size:14px}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:700px){.sx{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.sx>svg{min-width:720px}.swipe{display:block}}
+footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a href="/"><img src="/favicon.svg" alt="">← Visora</a>
+  <div class="toc">
+    <a href="#cau-truc">Cấu trúc da</a><a href="#tham">Thấm vào da</a><a href="#hai-duong">Uống vs bôi</a><a href="#collagen">Collagen</a><a href="#uv">Chống oxy hóa</a><a href="#sac-to">Sắc tố</a><a href="#dang">Các dạng</a><a href="#kiem-tra">Tự kiểm tra</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="kick">Khoa học về da</span>
+      <h1>Vitamin C đi vào da như thế nào?</h1>
+      <p class="lead">Một giọt serum phải vượt qua lớp sừng chống nước, len vào biểu bì, rồi xuống trung bì nơi collagen được tạo ra. Trang này đi theo hành trình đó và tóm lại các nghiên cứu nói gì về tác dụng của vitamin C trên da.</p>
+      <div class="facts">
+        <span>🧪 Thấm tốt khi <b>pH &lt; 3,5</b></span>
+        <span>📈 Hấp thu cao nhất ở <b>~20%</b></span>
+        <span>🧬 Đồng yếu tố của <b>enzym tạo collagen</b></span>
+      </div>
+    </div>
+    <svg viewBox="0 0 420 330" role="img" aria-label="Giọt serum vitamin C rơi xuống và thấm qua các lớp da">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+      <rect x="150" y="14" width="120" height="16" rx="5" fill="#3D2B15"/>
+      <path d="M180 30 h60 v18 q0 10 -10 10 h-40 q-10 0 -10 -10z" fill="#5A3A17"/>
+      <rect x="204" y="58" width="12" height="18" rx="4" fill="#5A3A17"/>
+      <g class="drip"><path d="M210 80 q-10 14 -10 22 a10 10 0 0 0 20 0 q0 -8 -10 -22z" fill="url(#hg)"/></g>
+      <rect x="20" y="206" width="380" height="16" fill="#E8C9A0"/>
+      <rect x="20" y="222" width="380" height="40" fill="#F6D3B8"/>
+      <rect x="20" y="262" width="380" height="60" rx="0" fill="#F9E4D4"/>
+      <g opacity=".5">
+        <path d="M30 285 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#E11D48" stroke-width="2"/>
+        <path d="M30 302 q20 10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#E11D48" stroke-width="2"/>
+      </g>
+      <g class="sink"><circle cx="200" cy="216" r="5" fill="#F59E0B"/><circle cx="214" cy="212" r="4" fill="#F59E0B"/><circle cx="222" cy="220" r="5" fill="#F59E0B"/></g>
+      <g font-size="12" fill="#F3E8D8" font-weight="600"><text x="20" y="200">lớp sừng</text><text x="330" y="246" fill="#7C2D12">biểu bì</text><text x="330" y="316" fill="#7C2D12">trung bì</text></g>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="s" id="cau-truc"><div class="wrap">
+  <span class="num">1</span>
+  <h2>Da có mấy lớp, và vitamin C nằm ở đâu?</h2>
+  <p class="intro">Da gồm <b>biểu bì</b> ở ngoài (nhiều tế bào, làm hàng rào bảo vệ) và <b>trung bì</b> bên dưới (ít tế bào, chủ yếu là mạng protein ngoại bào, tạo độ chắc và đàn hồi). Da khỏe tự nhiên chứa nhiều vitamin C, và <b>biểu bì chứa nhiều hơn trung bì</b>. Chạm vào từng lớp để xem nó làm gì.</p>
+  <div class="two fig">
+    <div class="sx"><svg id="skin" viewBox="0 0 520 420" role="img" aria-label="Mặt cắt da có thể chạm vào từng lớp">
+      <defs>
+        <pattern id="brick" width="40" height="14" patternUnits="userSpaceOnUse"><rect width="40" height="14" fill="#E8C9A0"/><rect x="1" y="1" width="36" height="5" rx="2" fill="#D9B07E"/><rect x="-19" y="8" width="36" height="5" rx="2" fill="#D9B07E"/><rect x="21" y="8" width="36" height="5" rx="2" fill="#D9B07E"/></pattern>
+      </defs>
+      <g class="layer" data-l="0"><rect x="10" y="30" width="500" height="34" fill="url(#brick)" stroke="#C99A62"/></g>
+      <g class="layer" data-l="1"><rect x="10" y="64" width="500" height="96" fill="#F6D3B8"/>
+        <g fill="#FBE3CF" stroke="#E9B892">
+          <ellipse cx="40" cy="82" rx="26" ry="10"/><ellipse cx="96" cy="82" rx="26" ry="10"/><ellipse cx="152" cy="82" rx="26" ry="10"/><ellipse cx="208" cy="82" rx="26" ry="10"/><ellipse cx="264" cy="82" rx="26" ry="10"/><ellipse cx="320" cy="82" rx="26" ry="10"/><ellipse cx="376" cy="82" rx="26" ry="10"/><ellipse cx="432" cy="82" rx="26" ry="10"/><ellipse cx="486" cy="82" rx="22" ry="10"/>
+          <circle cx="36" cy="112" r="14"/><circle cx="72" cy="112" r="14"/><circle cx="108" cy="112" r="14"/><circle cx="144" cy="112" r="14"/><circle cx="180" cy="112" r="14"/><circle cx="216" cy="112" r="14"/><circle cx="252" cy="112" r="14"/><circle cx="288" cy="112" r="14"/><circle cx="324" cy="112" r="14"/><circle cx="360" cy="112" r="14"/><circle cx="396" cy="112" r="14"/><circle cx="432" cy="112" r="14"/><circle cx="468" cy="112" r="14"/><circle cx="500" cy="112" r="10"/>
+          <rect x="22" y="134" width="22" height="22" rx="8"/><rect x="50" y="134" width="22" height="22" rx="8"/><rect x="78" y="134" width="22" height="22" rx="8"/><rect x="134" y="134" width="22" height="22" rx="8"/><rect x="162" y="134" width="22" height="22" rx="8"/><rect x="190" y="134" width="22" height="22" rx="8"/><rect x="246" y="134" width="22" height="22" rx="8"/><rect x="274" y="134" width="22" height="22" rx="8"/><rect x="302" y="134" width="22" height="22" rx="8"/><rect x="358" y="134" width="22" height="22" rx="8"/><rect x="386" y="134" width="22" height="22" rx="8"/><rect x="442" y="134" width="22" height="22" rx="8"/><rect x="470" y="134" width="22" height="22" rx="8"/>
+        </g>
+        <g fill="#7C4A21"><path d="M117 145 l-6 -14 m6 14 l8 -12 m-8 12 l0 -16" stroke="#7C4A21" stroke-width="2"/><circle cx="117" cy="146" r="7"/><circle cx="341" cy="146" r="7"/><path d="M341 145 l-7 -13 m7 13 l9 -11" stroke="#7C4A21" stroke-width="2"/><circle cx="229" cy="146" r="6"/></g>
+      </g>
+      <g class="layer" data-l="2"><rect x="10" y="160" width="500" height="180" fill="#F9E4D4"/>
+        <g fill="none" stroke="#E11D48" stroke-width="3" opacity=".55">
+          <path d="M20 190 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/><path d="M20 210 q30 14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+          <path d="M20 262 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/><path d="M20 282 q30 14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+          <path d="M20 318 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+        </g>
+        <g fill="#8B5CF6"><ellipse cx="120" cy="236" rx="16" ry="6"/><ellipse cx="330" cy="240" rx="16" ry="6"/><ellipse cx="420" cy="300" rx="14" ry="5"/><ellipse cx="200" cy="300" rx="14" ry="5"/></g>
+        <path d="M10 236 q120 30 250 0 t250 0" fill="none" stroke="#DC2626" stroke-width="8" opacity=".35"/>
+      </g>
+      <g class="layer" data-l="3"><rect x="10" y="340" width="500" height="70" fill="#FDF1C7"/>
+        <g fill="#FEF3C7" stroke="#EAC56B"><circle cx="50" cy="375" r="26"/><circle cx="110" cy="372" r="28"/><circle cx="172" cy="378" r="26"/><circle cx="234" cy="372" r="28"/><circle cx="296" cy="376" r="26"/><circle cx="358" cy="372" r="28"/><circle cx="420" cy="376" r="26"/><circle cx="476" cy="374" r="26"/></g>
+      </g>
+      <g font-size="13" font-weight="700" pointer-events="none">
+        <text x="16" y="22" fill="#7C2D12">Lớp sừng</text><text x="440" y="22" fill="#7C2D12">~10–20 µm</text>
+        <rect x="372" y="168" width="130" height="22" rx="6" fill="#fff" opacity=".85"/><text x="380" y="184" fill="#7C2D12">Trung bì</text>
+        <rect x="372" y="94" width="130" height="22" rx="6" fill="#fff" opacity=".85"/><text x="380" y="110" fill="#7C2D12">Biểu bì</text>
+        <rect x="372" y="348" width="130" height="22" rx="6" fill="#fff" opacity=".85"/><text x="380" y="364" fill="#7C2D12">Hạ bì (mỡ)</text>
+      </g>
+      <g pointer-events="none" font-size="12" fill="#1C1206"><text x="128" y="150">tế bào sắc tố</text><text x="140" y="231">nguyên bào sợi</text><text x="270" y="254">mạch máu</text></g>
+      <rect id="hl" x="10" y="30" width="500" height="34" fill="none" stroke="#EA7A0C" stroke-width="4" rx="4" pointer-events="none" style="transition:all .4s"/>
+    </svg></div>
+    <div class="card info" id="lInfo" aria-live="polite"></div>
+  </div>
+  <p class="swipe">← Vuốt ngang để xem cả hình</p>
+  <div class="row fig" id="lBtns"></div>
+</div></section>
+
+<!-- 2 -->
+<section class="s dark" id="tham"><div class="wrap">
+  <span class="num">2</span>
+  <h2>Cửa ải lớp sừng: vì sao cần pH thấp</h2>
+  <p class="intro">Vitamin C dạng tinh khiết (<b>L-ascorbic acid</b>) tan trong nước, còn lớp sừng thì kỵ nước. Ở pH cao, phân tử mất một proton và <b>mang điện âm</b>, càng khó lọt qua. Hằng số pKa của nó khoảng <b>4,2</b>: dưới mức này, phần lớn phân tử ở dạng <b>không mang điện</b>. Thí nghiệm trên da heo của nhóm Pinnell (2001) kết luận L-ascorbic acid phải được pha ở <b>pH dưới 3,5</b> mới vào được da.</p>
+  <div class="card fig">
+    <div class="row" id="phBtns"></div>
+    <div class="sx" style="margin-top:12px"><svg id="sim" viewBox="0 0 900 360" role="img" aria-label="Mô phỏng phân tử vitamin C thấm qua lớp sừng ở các mức pH"></svg></div>
+    <div class="stat" id="phStat"></div>
+    <p class="cap">Mô phỏng: chấm cam rỗng = phân tử không mang điện (lọt qua được), chấm có dấu “−” = ion ascorbate (bị lớp sừng chặn). Tỷ lệ tính theo phương trình Henderson–Hasselbalch với pKa 4,2. Đây là hình minh họa cơ chế, không phải số đo thực.</p>
+  </div>
+  <div class="two fig">
+    <div class="card"><h3>Nồng độ: nhiều hơn không phải tốt hơn</h3>
+      <svg viewBox="0 0 400 210" aria-label="Xu hướng hấp thu theo nồng độ">
+        <line x1="40" y1="170" x2="380" y2="170" stroke="#6B5537"/><line x1="40" y1="20" x2="40" y2="170" stroke="#6B5537"/>
+        <path id="cCurve" d="M40 165 C 120 140, 180 70, 245 45 C 290 30, 320 70, 370 95" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+        <line x1="245" y1="45" x2="245" y2="170" stroke="#FCD34D" stroke-dasharray="4 5"/>
+        <g font-size="12" fill="#E7D9C4"><text x="230" y="188">20%</text><text x="34" y="188">0</text><text x="352" y="188">30%</text><text x="46" y="18">lượng vào da</text><text x="252" y="40" fill="#FCD34D" font-weight="700">đỉnh</text></g>
+      </svg>
+      <p class="cap">Xu hướng (không vẽ theo số liệu gốc): trong nghiên cứu trên da heo, lượng vitamin C trong da tăng theo nồng độ đến 20%, rồi lại giảm khi cao hơn. Nhiều tổng quan coi khoảng 8% là ngưỡng tối thiểu để có tác dụng sinh học.</p>
+    </div>
+    <div class="card"><h3>Da “tích trữ” được vài ngày</h3>
+      <svg viewBox="0 0 400 210" aria-label="Mức vitamin C trong da khi bôi mỗi ngày rồi ngừng">
+        <line x1="40" y1="170" x2="380" y2="170" stroke="#6B5537"/><line x1="40" y1="20" x2="40" y2="170" stroke="#6B5537"/>
+        <rect x="40" y="20" width="102" height="150" fill="#F59E0B" opacity=".08"/>
+        <path d="M40 160 L74 100 L108 66 L142 52 L176 70 L210 86 L244 100 L278 112 L312 122 L346 130 L380 137" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/>
+        <g font-size="12" fill="#E7D9C4"><text x="50" y="38" fill="#FCD34D" font-weight="700">bôi mỗi ngày</text><text x="180" y="58">ngừng bôi → giảm dần</text><text x="34" y="188">ngày 0</text><text x="130" y="188">3</text><text x="340" y="188">ngày 10</text></g>
+      </svg>
+      <p class="cap">Minh họa từ kết quả Pinnell 2001: mức trong da bão hòa sau khoảng 3 lần bôi hằng ngày, và sau khi ngừng thì giảm một nửa trong khoảng 4 ngày.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<section class="s" id="hai-duong"><div class="wrap">
+  <span class="num">3</span>
+  <h2>Hai đường vào da: qua máu hoặc bôi ngoài</h2>
+  <p class="intro">Bình thường vitamin C đến da <b>từ máu</b>: mạch máu nằm ở trung bì, tế bào ở mọi lớp da có protein vận chuyển riêng (SVCT) để kéo vitamin C vào. Biểu bì không có mạch máu, nên tế bào sừng có khả năng vận chuyển vitamin C rất cao để bù lại. Uống thêm làm tăng vitamin C trong da, nhưng chỉ đến khi máu đã <b>bão hòa</b>; sau đó uống nhiều hơn cũng không tăng thêm. <b>Bôi ngoài</b> là cách duy nhất đẩy nồng độ trong da vượt mức đó.</p>
+  <div class="sx fig"><svg viewBox="0 0 900 330" role="img" aria-label="So sánh vitamin C đến da qua đường máu và qua bôi ngoài">
+    <rect x="0" y="60" width="900" height="26" fill="#E8C9A0"/><rect x="0" y="86" width="900" height="80" fill="#F6D3B8"/><rect x="0" y="166" width="900" height="150" fill="#F9E4D4"/>
+    <line x1="450" y1="20" x2="450" y2="320" stroke="#736B60" stroke-dasharray="5 6"/>
+    <text x="40" y="36" font-size="16" font-weight="800" fill="#1C1206">🧴 Bôi ngoài</text><text x="490" y="36" font-size="16" font-weight="800" fill="#1C1206">🍊 Uống vào → máu</text>
+    <g stroke="#F59E0B" stroke-width="5" fill="none" stroke-linecap="round"><path class="flow" d="M120 48 V 150"/><path class="flow" d="M200 48 V 140"/><path class="flow" d="M280 48 V 200"/><path class="flow" d="M360 48 V 120"/></g>
+    <text x="60" y="190" font-size="13" fill="#7C2D12" font-weight="600">vào từ trên, mạnh nhất ở biểu bì,</text><text x="60" y="208" font-size="13" fill="#7C2D12" font-weight="600">một phần xuống được trung bì</text>
+    <path d="M460 270 C 560 240, 700 300, 890 262" fill="none" stroke="#DC2626" stroke-width="16" opacity=".4"/>
+    <g stroke="#F59E0B" stroke-width="5" fill="none" stroke-linecap="round"><path class="flow" d="M560 258 V 110"/><path class="flow" d="M680 268 V 150"/><path class="flow" d="M800 262 V 120"/></g>
+    <text x="760" y="304" font-size="13" fill="#7C2D12" font-weight="600">mạch máu</text>
+    <g font-size="13" font-weight="700" fill="#1C1206"><rect x="600" y="186" width="160" height="40" rx="10" fill="#fff" stroke="#E7E1D6"/><text x="614" y="204">trần: máu bão hòa</text><text x="614" y="219" font-weight="500" font-size="12">uống thêm không tăng nữa</text></g>
+  </svg></div>
+  <p class="swipe">← Vuốt ngang để xem cả hình</p>
+  <div class="note fig">Tuổi tác làm giảm vitamin C ở cả biểu bì và trung bì. Tia UV và ô nhiễm (khói thuốc, ozon) làm hao vitamin C, chủ yếu ở biểu bì, tức đúng lớp hứng chịu trước.</div>
+</div></section>
+
+<!-- 4 -->
+<section class="s dark" id="collagen"><div class="wrap">
+  <span class="num">4</span>
+  <h2>Trong trung bì: vitamin C giúp “bện” collagen</h2>
+  <p class="intro">Collagen chiếm khoảng <b>3/4 khối lượng khô</b> của trung bì và do <b>nguyên bào sợi</b> tạo ra. Mỗi sợi collagen là <b>3 chuỗi protein xoắn vào nhau</b>. Để xoắn chặt, các gốc proline và lysine trên chuỗi phải được gắn nhóm –OH bởi hai enzym <b>prolyl hydroxylase</b> và <b>lysyl hydroxylase</b>. Hai enzym này cần ion sắt Fe²⁺; vitamin C giữ sắt ở dạng Fe²⁺ để enzym tiếp tục làm việc.</p>
+  <div class="card fig">
+    <div class="row"><button class="btn on" id="kYes">Đủ vitamin C</button><button class="btn" id="kNo">Thiếu vitamin C</button></div>
+    <div class="sx" style="margin-top:12px"><svg id="helix" viewBox="0 0 900 260" role="img" aria-label="Ba chuỗi collagen xoắn vào nhau khi đủ vitamin C và rời rạc khi thiếu"></svg></div>
+    <p id="kTxt" style="min-height:3.4em"></p>
+  </div>
+  <div class="three fig">
+    <div class="card"><h3>⚙️ Đồng yếu tố enzym</h3><p>Vitamin C trả sắt về dạng Fe²⁺ sau mỗi vòng phản ứng phụ, nên enzym gắn –OH không bị “kẹt”.</p></div>
+    <div class="card"><h3>🧬 Bật gen collagen</h3><p>Trong nuôi cấy nguyên bào sợi da người, vitamin C làm tăng collagen I và IV, làm mRNA collagen bền hơn và tăng chính kênh vận chuyển SVCT2.</p></div>
+    <div class="card"><h3>🍂 Khi thiếu hẳn</h3><p>Bệnh scorbut cho thấy rõ vai trò này: collagen tạo kém, mô liên kết yếu, mạch máu dễ vỡ, vết thương lâu lành.</p></div>
+  </div>
+</div></section>
+
+<!-- 5 -->
+<section class="s" id="uv"><div class="wrap">
+  <span class="num">5</span>
+  <h2>Chống oxy hóa: dọn gốc tự do do tia UV</h2>
+  <p class="intro">Tia UV tạo ra <b>gốc tự do</b> (các dạng oxy phản ứng) phá hủy tế bào, collagen và DNA. Vitamin C cho đi một electron để trung hòa chúng. Vitamin C <b>không phải kem chống nắng</b>: nó không hấp thụ tia UVA hay UVB, mà xử lý hậu quả sau khi tia đã vào da. Vitamin E nằm trong màng tế bào (phần dầu), vitamin C ở phần nước và giúp tái tạo vitamin E, nên hai chất bổ trợ nhau.</p>
+  <div class="two fig">
+    <div class="card">
+      <div class="row"><button class="btn" id="uNo">Không có vitamin C</button><button class="btn on" id="uYes">Có vitamin C</button></div>
+      <svg id="uvs" viewBox="0 0 440 300" style="margin-top:12px" role="img" aria-label="Tia UV tạo gốc tự do và vitamin C trung hòa chúng"></svg>
+      <p class="cap" id="uTxt"></p>
+    </div>
+    <div class="card" style="background:var(--night);border-color:var(--night);color:#E7D9C4" id="pfBox">
+      <h3 style="color:#fff">Bảo vệ khỏi UV gấp bao nhiêu lần?</h3>
+      <p class="cap" style="color:#B3A28B">Thí nghiệm trên da heo, đo bằng mức đỏ da và tế bào cháy nắng (Lin 2003, 2005)</p>
+      <div class="bars" id="pf"></div>
+      <p class="cap" style="color:#B3A28B">Công thức: 15% L-ascorbic acid + 1% vitamin E (+ 0,5% ferulic acid). Ferulic acid vừa làm dung dịch bền hơn vừa nhân đôi khả năng bảo vệ. Một thử nghiệm trên người (2008) với cùng công thức cũng cho thấy bảo vệ rõ rệt, nhưng số người tham gia ít.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 -->
+<section class="s" id="sac-to"><div class="wrap">
+  <span class="num">6</span>
+  <h2>Sắc tố: làm chậm dây chuyền tạo melanin</h2>
+  <p class="intro">Melanin được tạo trong <b>tế bào sắc tố</b> ở đáy biểu bì. Enzym <b>tyrosinase</b> (cần ion đồng) biến tyrosine thành DOPA rồi dopaquinone, sau đó mới thành melanin. Vitamin C tác động vào ion đồng ở trung tâm hoạt động của tyrosinase để kìm enzym, và khử dopaquinone ngược về DOPA, nên dây chuyền chạy chậm lại. Vì tác dụng ở biểu bì, đây là lớp vitamin C bôi ngoài với tới dễ nhất.</p>
+  <div class="card fig">
+    <div class="row"><button class="btn" id="mNo">Không có vitamin C</button><button class="btn on" id="mYes">Có vitamin C</button></div>
+    <div class="path" style="margin-top:16px" id="mPath">
+      <span class="bx">Tyrosine</span><span class="ar">→</span><span class="bx" id="mT">⚙️ tyrosinase</span><span class="ar">→</span><span class="bx">DOPA</span><span class="ar" id="mBack">⇄</span><span class="bx">Dopaquinone</span><span class="ar">→</span><span class="bx" id="mM">🟤 Melanin</span>
+    </div>
+    <svg viewBox="0 0 860 120" style="margin-top:14px" aria-label="Lượng melanin tạo ra"><rect x="0" y="40" width="860" height="40" rx="20" fill="#FBF3E4"/><rect id="mBar" x="0" y="40" width="800" height="40" rx="20" fill="#7C4A21" style="transition:width 1.2s"/><text x="10" y="28" font-size="14" font-weight="700" fill="#1C1206">Lượng melanin tạo ra (minh họa)</text></svg>
+    <p id="mTxt"></p>
+  </div>
+</div></section>
+
+<!-- 7 -->
+<section class="s dark" id="dang"><div class="wrap">
+  <span class="num">7</span>
+  <h2>Mạnh nhất cũng là dễ hỏng nhất</h2>
+  <p class="intro">L-ascorbic acid có tác dụng sinh học trực tiếp mạnh nhất, nhưng bị không khí, ánh sáng và nhiệt oxy hóa thành dehydroascorbic acid rồi phân hủy tiếp, dung dịch ngả vàng rồi nâu. Kéo thanh trượt để xem chai serum đổi màu khi bị phơi lâu (minh họa).</p>
+  <div class="two wide fig">
+    <div class="card" style="text-align:center">
+      <svg viewBox="0 0 220 260" style="margin:0 auto;max-width:220px" aria-label="Chai serum đổi màu theo mức oxy hóa">
+        <rect x="88" y="10" width="44" height="30" rx="6" fill="#5A3A17"/><rect x="80" y="38" width="60" height="16" rx="4" fill="#3D2B15"/>
+        <path d="M60 70 q0 -16 16 -16 h68 q16 0 16 16 v160 q0 18 -18 18 h-64 q-18 0 -18 -18z" fill="#fff" opacity=".12" stroke="#E7D9C4"/>
+        <path id="liq" d="M64 110 h92 v118 q0 16 -16 16 h-60 q-16 0 -16 -16z" fill="#FEF9C3"/>
+        <text x="110" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#7C2D12" id="liqT">C</text>
+      </svg>
+      <input type="range" id="ox" min="0" max="100" value="0" aria-label="Mức phơi không khí và ánh sáng">
+      <p id="oxTxt" style="margin:6px 0 0"></p>
+    </div>
+    <div class="card"><h3>Các dạng thường gặp</h3>
+      <div class="tw"><table>
+        <tr><th>Dạng</th><th>Độ bền</th><th>Thấm</th><th>Ghi chú</th></tr>
+        <tr><td><b>L-ascorbic acid</b></td><td><span class="lv" style="background:#EF4444"></span>kém</td><td>cần pH &lt; 3,5</td><td>có hoạt tính trực tiếp, nhiều dữ liệu nhất</td></tr>
+        <tr><td><b>Magnesium ascorbyl phosphate</b></td><td><span class="lv" style="background:#22C55E"></span>tốt</td><td>hạn chế</td><td>trong nghiên cứu Pinnell không làm tăng L-AA trong da</td></tr>
+        <tr><td><b>Ascorbyl palmitate</b></td><td><span class="lv" style="background:#F59E0B"></span>vừa</td><td>tan trong dầu</td><td>cũng không làm tăng L-AA trong da ở nghiên cứu trên</td></tr>
+        <tr><td><b>Ascorbyl glucoside</b></td><td><span class="lv" style="background:#22C55E"></span>tốt</td><td>trung bình</td><td>phải được enzym trong da cắt ra mới thành L-AA</td></tr>
+        <tr><td><b>Ascorbyl tetraisopalmitate</b></td><td><span class="lv" style="background:#22C55E"></span>tốt</td><td>tốt (ưa dầu)</td><td>thấm tốt hơn, nhưng mức chuyển thành L-AA còn khác nhau giữa các nghiên cứu</td></tr>
+      </table></div>
+      <p class="cap">Dẫn xuất bền hơn nhưng phải chuyển hóa thành L-ascorbic acid mới có tác dụng, và bằng chứng lâm sàng về chúng ít hơn.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 8 -->
+<section class="s" id="bang-chung"><div class="wrap">
+  <span class="num">8</span>
+  <h2>Bằng chứng mạnh đến đâu?</h2>
+  <div class="three fig">
+    <div class="card"><h3 style="color:var(--green)">✅ Khá chắc chắn</h3><p>Vitamin C cần cho tạo collagen. Muốn L-ascorbic acid thấm qua da thì công thức (pH, nồng độ) quyết định. Kết hợp C + E (+ ferulic) giảm tổn thương do UV trong thí nghiệm.</p></div>
+    <div class="card"><h3 style="color:var(--c)">🟡 Có dấu hiệu tốt</h3><p>Giảm nếp nhăn, cải thiện kết cấu da và làm mờ sắc tố trong một số thử nghiệm có đối chứng, nhưng các nghiên cứu thường nhỏ và ngắn.</p></div>
+    <div class="card"><h3 style="color:var(--col)">❓ Còn thiếu</h3><p>Nhiều dữ liệu thấm da đến từ da heo. Nồng độ tối ưu trong da người chưa rõ. Nhiều dẫn xuất chưa có đủ thử nghiệm lâm sàng.</p></div>
+  </div>
+  <h3 class="fig">Ý nghĩa thực tế</h3>
+  <div class="two" style="margin-top:12px">
+    <div class="tip"><div class="ic">☀️</div><div><b>Dùng kèm, không thay kem chống nắng.</b> Vitamin C dọn gốc tự do nhưng không chặn tia UV.</div></div>
+    <div class="tip"><div class="ic">🫙</div><div><b>Bảo quản kín, tối, mát.</b> Serum đã ngả nâu đậm là đã oxy hóa nhiều.</div></div>
+    <div class="tip"><div class="ic">🧪</div><div><b>Đọc thành phần.</b> Biết mình đang dùng L-ascorbic acid hay dẫn xuất nào, vì hai loại hoạt động khác nhau.</div></div>
+    <div class="tip"><div class="ic">🖐️</div><div><b>Thử vùng nhỏ trước.</b> pH thấp có thể gây châm chích hoặc kích ứng ở da nhạy cảm.</div></div>
+  </div>
+</div></section>
+
+<!-- quiz -->
+<section class="s" id="kiem-tra"><div class="wrap">
+  <h2>Tự kiểm tra</h2>
+  <div id="quiz"></div>
+</div></section>
+
+<section class="s" style="border:none"><div class="wrap">
+  <h2>Nguồn</h2>
+  <ul class="src">
+    <li>Pinnell SR và cs. (2001). <a href="https://pubmed.ncbi.nlm.nih.gov/11207686/">Topical L-ascorbic acid: percutaneous absorption studies</a>. Dermatol Surg 27(2).</li>
+    <li>Al-Niaimi F, Chiang NYZ (2017). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/">Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications</a>. J Clin Aesthet Dermatol.</li>
+    <li>Pullar JM, Carr AC, Vissers MCM (2017). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5579659/">The Roles of Vitamin C in Skin Health</a>. Nutrients 9(8).</li>
+    <li>Linus Pauling Institute. <a href="https://lpi.oregonstate.edu/mic/health-disease/skin-health/vitamin-C">Vitamin C and Skin Health</a>.</li>
+    <li>Lin JY và cs. (2003). <a href="https://pubmed.ncbi.nlm.nih.gov/12789176/">UV photoprotection by combination topical antioxidants vitamin C and vitamin E</a>. J Am Acad Dermatol.</li>
+    <li>Lin FH và cs. (2005). <a href="https://pubmed.ncbi.nlm.nih.gov/16185284/">Ferulic acid stabilizes a solution of vitamins C and E and doubles its photoprotection of skin</a>. J Invest Dermatol.</li>
+    <li>Murray JC và cs. (2008). <a href="https://pubmed.ncbi.nlm.nih.gov/18603326/">A topical antioxidant solution containing vitamins C and E stabilized by ferulic acid…</a> J Am Acad Dermatol.</li>
+    <li>Esfandiyari M, Ahmadi Ashtiani HR (2025). <a href="https://brieflands.com/articles/jssc-163798">Topical Vitamin C and Its Derivatives in Cosmetic Science</a>. J Skin Stem Cell.</li>
+    <li>Lee H và cs. (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9495646/">Ascorbic acid and collagen metabolism in skin aging</a> (tổng quan).</li>
+  </ul>
+</div></section>
+
+<footer class="wrap">Visora · Nội dung tổng hợp để học, không thay cho tư vấn của bác sĩ da liễu.</footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vis = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); if (e.isIntersecting) e.target.classList.add('in'); }), {threshold: .15});
+document.querySelectorAll('section.s .card, section.s h2, section.s .intro').forEach(n => { n.classList.add('reveal'); io.observe(n); });
+
+/* ---------- 1. layers ---------- */
+const L = [
+  {n:'Lớp sừng', c:'#C99A62', y:30, h:34, t:'Lớp ngoài cùng của biểu bì: các tế bào chết dẹt xếp như gạch, xen giữa là “vữa” lipid. Đây là hàng rào chống mất nước và cũng là cửa ải khó nhất với chất tan trong nước như vitamin C.', v:'Cản đường vitamin C bôi ngoài, nhất là khi nó mang điện.'},
+  {n:'Biểu bì', c:'#E9B892', y:64, h:96, t:'Chủ yếu là tế bào sừng (keratinocyte), sinh ra ở đáy rồi đẩy dần lên trên. Ở đáy có tế bào sắc tố tạo melanin. Biểu bì không có mạch máu.', v:'Nơi chứa nhiều vitamin C nhất. Tế bào sừng có khả năng hút vitamin C rất cao, và đây là lớp hao vitamin C trước tiên khi gặp UV hay khói bụi.'},
+  {n:'Trung bì', c:'#E11D48', y:160, h:180, t:'Ít tế bào, chủ yếu là mạng collagen (~75% khối lượng khô) và elastin. Nguyên bào sợi tạo ra mạng này. Có mạch máu nuôi cả biểu bì phía trên.', v:'Nơi vitamin C giúp tạo collagen. Vitamin C bôi ngoài đi qua biểu bì xuống được lớp này.'},
+  {n:'Hạ bì', c:'#EAC56B', y:340, h:70, t:'Lớp mỡ dưới da, giữ nhiệt và đệm lót.', v:'Không phải đích chính của vitamin C bôi ngoài.'}];
+const setL = i => { const d = L[i]; const hl = $('#hl'); hl.setAttribute('y', d.y); hl.setAttribute('height', d.h);
+  $('#lInfo').innerHTML = `<span class="tag" style="background:${d.c}22;color:${d.c === '#E11D48' ? '#9F1239' : '#7C2D12'}">${d.n}</span><p>${d.t}</p><p><b>Với vitamin C:</b> ${d.v}</p>`;
+  document.querySelectorAll('#lBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i)); };
+$('#lBtns').innerHTML = L.map((d, i) => `<button class="btn" data-i="${i}">${d.n}</button>`).join('');
+$('#lBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) setL(+b.dataset.i); };
+document.querySelectorAll('#skin .layer').forEach(g => g.onclick = () => setL(+g.dataset.l));
+setL(0);
+
+/* ---------- 2. pH simulation ---------- */
+const S = $('#sim'); const W = 900;
+el('rect', {x:0, y:0, width:W, height:110, fill:'#3B2410'}, S);
+el('rect', {x:0, y:110, width:W, height:40, fill:'#C99A62'}, S);
+for (let x = 0; x < W; x += 48) { el('rect', {x:x + 2, y:114, width:42, height:14, rx:3, fill:'#B4844E'}, S); el('rect', {x:x - 22, y:132, width:42, height:14, rx:3, fill:'#B4844E'}, S); }
+el('rect', {x:0, y:150, width:W, height:110, fill:'#F6D3B8'}, S);
+el('rect', {x:0, y:260, width:W, height:100, fill:'#F9E4D4'}, S);
+[['serum',20,26,'#FCD34D'],['lớp sừng',12,104,'#FCD34D'],['biểu bì',12,172,'#7C2D12'],['trung bì',12,282,'#7C2D12']].forEach(([t,x,y,c]) => { const n = el('text', {x, y, 'font-size':14, 'font-weight':700, fill:c}, S); n.textContent = t; });
+const cnt = el('text', {x:W - 14, y:350, 'text-anchor':'end', 'font-size':14, 'font-weight':700, fill:'#7C2D12'}, S);
+const P = []; let pH = 3.0, passed = 0, total = 0;
+const frac = p => 1 / (1 + Math.pow(10, p - 4.2));
+const mk = () => { const g = el('g', {}, S); el('circle', {r:9, fill:'none', stroke:'#F59E0B', 'stroke-width':3}, g); const m = el('text', {y:5, 'text-anchor':'middle', 'font-size':16, 'font-weight':800, fill:'#fff'}, g); m.textContent = '−'; return {g, m, x:0, y:0, vy:0, st:0}; };
+const spawn = p => { p.x = 30 + Math.random() * (W - 60); p.y = 20 + Math.random() * 60; p.vy = 30 + Math.random() * 30; p.neutral = Math.random() < frac(pH); p.st = 0; p.depth = 170 + Math.random() * 170;
+  p.g.querySelector('circle').setAttribute('fill', p.neutral ? 'none' : '#F59E0B'); p.m.style.display = p.neutral ? 'none' : ''; p.g.setAttribute('opacity', 1); };
+for (let i = 0; i < 46; i++) { const p = mk(); spawn(p); p.y = Math.random() * 90; P.push(p); }
+const phs = [[3.0,'pH 3,0'],[3.5,'pH 3,5'],[4.2,'pH 4,2'],[5.5,'pH 5,5'],[7.0,'pH 7 (trung tính)']];
+$('#phBtns').innerHTML = phs.map(([v, t]) => `<button class="btn" data-v="${v}">${t}</button>`).join('');
+const setPH = v => { pH = v; passed = 0; total = 0; P.forEach(spawn);
+  document.querySelectorAll('#phBtns .btn').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+  const f = frac(v); $('#phStat').innerHTML = `<div><b>${Math.round(f * 100)}%</b>không mang điện</div><div><b>${Math.round((1 - f) * 100)}%</b>mang điện âm</div><div><b>${v <= 3.5 ? 'Thấm tốt' : v <= 4.2 ? 'Một nửa bị chặn' : 'Hầu như bị chặn'}</b>qua lớp sừng</div>`; };
+$('#phBtns').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setPH(+b.dataset.v); };
+setPH(3.0);
+const stepSim = dt => { P.forEach(p => {
+  if (p.st === 0) { p.y += p.vy * dt; if (p.y > 104) { total++; if (p.neutral) { p.st = 1; } else { p.st = 2; p.vy = -40 - Math.random() * 30; } } }
+  else if (p.st === 1) { p.y += 70 * dt; p.x += Math.sin(p.y / 12) * .5; if (p.y > p.depth) { passed++; p.st = 3; p.t = 0; } }
+  else if (p.st === 2) { p.y += p.vy * dt; p.vy += 60 * dt; if (p.vy > 0 && p.y > 95) { p.st = 4; p.t = 0; } }
+  else { p.t += dt; p.g.setAttribute('opacity', Math.max(0, 1 - p.t)); if (p.t > 1) spawn(p); }
+  p.g.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`); });
+  cnt.textContent = total ? `vào da: ${passed}/${total} phân tử chạm lớp sừng` : ''; };
+
+/* ---------- 4. collagen helix ---------- */
+const HX = $('#helix'); let hasC = true, blend = 1;
+const cols = ['#FB7185', '#FBBF24', '#A78BFA'];
+const chains = cols.map(c => el('path', {fill:'none', stroke:c, 'stroke-width':7, 'stroke-linecap':'round'}, HX));
+const ohs = []; for (let i = 0; i < 9; i++) { const g = el('g', {}, HX); el('circle', {r:11, fill:'#F59E0B'}, g); const t = el('text', {y:4, 'text-anchor':'middle', 'font-size':10, 'font-weight':800, fill:'#1C1206'}, g); t.textContent = 'OH'; ohs.push(g); }
+const fe = el('text', {x:450, y:248, 'text-anchor':'middle', 'font-size':14, 'font-weight':700, fill:'#FCD34D'}, HX);
+let ht = 0;
+const drawHelix = () => { chains.forEach((c, k) => { let d = ''; for (let x = 30; x <= 870; x += 6) {
+    const ph = x / 38 + k * 2.094 + ht * 1.2; const tight = 26 + (1 - blend) * 40;
+    const wob = (1 - blend) * (Math.sin(x / 23 + k * 4 + ht * 2.3) * 34 + (k - 1) * 40);
+    const y = 120 + Math.sin(ph) * tight + wob; d += (x === 30 ? 'M' : 'L') + x + ' ' + y.toFixed(1) + ' '; }
+    c.setAttribute('d', d); c.setAttribute('opacity', .55 + .45 * blend); });
+  ohs.forEach((g, i) => { const x = 80 + i * 92; const y = 120 + Math.sin(x / 38 + ht * 1.2) * 26 + (1 - blend) * 0; g.setAttribute('transform', `translate(${x},${(y - 40).toFixed(1)})`); g.setAttribute('opacity', blend); });
+  fe.textContent = hasC ? 'Fe²⁺ được vitamin C giữ ở dạng hoạt động → enzym gắn –OH liên tục' : 'Fe²⁺ bị oxy hóa thành Fe³⁺ → enzym ngừng, chuỗi thiếu –OH'; fe.setAttribute('fill', hasC ? '#FCD34D' : '#FCA5A5'); };
+const setK = v => { hasC = v; $('#kYes').classList.toggle('on', v); $('#kNo').classList.toggle('on', !v);
+  $('#kTxt').innerHTML = v ? '<b>Đủ vitamin C:</b> các gốc proline/lysine được gắn –OH (chấm cam). Nhờ đó 3 chuỗi tạo liên kết hydro, xoắn chặt thành bó collagen bền ở nhiệt độ cơ thể và được tiết ra ngoài tế bào.' : '<b>Thiếu vitamin C:</b> chuỗi thiếu –OH nên không xoắn chặt được, collagen kém bền và bị tế bào phân hủy bớt trước khi kịp tiết ra.'; };
+$('#kYes').onclick = () => setK(true); $('#kNo').onclick = () => setK(false); setK(true);
+
+/* ---------- 5. UV ---------- */
+const U = $('#uvs'); let uC = true;
+el('rect', {x:0, y:170, width:440, height:22, fill:'#E8C9A0'}, U); el('rect', {x:0, y:192, width:440, height:108, fill:'#F6D3B8'}, U);
+el('circle', {cx:60, cy:44, r:26, fill:'#FCD34D'}, U);
+const rays = [0, 1, 2, 3].map(i => el('line', {x1:90 + i * 10, y1:60 + i * 6, x2:150 + i * 80, y2:200, stroke:'#A855F7', 'stroke-width':3, class:'flow'}, U));
+const R = [], C = [];
+for (let i = 0; i < 8; i++) { const g = el('g', {}, U); el('path', {d:'M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z', fill:'#EF4444'}, g); R.push({g, x:40 + Math.random() * 360, y:205 + Math.random() * 80, t:Math.random() * 3}); }
+for (let i = 0; i < 8; i++) { const g = el('g', {}, U); el('circle', {r:9, fill:'#F59E0B'}, g); const t = el('text', {y:4, 'text-anchor':'middle', 'font-size':11, 'font-weight':800, fill:'#fff'}, g); t.textContent = 'C'; C.push(g); }
+const uLab = el('text', {x:430, y:160, 'text-anchor':'end', 'font-size':13, 'font-weight':700, fill:'#7C2D12'}, U);
+const stepUV = dt => { R.forEach((r, i) => { r.t += dt; const cyc = 3; const k = (r.t % cyc) / cyc; if (k < dt / cyc * 1.5) { r.x = 40 + Math.random() * 360; r.y = 205 + Math.random() * 80; }
+    const life = uC ? Math.max(0, 1 - k * 2.5) : Math.min(1, k * 4); r.g.setAttribute('transform', `translate(${r.x.toFixed(0)},${r.y.toFixed(0)}) scale(${(.6 + .6 * life).toFixed(2)})`); r.g.setAttribute('opacity', life);
+    const c = C[i]; if (uC) { const q = Math.min(1, k * 2.5); c.setAttribute('transform', `translate(${(r.x - 30 + 30 * q).toFixed(0)},${(r.y + 20 - 20 * q).toFixed(0)})`); c.setAttribute('opacity', q < 1 ? 1 : Math.max(0, 1.4 - k * 2)); } else c.setAttribute('opacity', 0); });
+  uLab.textContent = uC ? 'vitamin C trung hòa gốc tự do' : 'gốc tự do tích tụ, phá tế bào'; };
+const setU = v => { uC = v; $('#uYes').classList.toggle('on', v); $('#uNo').classList.toggle('on', !v);
+  $('#uTxt').textContent = v ? 'Tia UV (tím) vẫn vào da, vì vitamin C không chặn tia. Nhưng mỗi gốc tự do (sao đỏ) vừa sinh ra đã bị vitamin C (cam) trung hòa.' : 'Không có chất chống oxy hóa đủ mạnh, gốc tự do tồn tại lâu hơn và tấn công màng tế bào, collagen, DNA. Bản thân tia UV cũng làm giảm vitamin C sẵn có trong da.'; };
+$('#uYes').onclick = () => setU(true); $('#uNo').onclick = () => setU(false); setU(true);
+const PF = [['Không bôi (nền)', 1, '#78716C'], ['Vitamin C + E', 4, '#FB923C'], ['C + E + ferulic acid', 8, '#F59E0B']];
+$('#pf').innerHTML = PF.map(([t, v, c]) => `<div class="b"><span class="lab">${t}</span><div class="track"><i style="background:${c}" data-w="${v / 8 * 100}"></i></div><b style="color:#fff">~${v}×</b></div>`).join('');
+const pfIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#pf i').forEach(i => i.style.width = i.dataset.w + '%'); }), {threshold: .4});
+pfIO.observe($('#pfBox'));
+
+/* ---------- 6. melanin ---------- */
+const setM = v => { $('#mYes').classList.toggle('on', v); $('#mNo').classList.toggle('on', !v);
+  $('#mT').textContent = v ? '⚙️ tyrosinase 🚫' : '⚙️ tyrosinase'; $('#mT').style.background = v ? '#FFE4E6' : ''; $('#mT').style.borderColor = v ? '#E11D48' : '';
+  $('#mBack').style.color = v ? '#EA7A0C' : ''; $('#mBack').textContent = v ? '⇇' : '→';
+  $('#mM').classList.toggle('dim', v); $('#mBar').setAttribute('width', v ? 360 : 800);
+  $('#mTxt').innerHTML = v ? '<b>Có vitamin C:</b> tyrosinase bị kìm, dopaquinone bị khử ngược về DOPA, nên ít melanin hơn. Đây là cơ chế đứng sau tác dụng làm đều màu da được báo cáo trong các nghiên cứu.' : '<b>Không có vitamin C:</b> dây chuyền chạy trọn vẹn, nhất là khi tia UV kích thích tế bào sắc tố.'; };
+$('#mYes').onclick = () => setM(true); $('#mNo').onclick = () => setM(false); setM(true);
+
+/* ---------- 7. oxidation ---------- */
+const lerp = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+const stops = [[254, 249, 195], [253, 224, 71], [217, 119, 6], [120, 53, 15]];
+const setOx = v => { const k = v / 100 * 3; const i = Math.min(2, Math.floor(k)); const c = lerp(stops[i], stops[i + 1], k - i);
+  $('#liq').setAttribute('fill', `rgb(${c})`); $('#liqT').setAttribute('fill', v > 60 ? '#FDE68A' : '#7C2D12');
+  $('#oxTxt').innerHTML = v < 20 ? '<b>Gần như trong:</b> phần lớn còn là L-ascorbic acid.' : v < 55 ? '<b>Ngả vàng:</b> đã bắt đầu oxy hóa thành dehydroascorbic acid.' : v < 80 ? '<b>Vàng cam:</b> oxy hóa nhiều, hoạt tính giảm rõ.' : '<b>Nâu:</b> đã phân hủy phần lớn.'; };
+$('#ox').oninput = e => setOx(+e.target.value); setOx(0);
+
+/* ---------- quiz ---------- */
+const QZ = [
+  ['Vì sao serum L-ascorbic acid thường được pha ở pH rất thấp?', ['Để diệt vi khuẩn trên da', 'Để phần lớn phân tử không mang điện, dễ qua lớp sừng hơn', 'Để da bong nhanh hơn'], 1, 'pKa ~4,2. Dưới pH 3,5 phần lớn phân tử trung hòa điện, lọt qua lớp sừng kỵ nước dễ hơn ion ascorbate.'],
+  ['Lớp nào của da chứa nhiều vitamin C nhất?', ['Biểu bì', 'Trung bì', 'Hạ bì'], 0, 'Biểu bì chứa nhiều vitamin C hơn trung bì, và cũng là lớp hao vitamin C trước khi gặp UV hay ô nhiễm.'],
+  ['Vitamin C giúp tạo collagen bằng cách nào?', ['Tự biến thành collagen', 'Giữ sắt ở dạng Fe²⁺ cho enzym gắn –OH vào chuỗi collagen', 'Hấp thụ tia UV'], 1, 'Nó là đồng yếu tố của prolyl và lysyl hydroxylase. Có –OH thì 3 chuỗi mới xoắn bền.'],
+  ['Câu nào đúng về vitamin C và kem chống nắng?', ['Vitamin C thay được kem chống nắng', 'Vitamin C không hấp thụ UV, nên chỉ bổ trợ chứ không thay thế', 'Vitamin C làm kem chống nắng mất tác dụng'], 1, 'Vitamin C xử lý gốc tự do sau khi tia UV đã vào da, chứ không chặn tia.'],
+  ['Uống thật nhiều vitamin C có làm vitamin C trong da tăng mãi không?', ['Có, càng uống càng tăng', 'Không, khi máu bão hòa thì da cũng không tăng thêm', 'Uống không ảnh hưởng gì tới da'], 1, 'Uống có làm tăng vitamin C trong da, nhưng chỉ đến khi nồng độ trong máu bão hòa.']];
+$('#quiz').innerHTML = QZ.map(([q, o], i) => `<div class="card q" data-q="${i}"><b>${i + 1}. ${q}</b><div class="opts">${o.map((t, j) => `<button data-j="${j}">${t}</button>`).join('')}</div><p class="ex"></p></div>`).join('');
+$('#quiz').onclick = e => { const b = e.target.closest('button'); if (!b) return; const box = b.closest('.q'); if (box.classList.contains('done')) return; const [, , a, ex] = QZ[+box.dataset.q];
+  box.querySelectorAll('button').forEach((x, j) => { if (j === a) x.classList.add('ok'); }); if (+b.dataset.j !== a) b.classList.add('no');
+  box.querySelector('.ex').innerHTML = (+b.dataset.j === a ? '✅ Chính xác. ' : '❌ Chưa đúng. ') + ex; box.classList.add('done'); };
+
+/* ---------- loop ---------- */
+const simBox = S.closest('.card'), hxBox = HX.closest('.card'), uvBox = U.closest('.card');
+[simBox, hxBox, uvBox].forEach(n => io.observe(n));
+let last = performance.now();
+const draw0 = () => { stepSim(0); drawHelix(); stepUV(0.01); };
+if (reduce) { draw0(); return; }
+const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (vis.has(simBox)) stepSim(dt);
+  if (vis.has(hxBox)) { ht += dt; blend += ((hasC ? 1 : 0) - blend) * Math.min(1, dt * 2.5); drawHelix(); }
+  if (vis.has(uvBox)) stepUV(dt);
+  requestAnimationFrame(loop); };
+draw0(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

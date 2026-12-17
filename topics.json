@@ -14,5 +14,21 @@
   "path": "chu-de/giac-ngu.html",
   "parts": 11,
   "added": "2026-12-17"
+ },
+ {
+  "id": "vitamin-c-da",
+  "title": "Vitamin C đi vào da như thế nào?",
+  "category": "Khoa học",
+  "emoji": "🍊",
+  "color": "#EA7A0C",
+  "summary": "Các lớp da, vì sao cần pH thấp để thấm, vitamin C giúp tạo collagen, chống gốc tự do do UV, làm chậm tạo melanin và các dạng vitamin C.",
+  "tags": [
+   "làn da",
+   "vitamin C",
+   "collagen"
+  ],
+  "path": "chu-de/vitamin-c-da.html",
+  "parts": 8,
+  "added": "2026-12-17"
  }
 ]
