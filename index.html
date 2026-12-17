@@ -74,7 +74,7 @@ function render() {
   $('#chips').innerHTML = cats.map(c => `<button class="${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const nq = norm($('#q').value.trim());
   const list = topics.filter(t => (cat === 'Tất cả' || t.category === cat) && (!nq || norm([t.title, t.summary, t.category, ...(t.tags || [])].join(' ')).includes(nq)));
-  $('#grid').innerHTML = list.length ? list.map(t => `<a class="card" href="${esc(t.path)}">
+  $('#grid').innerHTML = list.length ? list.map(t => `<a class="card" data-id="${esc(t.id)}" href="${esc(t.path)}">
     <div class="thumb">${wave(t.color || '#6366F1')}<span class="em">${esc(t.emoji || '✨')}</span></div>
     <div class="body"><span class="cat" style="color:${esc(t.color)}">${esc(t.category)}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p>
     <div class="meta">${t.parts ? `<span>${t.parts} phần</span>` : ''}${(t.tags || []).slice(0, 3).map(g => `<span>#${esc(g)}</span>`).join('')}</div></div></a>`).join('')
@@ -84,5 +84,6 @@ $('#chips').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { ca
 $('#q').oninput = render;
 fetch('topics.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { topics = j; render(); }).catch(() => { $('#grid').innerHTML = '<p class="empty">Chưa tải được danh sách chủ đề.</p>'; });
 </script>
+<script src="/edit.js" defer></script>
 </body>
 </html>
