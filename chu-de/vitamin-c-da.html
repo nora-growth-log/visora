@@ -258,6 +258,8 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
 .ptag.ok{color:#15803D!important}.ptag.no{color:#BE123C!important}
 .pair .card:has(.ptag.ok){border-top:4px solid #16A34A}.pair .card:has(.ptag.no){border-top:4px solid #E11D48}
 @media(max-width:700px){.ptag,.ptag.ok,.ptag.no{font-size:12px!important;gap:6px}.ptag svg{width:18px;height:18px}}
+
+.stage,section.dark .stage,.hero .stage,.pair .stage{border:none!important;border-radius:0}
 </style>
 </head>
 <body>
@@ -289,7 +291,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
         <span>🧬 Đồng yếu tố của <b>enzym tạo collagen</b></span>
       </div>
     </div>
-    <div class="stage"><canvas class="v3d" id="v-hero" aria-label="Khối da 3D mặt cắt: giọt serum vitamin C rơi xuống và thấm vào các lớp da"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="stage"><canvas class="v3d" id="v-hero" aria-label="Khối da 3D mặt cắt: giọt serum vitamin C rơi xuống và thấm vào các lớp da"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
   </div>
 </header>
 
@@ -300,7 +302,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">1</span><h2>Phân tử nhỏ, cho đi electron rất dễ</h2></div>
   <p class="intro">Vitamin C (L-ascorbic acid, C₆H₈O₆) là một vòng 5 cạnh nhỏ. Cấu trúc này quyết định cả điểm mạnh lẫn điểm yếu của nó:</p><ul class="pts intro"><li><b>Nhóm enediol</b> (hai –OH gắn trên liên kết đôi C=C) cho đi electron rất dễ → chất chống oxy hóa mạnh.</li><li>Cũng vì dễ cho electron, nó <b>dễ bị không khí, ánh sáng, kim loại oxy hóa</b> → kém bền.</li><li>Bốn nhóm –OH làm phân tử <b>rất ưa nước</b>: tan tốt trong nước nhưng khó qua lớp sừng nhiều lipid.</li></ul>
   <div class="two fig dxgrid">
-    <div class="stage"><canvas class="v3d" id="v-mol" aria-label="Mô hình 3D phân tử vitamin C và các dạng oxy hóa"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="stage"><canvas class="v3d" id="v-mol" aria-label="Mô hình 3D phân tử vitamin C và các dạng oxy hóa"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
     <div class="card"><div class="row" id="molBtns"><button class="btn" data-i="0">Ascorbic acid</button><button class="btn" data-i="1">Ascorbate</button><button class="btn" data-i="2">Gốc ascorbyl</button><button class="btn" data-i="3">DHA</button></div><p id="molTxt" style="margin-top:12px"></p></div>
   </div>
   <p class="cap">Mô hình dựng gần đúng hình học thật: vòng lacton phẳng, chuỗi bên 2 carbon mang 2 nhóm –OH. Ba dạng sau là những gì xảy ra khi vitamin C mất proton (phụ thuộc pH) và cho đi electron (khi chống oxy hóa).</p>
@@ -311,7 +313,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">2</span><h2>Da có mấy lớp, và vitamin C nằm ở đâu?</h2></div>
   <p class="intro">Da có ba lớp chính:</p><ul class="pts intro"><li><b>Biểu bì</b> ở ngoài: nhiều tế bào, làm hàng rào bảo vệ.</li><li><b>Trung bì</b> ở giữa: chủ yếu là mạng collagen và elastin, có mạch máu, nang lông, tuyến.</li><li><b>Hạ bì</b> ở dưới: mỡ.</li><li>Da khỏe chứa nhiều vitamin C; <b>biểu bì chứa nhiều hơn trung bì</b>.</li></ul><p class="intro">Chọn một lớp, hoặc chạm thẳng vào mặt cắt.</p>
   <div class="two fig dxgrid">
-    <div class="stage"><canvas class="v3d" id="v-skin" aria-label="Khối da 3D có thể chạm vào từng lớp"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="stage"><canvas class="v3d" id="v-skin" aria-label="Khối da 3D có thể chạm vào từng lớp"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
     <div class="card info" id="lInfo" aria-live="polite"></div>
   </div>
   <div class="row fig" id="lBtns"></div>
@@ -324,7 +326,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <p class="intro">Lớp sừng giống bức tường <b>gạch và vữa</b>:</p><ul class="pts intro"><li>Gạch là tế bào chết dẹt; vữa là lipid. Chất muốn đi qua phải len theo vữa lipid.</li><li>Vitamin C tan trong nước. Ở pH cao nó mất proton, <b>mang điện âm</b> và càng khó lọt qua.</li><li>pKa khoảng <b>4,2</b>: dưới mức này phần lớn phân tử <b>không mang điện</b>.</li><li>Thí nghiệm của nhóm Pinnell (2001) trên da heo: L-ascorbic acid phải ở <b>pH dưới 3,5</b> mới vào được da.</li></ul>
   <div class="card fig">
     <div class="row" id="phBtns"></div>
-    <div class="stage" style="margin-top:12px"><canvas class="v3d" id="v-ph" aria-label="Mô phỏng 3D phân tử vitamin C thấm qua lớp sừng ở các mức pH"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="stage" style="margin-top:12px"><canvas class="v3d" id="v-ph" aria-label="Mô phỏng 3D phân tử vitamin C thấm qua lớp sừng ở các mức pH"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
     <div class="stat" id="phStat"></div>
     <p class="cap">Mô phỏng: cầu cam = phân tử không mang điện (len qua vữa lipid được), cầu có dấu “−” xanh = ion ascorbate (bị lớp sừng đẩy lại). Tỷ lệ tính theo phương trình Henderson–Hasselbalch với pKa 4,2. Đây là hình minh họa cơ chế, không phải số đo thực.</p>
   </div>
@@ -354,7 +356,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
 <section class="s" id="hai-duong"><div class="wrap">
   <div class="shead"><span class="num">4</span><h2>Hai đường vào da: qua máu hoặc bôi ngoài</h2></div>
   <ul class="pts intro"><li>Bình thường vitamin C đến da <b>từ máu</b>: mao mạch ở trung bì, tế bào có protein vận chuyển riêng (SVCT) để kéo vitamin C vào.</li><li>Biểu bì không có mạch máu, nên tế bào sừng có khả năng vận chuyển vitamin C rất cao để bù lại.</li><li>Uống thêm làm tăng vitamin C trong da, nhưng chỉ đến khi máu đã <b>bão hòa</b>.</li><li><b>Bôi ngoài</b> là cách duy nhất đẩy nồng độ trong da vượt mức đó.</li></ul>
-  <div class="stage fig"><canvas class="v3d" id="v-route" aria-label="So sánh 3D vitamin C đến da qua đường máu và qua bôi ngoài"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+  <div class="stage fig"><canvas class="v3d" id="v-route" aria-label="So sánh 3D vitamin C đến da qua đường máu và qua bôi ngoài"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
   <div class="note fig">Tuổi tác làm giảm vitamin C ở cả biểu bì và trung bì. Tia UV và ô nhiễm (khói thuốc, ozon) làm hao vitamin C, chủ yếu ở biểu bì, tức đúng lớp hứng chịu trước.</div>
 </div></section>
 
@@ -363,9 +365,9 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">5</span><h2>Trong trung bì: vitamin C giúp “bện” collagen</h2></div>
   <ul class="pts intro"><li>Collagen chiếm khoảng <b>3/4 khối lượng khô</b> của trung bì, do <b>nguyên bào sợi</b> tạo ra.</li><li>Mỗi phân tử collagen là <b>3 chuỗi protein xoắn vào nhau</b>; cứ 3 gốc có 1 glycine nhỏ nằm ở trục.</li><li>Để xoắn chặt, proline và lysine phải được gắn –OH bởi <b>prolyl hydroxylase</b> và <b>lysyl hydroxylase</b>.</li><li>Hai enzym này cần ion sắt Fe²⁺; <b>vitamin C giữ sắt ở dạng Fe²⁺</b> để enzym tiếp tục làm việc.</li></ul>
   <div class="pair fig">
-    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Đủ vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-yes" aria-label="Xoắn ba collagen 3D khi đủ vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Đủ vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-yes" aria-label="Xoắn ba collagen 3D khi đủ vitamin C"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <ul class="pts"><li>Các gốc proline, lysine được gắn –OH (chấm cam).</li><li>Ba chuỗi tạo liên kết hydro, xoắn chặt thành phân tử collagen bền.</li><li>Collagen được tiết ra ngoài tế bào để kết thành sợi.</li></ul></div>
-    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Thiếu vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-no" aria-label="Xoắn ba collagen 3D khi thiếu vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Thiếu vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-no" aria-label="Xoắn ba collagen 3D khi thiếu vitamin C"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <ul class="pts"><li>Sắt trong enzym kẹt ở dạng Fe³⁺, enzym ngừng làm việc.</li><li>Chuỗi thiếu –OH nên xoắn lỏng, kém bền.</li><li>Tế bào phân hủy bớt collagen lỗi trước khi kịp tiết ra.</li></ul></div>
   </div>
   <div class="three fig">
@@ -380,9 +382,9 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">6</span><h2>Chống oxy hóa: dọn gốc tự do do tia UV</h2></div>
   <ul class="pts intro"><li>Tia UV tạo ra <b>gốc tự do</b> (dạng oxy phản ứng) phá hủy tế bào, collagen và DNA.</li><li>Vitamin C cho đi một electron để trung hòa chúng.</li><li>Vitamin C <b>không phải kem chống nắng</b>: nó không hấp thụ UVA hay UVB, mà xử lý hậu quả sau khi tia đã vào da.</li></ul>
   <div class="pair fig">
-    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-no" aria-label="Tia UV tạo gốc tự do trong biểu bì khi không có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-no" aria-label="Tia UV tạo gốc tự do trong biểu bì khi không có vitamin C"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <ul class="pts"><li>Gốc tự do (sao đỏ) tồn tại lâu hơn.</li><li>Chúng tấn công màng tế bào, collagen, DNA.</li></ul></div>
-    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-yes" aria-label="Vitamin C trung hòa gốc tự do do tia UV"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-yes" aria-label="Vitamin C trung hòa gốc tự do do tia UV"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <ul class="pts"><li>Tia UV vẫn vào da: vitamin C không chặn tia.</li><li>Gốc tự do vừa sinh ra bị vitamin C (cầu cam) trung hòa.</li></ul></div>
   </div>
   <div class="legend fig"><span><i style="background:#EF4444"></i>gốc tự do (dạng oxy phản ứng, ROS)</span><span><i style="background:#F59E0B"></i>vitamin C</span><span><i style="background:#A855F7"></i>tia UV</span></div>
@@ -402,10 +404,10 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">7</span><h2>Sắc tố: làm chậm dây chuyền tạo melanin</h2></div>
   <ul class="pts intro"><li>Melanin được tạo trong <b>tế bào sắc tố</b> (melanocyte) ở lớp đáy, bên trong túi nhỏ gọi là <b>melanosome</b>.</li><li>Mỗi tế bào sắc tố vươn <b>tua</b> sang khoảng 30–40 tế bào sừng và chuyền melanosome cho chúng; melanin tụ thành “mũ” che nhân khỏi UV.</li><li>Enzym <b>tyrosinase</b> (cần ion đồng) biến tyrosine thành DOPA rồi dopaquinone.</li><li>Vitamin C <b>kìm tyrosinase</b> và <b>khử dopaquinone</b> ngược lại, nên dây chuyền chạy chậm.</li></ul>
   <div class="pair fig">
-    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-no" aria-label="Tế bào sắc tố tạo nhiều melanin khi không có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-no" aria-label="Tế bào sắc tố tạo nhiều melanin khi không có vitamin C"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <ul class="pts"><li>Tyrosinase hoạt động mạnh (chấm xanh lá).</li><li>Nhiều melanosome được chuyền qua tua sang tế bào sừng.</li><li>Melanin tụ thành “mũ” che nhân → da sẫm hơn.</li></ul>
       <div class="mbar"><i style="width:93%"></i></div><p class="cap">Lượng melanin (minh họa)</p></div>
-    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-yes" aria-label="Tế bào sắc tố tạo ít melanin khi có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-yes" aria-label="Tế bào sắc tố tạo ít melanin khi có vitamin C"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <ul class="pts"><li>Tyrosinase bị kìm (chấm xám).</li><li>Dopaquinone bị khử ngược về DOPA.</li><li>Ít melanosome hơn → màu da đều hơn.</li></ul>
       <div class="mbar"><i style="width:42%"></i></div><p class="cap">Lượng melanin (minh họa)</p></div>
   </div>
@@ -422,7 +424,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <ul class="pts intro"><li>L-ascorbic acid có tác dụng sinh học trực tiếp mạnh nhất.</li><li>Nhưng không khí, ánh sáng, nhiệt và ion kim loại oxy hóa nó thành dehydroascorbic acid rồi phân hủy tiếp.</li><li>Dấu hiệu: dung dịch ngả vàng rồi nâu.</li></ul><p class="intro">Kéo thanh trượt để xem chai serum đổi màu khi bị phơi lâu (minh họa).</p>
   <div class="two fig bottle">
     <div class="card" style="text-align:center">
-      <div class="stage"><canvas class="v3d" id="v-bottle" aria-label="Chai serum 3D đổi màu theo mức oxy hóa"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+      <div class="stage"><canvas class="v3d" id="v-bottle" aria-label="Chai serum 3D đổi màu theo mức oxy hóa"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <input type="range" id="ox" min="0" max="100" value="0" aria-label="Mức phơi không khí và ánh sáng">
       <p id="oxTxt" style="margin:6px 0 0"></p>
     </div>
@@ -436,7 +438,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <ul class="pts intro"><li>Dẫn xuất là vitamin C được <b>gắn thêm một nhóm</b>: phosphate, đường glucose, nhóm ethyl hoặc đuôi acid béo.</li><li>Mục đích: <b>bền hơn</b> hoặc <b>dễ đi qua lớp sừng hơn</b>.</li><li>Đổi lại, phần lớn phải được <b>enzym trong da cắt nhóm đó ra</b> mới thành vitamin C hoạt động.</li></ul><p class="intro">Chọn từng dạng để xem nó đi đến đâu và bị cắt ở đâu.</p>
   <div class="row fig" id="dxBtns"></div>
   <div class="two fig dxgrid">
-    <div class="card" style="padding:12px"><div class="stage"><canvas class="v3d" id="v-dx" aria-label="Mô phỏng 3D dẫn xuất vitamin C thấm vào da và được enzym cắt thành vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card" style="padding:12px"><div class="stage"><canvas class="v3d" id="v-dx" aria-label="Mô phỏng 3D dẫn xuất vitamin C thấm vào da và được enzym cắt thành vitamin C"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
       <div class="legend" id="dxLeg"></div>
       <p class="cap">Hình minh họa cơ chế. Tỷ lệ lọt qua và độ sâu chỉ để so sánh tương đối giữa các dạng, không phải số đo.</p></div>
     <div class="card dxinfo" id="dxInfo" aria-live="polite"></div>
@@ -465,7 +467,7 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <p class="intro">Câu hỏi quan trọng nhất: <b>màu hay tổn thương nằm ở đâu trong da?</b></p><ul class="pts intro"><li><b>Melanin dư ở biểu bì</b> (thâm nâu, da xỉn, tàn nhang): đúng “sân nhà” của vitamin C.</li><li><b>Màu do mạch máu</b> (thâm đỏ): vitamin C ít tác động.</li><li><b>Melanin đã xuống trung bì</b> (thâm xám) hoặc <b>mất mô</b> (sẹo rỗ): vitamin C không với tới.</li></ul><p class="intro">Chọn từng tình trạng để xem <b>ảnh thật</b> và vị trí trong khối da. Chấm cam là vitamin C bôi ngoài; vùng cam nhạt là nơi nó với tới.</p>
   <div class="row fig" id="cBtns"></div>
   <div class="two fig dxgrid">
-    <div class="stage"><canvas class="v3d" id="v-cond" aria-label="Khối da 3D cho thấy vị trí của từng loại thâm và tình trạng da"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="stage"><canvas class="v3d" id="v-cond" aria-label="Khối da 3D cho thấy vị trí của từng loại thâm và tình trạng da"></canvas><span class="hint">Chạm chấm cam để xem tên · kéo để xoay</span></div>
     <div class="card dxinfo" id="cInfo" aria-live="polite"></div>
   </div>
   <div class="note fig">Mẹo phân biệt tại nhà: ấn nhẹ một miếng kính hoặc nắp chai trong suốt lên vết thâm. Vết <b>nhạt đi khi ấn</b> thường là do mạch máu (thâm đỏ). Vết <b>vẫn giữ màu nâu</b> là do melanin. Đốm thay đổi kích thước, màu, bờ không đều hoặc chảy máu cần được khám, không tự điều trị.</div>
