@@ -28,12 +28,22 @@ class View {
     this.pivot = new THREE.Group(); this.root = new THREE.Group(); this.scene.add(this.pivot); this.pivot.add(this.root);
     const c = opt.center || [0, 0, 0]; this.root.position.set(-c[0], -c[1], -c[2]);
     this.yaw = this.ty = this.baseYaw = opt.yaw || 0; this.pitch = this.tp = opt.pitch || 0;
-    this.sway = opt.sway ?? .12; this.t = 0; this.userAt = -1e9; this.ready = false; this.visible = false; this.dirty = true;
+    this.zoom = opt.zoom || 1.12; this.sway = opt.sway ?? .12; this.t = 0; this.userAt = -1e9; this.ready = false; this.visible = false; this.dirty = true;
     views.push(this); vio.observe(this.canvas); this.bind();
   }
   init() { if (this.ready || !R) return; this.ready = true; lights(this.scene, this.opt.dark); this.setup(this); }
   bind() {
     const c = this.canvas; let d = null;
+    const zm = f => { this.zoom = clamp(this.zoom * f, .45, 2.6); this.dirty = true; this.userAt = performance.now(); };
+    let act = false; c.addEventListener('pointerdown', () => { act = true; }); c.addEventListener('pointerleave', () => { act = false; });
+    c.addEventListener('wheel', e => { if (!(e.ctrlKey || act)) return; e.preventDefault(); zm(Math.exp(e.deltaY * .0015)); }, {passive: false});
+    const st = c.closest('.stage'); if (st) { const b = document.createElement('div'); b.className = 'zbar';
+      b.innerHTML = '<button type="button" aria-label="Phóng to">＋</button><button type="button" aria-label="Thu nhỏ">－</button><button type="button" aria-label="Đặt lại góc nhìn">⟲</button>';
+      const [bi, bo, br] = b.children; bi.onclick = () => zm(.82); bo.onclick = () => zm(1.22); br.onclick = () => { this.zoom = this.opt.zoom || 1.12; this.ty = this.baseYaw; this.tp = this.opt.pitch || 0; this.userAt = -1e9; this.dirty = true; };
+      st.appendChild(b); }
+    const pts = new Map(); let pd = 0;
+    c.addEventListener('pointerdown', e => { pts.set(e.pointerId, e); }); c.addEventListener('pointerup', e => { pts.delete(e.pointerId); pd = 0; }); c.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pd = 0; });
+    c.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; const dd = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pd) zm(pd / dd); pd = dd; } });
     c.addEventListener('pointerdown', e => { d = {x: e.clientX, y: e.clientY, yaw: this.ty, p: this.tp, moved: false}; });
     c.addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
       if (!d.moved && Math.abs(dx) + Math.abs(dy) > 6) { d.moved = true; try { c.setPointerCapture(e.pointerId); } catch (_) {} }
@@ -53,17 +63,17 @@ class View {
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     if (w > RW || h > RH) { RW = Math.max(RW, w); RH = Math.max(RH, h); R.setSize(RW, RH, false); }
     const asp = w / h, cam = this.camera, o = this.opt, look = V3(...(o.look || [0, 0, 0]));
-    const k = Math.max(1, Math.pow((o.refAspect || 1.6) / asp, .85));
+    const k = Math.max(1, Math.pow((o.refAspect || 1.6) / asp, .85)) * this.zoom;
     cam.aspect = asp; cam.position.copy(V3(...(o.cam || [0, 0, 10])).sub(look).multiplyScalar(k).add(look)); cam.lookAt(look); cam.updateProjectionMatrix();
     R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(this.scene, cam);
     const x = this.ctx; x.clearRect(0, 0, w, h); x.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h);
-    this.w = w; this.h = h; if (this.overlay) { x.save(); this.overlay(x, w, h); x.restore(); }
+    this.w = w; this.h = h; this._boxes = []; if (this.overlay) { x.save(); this.overlay(x, w, h); x.restore(); }
   }
   proj(p) { const v = this.root.localToWorld(p.clone()).project(this.camera); return {x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h, z: v.z}; }
 }
 
 function lights(s) {
-  s.add(new THREE.HemisphereLight(0xffffff, 0xfff4f8, 1.7)); s.add(new THREE.AmbientLight(0xffffff, .55));
+  s.add(new THREE.HemisphereLight(0xffffff, 0xfff4f8, 1.45)); s.add(new THREE.AmbientLight(0xffffff, .4));
   const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(5, 9, 7); s.add(d);
   const f = new THREE.DirectionalLight(0xffffff, .8); f.position.set(-7, 3, 6); s.add(f);
 }
@@ -94,7 +104,10 @@ function tag(x, v, p, text, o = {}) {
   o = {...o, dark: false};
   const a = v.proj(p); if (a.z > 1) return; const s = DPR, dx = (o.dx ?? 36) * s, dy = (o.dy ?? -26) * s;
   x.font = `${o.w || 600} ${(o.fs || 12.5) * s}px ${FONT}`; const tw = x.measureText(text).width, ph = 22 * s, pw = tw + 16 * s;
+  if (!v._boxes) v._boxes = [];
   let bx = o.edge === 'left' ? 10 * s : o.edge === 'right' ? v.w - pw - 10 * s : a.x + dx - (dx < 0 ? pw : 0), by = a.y + dy - ph / 2; bx = clamp(bx, 4 * s, v.w - pw - 4 * s); by = clamp(by, 4 * s, v.h - ph - 4 * s);
+  for (let k = 0; k < 12; k++) { const hit = v._boxes.find(b => bx < b[0] + b[2] && bx + pw > b[0] && by < b[1] + b[3] + 3 * s && by + ph + 3 * s > b[1]); if (!hit) break; by = hit[1] + hit[3] + 4 * s; if (by + ph > v.h - 4 * s) by = 4 * s; }
+  v._boxes.push([bx, by, pw, ph]);
   x.strokeStyle = o.dark ? 'rgba(255,240,220,.75)' : 'rgba(28,18,6,.7)'; x.lineWidth = 1.4 * s;
   x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(o.edge === 'left' ? bx + pw : o.edge === 'right' ? bx : clamp(a.x + dx, bx, bx + pw), by + ph / 2); x.stroke();
   x.fillStyle = o.dark ? '#FCD34D' : '#EA7A0C'; x.beginPath(); x.arc(a.x, a.y, 3.2 * s, 0, 7); x.fill();
@@ -203,7 +216,7 @@ function paintFace(f) {
 
 function paintTop(cv, bump) {
   const PT = cv.width / W, g = cv.getContext('2d'), b = bump && bump.getContext('2d'); seed = 4242;
-  g.fillStyle = '#FAEBCD'; g.fillRect(0, 0, cv.width, cv.height); if (b) { b.fillStyle = '#808080'; b.fillRect(0, 0, cv.width, cv.height); }
+  g.fillStyle = '#F0D6AE'; g.fillRect(0, 0, cv.width, cv.height); if (b) { b.fillStyle = '#808080'; b.fillRect(0, 0, cv.width, cv.height); }
   for (let i = 0; i < 6000; i++) { g.fillStyle = sr() < .5 ? 'rgba(255,240,225,.10)' : 'rgba(140,70,40,.07)'; g.beginPath(); g.arc(sr(0, cv.width), sr(0, cv.height), sr(.6, 2), 0, 7); g.fill(); }
   const grid = (st, alpha, lw) => { const pts = []; for (let y = -st; y < cv.height + st; y += st) { const row = []; for (let x = -st; x < cv.width + st; x += st) row.push([x + sr(-st * .35, st * .35), y + sr(-st * .35, st * .35)]); pts.push(row); }
     const line = (p, q) => { [g, b].forEach((c, k) => { if (!c) return; c.strokeStyle = k ? `rgba(20,20,20,${alpha + .2})` : `rgba(150,96,52,${alpha + .15})`; c.lineWidth = lw; c.beginPath(); c.moveTo(...p); c.quadraticCurveTo((p[0] + q[0]) / 2 + sr(-3, 3), (p[1] + q[1]) / 2 + sr(-3, 3), ...q); c.stroke(); }); };
@@ -218,10 +231,10 @@ let ASSETS = null;
 function skinAssets() {
   if (ASSETS) return ASSETS;
   const faces = {};
-  for (const k in FACES) { const p = paintFace(FACES[k]); p.tex = canvasTex(p.cv); p.mat = new THREE.MeshStandardMaterial({map: p.tex, roughness: .7, emissive: '#ffffff', emissiveMap: p.tex, emissiveIntensity: .32}); faces[k] = p; }
+  for (const k in FACES) { const p = paintFace(FACES[k]); p.tex = canvasTex(p.cv); p.mat = new THREE.MeshStandardMaterial({map: p.tex, roughness: .7, emissive: '#ffffff', emissiveMap: p.tex, emissiveIntensity: .16}); faces[k] = p; }
   const tc = mkCanvas(960, 600), bc = mkCanvas(960, 600); paintTop(tc, bc);
   const tt = canvasTex(tc), bt = new THREE.CanvasTexture(bc);
-  ASSETS = {faces, topCanvas: tc, bumpTex: bt, topMat: new THREE.MeshStandardMaterial({map: tt, bumpMap: bt, bumpScale: 1.2, roughness: .55, emissive: '#ffffff', emissiveMap: tt, emissiveIntensity: .28})};
+  ASSETS = {faces, topCanvas: tc, bumpTex: bt, topMat: new THREE.MeshStandardMaterial({map: tt, bumpMap: bt, bumpScale: 1.2, roughness: .55, emissive: '#ffffff', emissiveMap: tt, emissiveIntensity: .08})};
   return ASSETS;
 }
 
@@ -301,6 +314,7 @@ const DXD = [
   {k: 'ap', n: 'Ascorbyl palmitate', inci: 'Vitamin C gắn 1 đuôi acid béo', g: 'tail1', gc: '#FB923C', pass: .6, depth: [-.15, -.45], cut: 'esterase', cutY: -.3, conv: .15, chips: [['ưa dầu một phần', '#FFEDD5', '#7C2D12'], ['bền vừa', '#FEF3C7', '#78350F']],
     vao: 'Có một đuôi acid béo nên dễ vào lớp sừng hơn L-ascorbic acid, nhưng đi không sâu.', doi: 'Về lý thuyết esterase cắt được, nhưng thực tế chuyển thành vitamin C kém.', tac: 'Chủ yếu đóng vai trò chất chống oxy hóa giữ cho công thức bền.', bc: 'Trong nghiên cứu Pinnell, bôi ascorbyl palmitate không làm tăng L-ascorbic acid trong da. Dữ liệu tác dụng trên da ít.'}];
 
+const bul = t => { const a = String(t).split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(Boolean); return a.length > 1 ? '<ul class="pts">' + a.map(x => `<li>${x}</li>`).join('') + '</ul>' : t; };
 const FIT = {ok: ['Phù hợp', '#DCFCE7', '#14532D'], mid: ['Hỗ trợ, nên phối hợp', '#FEF3C7', '#78350F'], low: ['Ít tác dụng', '#FFE4E6', '#9F1239']};
 const CONDS = [
   {k: 'pih', reach: 'Có. Melanin dư nằm ngay ở biểu bì, trong vùng vitamin C bôi ngoài đi tới.', n: 'Thâm nâu sau mụn', fit: 'ok', where: 'Melanin dư ở biểu bì, quanh lớp đáy', what: 'Vết phẳng màu nâu, nâu đậm còn lại sau khi nốt mụn lành (tăng sắc tố sau viêm, PIH). Ấn vào không mất màu.', why: 'Đây đúng là chỗ vitamin C bôi ngoài với tới dễ nhất và đúng cơ chế: làm chậm tyrosinase, giảm melanin mới. Vết thâm ở biểu bì thường mờ dần sau vài tháng nếu được chống nắng.', more: 'Kết hợp kem chống nắng hằng ngày; có thể thêm niacinamide, azelaic acid hoặc retinoid. Điều trị mụn để không sinh vết mới. Tránh nặn, cạy vì viêm thêm là thâm thêm.'},
@@ -336,10 +350,10 @@ const MOLS = [
   {n: 'Dehydroascorbic acid', f: 'DHA · C₆H₆O₆', h: [], dbl: {d23: 1, d2: 2, d3: 2}, ch: '', t: '<b>Cho tiếp electron thứ hai</b> → dehydroascorbic acid (DHA): hai –OH thành hai nhóm C=O. Trong tế bào, DHA có thể được khử ngược về vitamin C. Nhưng trong chai serum không có hệ thống đó: DHA tiếp tục bị thủy phân, phân hủy, sinh sản phẩm màu vàng nâu. Đây chính là quá trình làm serum “hỏng”.'}];
 
 new View('v-mol', v => {
-  const col = {C: '#3E3A45', O: '#E23B3F', H: '#F4F1EC'}, rad = {C: .34, O: .31, H: .2};
+  const col = {C: '#3E3A45', O: '#E23B3F', H: '#8FA3C0'}, rad = {C: .34, O: .31, H: .2};
   const am = {}, bm = [];
   for (const k in ATOMS) { const [e, x, y, z] = ATOMS[k]; const m = ball(rad[e], M(col[e], {roughness: .25, metalness: .05}), 28); m.position.set(x, y, z); v.root.add(m); am[k] = m; }
-  const bmat = M('#C9C0B4', {roughness: .35});
+  const bmat = M('#8D857C', {roughness: .35});
   const cyl = (a, b, off) => { const pa = am[a].position.clone().add(off), pb = am[b].position.clone().add(off), L = pa.distanceTo(pb);
     const c = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, L, 12), bmat); c.position.copy(pa).add(pb).multiplyScalar(.5); c.quaternion.setFromUnitVectors(V3(0, 1, 0), pb.clone().sub(pa).normalize()); v.root.add(c); return c; };
   BONDS.forEach(([a, b, d]) => { const dir = am[b].position.clone().sub(am[a].position).normalize(), perp = V3(0, 0, 1).cross(dir).normalize().multiplyScalar(.12);
@@ -355,7 +369,7 @@ new View('v-mol', v => {
     minus.visible = !!s.ch; if (s.ch) minus.position.copy(am[s.ch].position).add(V3(.55, -.45, .35)); dot.visible = !!s.rad; dot.position.set(0, -1.55, .55); };
   v.setMol = (i, user) => { if (user) auto = false; const prev = st; st = i; leaving = null;
     const lost = MOLS[prev].h.filter(h => !MOLS[i].h.includes(h)); if (lost.length && !REDUCE) { leaving = {h: lost[0], from: am[lost[0]].position.clone()}; tr = 0; } else tr = 1;
-    apply(); $$('#molBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i)); $('#molTxt').innerHTML = MOLS[i].t; v.dirty = true; };
+    apply(); $$('#molBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i)); $('#molTxt').innerHTML = bul(MOLS[i].t); v.dirty = true; };
   v.update = (dt, t) => {
     if (auto) { autoT += dt; if (autoT > 4.2) { autoT = 0; v.setMol((st + 1) % 4); } }
     ros.rotation.y += dt * 1.2; ros.rotation.x += dt * .7;
@@ -404,11 +418,11 @@ new View('v-skin', v => {
       g.strokeStyle = '#EA7A0C'; g.lineWidth = 7; g.stroke(a.paths[i]); tex.needsUpdate = true; });
     topW.visible = i !== 0;
     s.parts.forEach(p => { const on = p.layer === i || p.layer < 0; p.obj.material.transparent = !on; p.obj.material.opacity = on ? 1 : .16; p.obj.material.depthWrite = on; });
-    const d = LAYERS[i]; $('#lInfo').innerHTML = `<span class="tag" style="background:${d.c}22;color:${d.c === '#E11D48' ? '#9F1239' : '#7C2D12'}">${d.n}</span><p>${d.t}</p><p><b>Với vitamin C:</b> ${d.v}</p>`;
+    const d = LAYERS[i]; $('#lInfo').innerHTML = `<span class="tag" style="background:${d.c}22;color:${d.c === '#E11D48' ? '#9F1239' : '#7C2D12'}">${d.n}</span>${bul(d.t)}<p><b>Với vitamin C:</b> ${d.v}</p>`;
     $$('#lBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i)); v.dirty = true; };
   const rc = new THREE.Raycaster();
   v.onPick = (nx, ny) => { rc.setFromCamera({x: nx, y: ny}, v.camera); const h = rc.intersectObjects(s.faceMeshes, false)[0]; if (!h) return; const p = v.root.worldToLocal(h.point.clone()); v.setLayer(h.object === s.top ? 0 : layerAt(p.x, p.y, p.z)); };
-  v.overlay = x => { s.anchors.filter(a => a.l === sel).forEach((a, i) => tag(x, v, a.p, a.t, {dx: i % 2 ? -44 : 44, dy: -24 - (i % 3) * 8})); };
+  v.overlay = x => { s.anchors.filter(a => a.l === sel).map(a => ({a, q: v.proj(a.p)})).sort((m, n) => m.q.y - n.q.y).forEach(({a, q}) => tag(x, v, a.p, a.t, {edge: q.x < v.w / 2 ? 'left' : 'right', dy: 0})); };
   $('#lBtns').innerHTML = LAYERS.map((d, i) => `<button class="btn" data-i="${i}">${d.n}</button>`).join('');
   $('#lBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) v.setLayer(+b.dataset.i); };
   v.setLayer(1);
@@ -470,15 +484,15 @@ new View('v-route', v => {
 }, {cam: [2.6, 2.4, 13.4], center: [0, -2.0, 0], fov: 30, yaw: -.12, sway: .14, refAspect: 1.45, yawLim: .6});
 
 /* ================= 5. COLLAGEN ================= */
-new View('v-helix', v => {
-  const cols = ['#FB7185', '#FBBF24', '#A78BFA'], NT = 3.2, L = 9, N = 27; let hasC = true, blend = 1, fe = 1;
+const helixView = (id, C0) => new View(id, v => {
+  const cols = ['#FB7185', '#FBBF24', '#A78BFA'], NT = 2.1, L = 6, N = 21; let hasC = C0, blend = C0 ? 1 : 0, fe = C0 ? 1 : 0;
   const grp = new THREE.Group(); v.root.add(grp);
   const cen = (k, s, t) => { const a = 6.283 * NT * s + k * 2.094, r = .32 + (1 - blend) * (.55 + .35 * Math.sin(s * 9 + k * 2 + t * 1.3));
     return V3(-L / 2 + L * s, Math.cos(a) * r + (1 - blend) * .3 * Math.sin(s * 13 + k * 3 + t * 2), Math.sin(a) * r); };
   const chains = cols.map(c => { const m = new THREE.Mesh(new THREE.BufferGeometry(), M(c, {roughness: .35})); grp.add(m); return m; });
   const resM = cols.map(c => { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.12, 12, 9), M(c, {roughness: .3}), N); grp.add(im); return im; });
   const ohM = new THREE.InstancedMesh(new THREE.SphereGeometry(.09, 12, 9), M('#F59E0B', {emissive: '#c2410c', emissiveIntensity: .6, roughness: .2}), 3 * N); grp.add(ohM);
-  const oh = cols.map(() => new Array(N).fill(1));
+  const oh = cols.map(() => new Array(N).fill(C0 ? 1 : 0));
   const enz = new THREE.Mesh(new THREE.IcosahedronGeometry(.42, 1), new THREE.MeshStandardMaterial({color: '#8B5CF6', transparent: true, opacity: .45, roughness: .2, flatShading: true, depthWrite: false}));
   const fe2 = ball(.13, M('#22C55E', {emissive: '#16a34a', emissiveIntensity: .8})); enz.add(fe2); const feG = glow('#4ade80', .7, .8); enz.add(feG); v.root.add(enz);
   const vc = ball(.1, M('#F59E0B', {emissive: '#d97706', emissiveIntensity: .7})); vc.add(glow('#fbbf24', .6, .7)); v.root.add(vc);
@@ -500,16 +514,14 @@ new View('v-helix', v => {
       const out = V3(0, p.y, p.z).normalize().multiplyScalar(.2); const sc = i % 3 === 2 ? oh[k][i] : 0; mt.makeScale(sc + .001, sc + .001, sc + .001); mt.setPosition(p.clone().add(out)); ohM.setMatrixAt(k * N + i, mt); }
     resM.forEach(m => m.instanceMatrix.needsUpdate = true); ohM.instanceMatrix.needsUpdate = true;
   };
-  v.overlay = x => { corner(x, v, [hasC ? 'Fe²⁺ được vitamin C giữ ở dạng hoạt động' : 'Fe²⁺ bị oxy hóa thành Fe³⁺', hasC ? 'enzym gắn –OH liên tục (chấm cam)' : 'enzym ngừng, chuỗi thiếu –OH, xoắn lỏng'], {dark: true});
-    tag(x, v, enz.position.clone(), 'prolyl hydroxylase', {dark: true, dx: 30, dy: -40}); };
-  const setUI = val => { $('#kYes').classList.toggle('on', val); $('#kNo').classList.toggle('on', !val);
-    $('#kTxt').innerHTML = val ? '<b>Đủ vitamin C:</b> các gốc proline/lysine được gắn –OH (chấm cam). Nhờ đó 3 chuỗi tạo liên kết hydro, xoắn chặt thành bó collagen bền ở nhiệt độ cơ thể và được tiết ra ngoài tế bào.' : '<b>Thiếu vitamin C:</b> sắt trong enzym kẹt ở Fe³⁺, chuỗi thiếu –OH nên không xoắn chặt được; collagen kém bền và bị tế bào phân hủy bớt trước khi kịp tiết ra.'; v.setK(val); };
-  $('#kYes').onclick = () => setUI(true); $('#kNo').onclick = () => setUI(false); setUI(true);
-}, {cam: [0, 1.6, 8.6], center: [0, 0, 0], fov: 30, sway: .3, yaw: .25, refAspect: 2.3});
+  v.overlay = x => { corner(x, v, [hasC ? 'Fe²⁺ (xanh lá) hoạt động' : 'Fe³⁺ (đỏ): enzym kẹt', hasC ? 'chuỗi đủ –OH (chấm cam)' : 'chuỗi thiếu –OH, xoắn lỏng'], {});
+    tag(x, v, enz.position.clone(), 'enzym prolyl hydroxylase', {edge: 'right', dy: -50}); };
+}, {cam: [0, 1.6, 8.6], center: [0, 0, 0], fov: 30, sway: .3, yaw: .25, refAspect: 1.35});
+helixView('v-helix-yes', true); helixView('v-helix-no', false);
 
 /* ================= 6. UV ================= */
-new View('v-uv', v => {
-  const s = makeSkin(); v.root.add(s.group); let uC = true;
+const uvView = (id, C0) => new View(id, v => {
+  const s = makeSkin(); v.root.add(s.group); let uC = C0;
   const sun = ball(.45, new THREE.MeshBasicMaterial({color: '#F59E0B'})); sun.add(glow('#FBBF24', 2.2, .55)); sun.position.set(-3.6, 2.6, HZ + .6); v.root.add(sun);
   const rays = [], R_ = [], C_ = [];
   const rm = new THREE.MeshBasicMaterial({color: '#A855F7', transparent: true, opacity: .55});
@@ -528,20 +540,16 @@ new View('v-uv', v => {
       const life = uC ? Math.max(0, 1 - k * 2.5) : Math.min(1, k * 4); r.g.position.set(r.x, r.y, FZ + .02); r.g.scale.setScalar(.5 + .7 * life); r.g.rotation.z += dt * 2; r.g.visible = life > .02;
       const c = C_[i]; if (uC) { const q = Math.min(1, k * 2.5); c.visible = k < .55; c.position.set(r.x - .45 + .45 * q, r.y - .3 + .3 * q, FZ + .03); } else c.visible = false; });
   };
-  v.overlay = x => { tag(x, v, sun.position.clone(), 'tia UV', {dx: 40, dy: -10});
-    const r0 = R_.filter(r => r.g.visible).sort((a, b) => b.g.scale.x - a.g.scale.x)[0]; if (r0) tag(x, v, r0.g.position.clone(), 'gốc tự do (ROS)', {edge: 'left', dy: -20});
-    const c0 = C_.find(c => c.visible); if (c0) tag(x, v, c0.position.clone(), 'vitamin C', {edge: 'right', dy: -30});
-    corner(x, v, ['Chú thích', '★ đỏ: gốc tự do (dạng oxy phản ứng)', '● cam: vitamin C', '— tím: tia UV'], {right: true}); corner(x, v, [uC ? 'Có vitamin C' : 'Không có vitamin C', uC ? 'gốc tự do (đỏ) bị trung hòa ngay' : 'gốc tự do tích tụ, phá tế bào'], {right: true, bottom: true}); };
-  const setUI = val => { $('#uYes').classList.toggle('on', val); $('#uNo').classList.toggle('on', !val);
-    $('#uTxt').textContent = val ? 'Tia UV (tím) vẫn vào da, vì vitamin C không chặn tia. Nhưng mỗi gốc tự do (sao đỏ) vừa sinh ra đã bị vitamin C (cầu cam) trung hòa.' : 'Không có chất chống oxy hóa đủ mạnh, gốc tự do tồn tại lâu hơn và tấn công màng tế bào, collagen, DNA. Bản thân tia UV cũng làm giảm vitamin C sẵn có trong da.'; v.setU(val); };
-  $('#uYes').onclick = () => setUI(true); $('#uNo').onclick = () => setUI(false); setUI(true);
-}, {cam: [2.1, 1.4, 8.2], center: [-1.3, -.3, 2.2], fov: 32, yaw: .1, sway: .1, refAspect: 1.3, yawLim: .5});
+  v.overlay = x => { tag(x, v, sun.position.clone(), 'Mặt trời: tia UV', {dx: 40, dy: 10});
+ corner(x, v, [uC ? 'Có vitamin C' : 'Không có vitamin C', uC ? 'gốc tự do bị trung hòa ngay' : 'gốc tự do tích tụ'], {right: true}); };
+}, {cam: [2.1, 1.4, 8.2], center: [-1.3, -.3, 2.2], fov: 32, yaw: .1, sway: .1, refAspect: 1.3, yawLim: .5, zoom: 1.5});
+uvView('v-uv-no', false); uvView('v-uv-yes', true);
 const PF = [['Không bôi (nền)', 1, '#78716C'], ['Vitamin C + E', 4, '#FB923C'], ['C + E + ferulic acid', 8, '#F59E0B']];
 $('#pf').innerHTML = PF.map(([t, val, c]) => `<div class="b"><span class="lab">${t}</span><div class="track"><i style="background:${c}" data-w="${val / 8 * 100}"></i></div><b style="color:#fff">~${val}×</b></div>`).join('');
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#pf i').forEach(i => i.style.width = i.dataset.w + '%'); }), {threshold: .4}).observe($('#pfBox'));
 
 /* ================= 7. MELANIN ================= */
-new View('v-mel', v => {
+const melView = (id, C0) => new View(id, v => {
   seed = 55; const r = v.root;
   const bm = new THREE.Mesh(new THREE.BoxGeometry(8.6, .07, 3.6), M('#E8213D', {roughness: .4})); bm.position.y = -.04; r.add(bm);
   const der = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.1, 3.6), M('#FF9AB2', {roughness: .6})); der.position.y = -.62; r.add(der);
@@ -555,7 +563,7 @@ new View('v-mel', v => {
   const dend = tips.map(t => { const c = new THREE.CatmullRomCurve3([V3(0, .8, 0), V3(t[0] * .4, .95 + (t[1] - 1) * .3, t[2] * .4), V3(t[0] * .8, t[1] - .1, t[2] * .8), V3(...t)]); r.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, .07, 8), mcM)); const tgt = cells.filter(cc => cc.y > 1).sort((a, b) => Math.hypot(a.x - t[0], a.z - t[2], a.y - t[1]) - Math.hypot(b.x - t[0], b.z - t[2], b.y - t[1])).slice(0, 2).concat(cells.filter(cc => cc.y < 1).sort((a, b) => Math.hypot(a.x - t[0], a.z - t[2]) - Math.hypot(b.x - t[0], b.z - t[2])).slice(0, 2)); return {c, tgt}; });
   const tyr = []; for (let i = 0; i < 8; i++) { const b = ball(.05, M('#22C55E', {emissive: '#16a34a', emissiveIntensity: .9}), 8); r.add(b); tyr.push(b); }
   const CAP = 260, im = new THREE.InstancedMesh(new THREE.SphereGeometry(.08, 10, 8), M('#3B1F0E', {roughness: .45}), CAP); r.add(im); const mt = new THREE.Matrix4();
-  const ms = []; let withC = true, acc = 0, made = 0;
+  const ms = []; let withC = C0, acc = 0, made = 0;
   v.setM = val => { withC = val; v.dirty = true; };
   v.update = (dt, t) => {
     tyr.forEach((b, i) => { const a = t * 1.3 + i * .78; b.position.set(Math.cos(a) * .25, .55 + Math.sin(a * 1.7) * .3, Math.sin(a) * .25); b.material = withC ? M('#9CA3AF', {emissive: '#374151', emissiveIntensity: .3}) : M('#22C55E', {emissive: '#16a34a', emissiveIntensity: .9}); });
@@ -566,14 +574,10 @@ new View('v-mel', v => {
     im.count = n; im.instanceMatrix.needsUpdate = true; v.melCount = n;
   };
   for (let i = 0; i < 260; i++) v.update(.05, i * .05);
-  v.overlay = x => { tag(x, v, V3(0, .3, .45), 'tế bào sắc tố (melanocyte)', {dx: 40, dy: 70}); tag(x, v, tips[0] ? V3(...tips[3]) : V3(), 'tua (dendrite) chuyền melanin', {dx: 30, dy: -46}); tag(x, v, V3(-3.0, 1.55, 1.25), 'tế bào sừng', {dx: -20, dy: -40}); tag(x, v, V3(3.4, -.04, 1.6), 'màng đáy', {dx: -10, dy: 30});
-    corner(x, v, [withC ? 'Có vitamin C: tyrosinase bị kìm (xám)' : 'Không có vitamin C: tyrosinase hoạt động (xanh)', `hạt melanin đang có: ${v.melCount || 0}`], {right: true}); };
-  const setUI = val => { $('#mYes').classList.toggle('on', val); $('#mNo').classList.toggle('on', !val);
-    $('#mT').textContent = val ? '⚙️ tyrosinase 🚫' : '⚙️ tyrosinase'; $('#mT').style.background = val ? '#FFE4E6' : ''; $('#mT').style.borderColor = val ? '#E11D48' : '';
-    $('#mBack').style.color = val ? '#EA7A0C' : ''; $('#mBack').textContent = val ? '⇇' : '→'; $('#mM').classList.toggle('dim', val); $('#mBar').setAttribute('width', val ? 360 : 800);
-    $('#mTxt').innerHTML = val ? '<b>Có vitamin C:</b> tyrosinase bị kìm, dopaquinone bị khử ngược về DOPA, nên ít hạt melanin (melanosome) được tạo và chuyền sang tế bào sừng. Đây là cơ chế đứng sau tác dụng làm đều màu da được báo cáo trong các nghiên cứu.' : '<b>Không có vitamin C:</b> dây chuyền chạy trọn vẹn, nhất là khi tia UV kích thích. Tế bào sắc tố đẩy nhiều melanosome qua các tua sang tế bào sừng, nơi chúng tụ thành “mũ” che nhân.'; v.setM(val); };
-  $('#mYes').onclick = () => setUI(true); $('#mNo').onclick = () => setUI(false); setUI(true);
+  v.overlay = x => { tag(x, v, V3(0, .3, .45), 'tế bào sắc tố', {edge: 'right', dy: 60}); tag(x, v, V3(...tips[3]), 'tua chuyền melanin', {edge: 'right', dy: -40}); tag(x, v, V3(-3.0, 1.55, 1.25), 'tế bào sừng', {edge: 'left', dy: -30}); tag(x, v, V3(-3.4, -.04, 1.6), 'màng đáy', {edge: 'left', dy: 30});
+    corner(x, v, [withC ? 'Tyrosinase bị kìm (chấm xám)' : 'Tyrosinase hoạt động (chấm xanh)', `hạt melanin: ${v.melCount || 0}`], {}); };
 }, {cam: [0, 2.7, 8.8], center: [0, 1.0, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6});
+melView('v-mel-no', false); melView('v-mel-yes', true);
 
 /* ================= 8. CHAI SERUM ================= */
 const OXS = [[254, 249, 195], [253, 224, 71], [217, 119, 6], [120, 53, 15]];
@@ -624,7 +628,7 @@ new View('v-dx', v => {
   const setUI = i => { v.setDX(i); const d = DXD[i]; $$('#dxBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i));
     $('#dxLeg').innerHTML = `<span><i style="background:#FDE68A;border:2px solid #F59E0B"></i>dạng dẫn xuất</span><span><i style="background:#F59E0B"></i>vitamin C hoạt động</span>${d.g ? `<span><i style="background:${d.gc}"></i>nhóm gắn thêm</span>` : ''}`;
     $('#dxInfo').innerHTML = `<h3>${d.n}</h3><div class="inci">${d.inci}</div><div>${d.chips.map(([t, b, c]) => `<span class="chip" style="background:${b};color:${c}">${t}</span>`).join('')}</div>
-      <dl style="margin-top:10px"><div><dt>Vào da thế nào</dt><dd>${d.vao}</dd></div><div><dt>Thành vitamin C ra sao</dt><dd>${d.doi}</dd></div><div><dt>Tác dụng có nghiên cứu</dt><dd>${d.tac}</dd></div><div><dt>Độ chắc của bằng chứng</dt><dd>${d.bc}</dd></div></dl>`; };
+      <dl style="margin-top:10px"><div><dt>Vào da thế nào</dt><dd>${bul(d.vao)}</dd></div><div><dt>Thành vitamin C ra sao</dt><dd>${bul(d.doi)}</dd></div><div><dt>Tác dụng có nghiên cứu</dt><dd>${bul(d.tac)}</dd></div><div><dt>Độ chắc của bằng chứng</dt><dd>${bul(d.bc)}</dd></div></dl>`; };
   $('#dxBtns').innerHTML = DXD.map((d, i) => `<button class="btn" data-i="${i}">${d.n.replace(/ \(.*\)/, '')}</button>`).join('');
   $('#dxBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) setUI(+b.dataset.i); }; setUI(1);
 }, {cam: [1.4, 1.5, 8.2], center: [0, -.25, 2.2], fov: 32, yaw: .08, sway: .08, refAspect: 1.25, yawLim: .45});
@@ -632,7 +636,7 @@ new View('v-dx', v => {
 /* ================= 11. TÌNH TRẠNG DA ================= */
 new View('v-cond', v => {
   const A = skinAssets(), base = A.topCanvas, tc = mkCanvas(base.width, base.height), tt = canvasTex(tc), PT = tc.width / W;
-  const topMat = new THREE.MeshStandardMaterial({map: tt, bumpMap: A.bumpTex, bumpScale: 1.2, roughness: .55, emissive: '#ffffff', emissiveMap: tt, emissiveIntensity: .28});
+  const topMat = new THREE.MeshStandardMaterial({map: tt, bumpMap: A.bumpTex, bumpScale: 1.2, roughness: .55, emissive: '#ffffff', emissiveMap: tt, emissiveIntensity: .08});
   const s = makeSkin({topSeg: true, topMat}); v.root.add(s.group);
   const fa = A.faces.front, oc = mkCanvas(fa.cw, fa.ch), ot = canvasTex(oc);
   const ov = new THREE.Mesh(new THREE.PlaneGeometry(W, -BOT), new THREE.MeshStandardMaterial({map: ot, transparent: true, roughness: .75, depthWrite: false, emissive: '#ffffff', emissiveMap: ot, emissiveIntensity: .3})); ov.position.set(0, BOT / 2, HZ + .004); v.root.add(ov);
@@ -670,7 +674,7 @@ new View('v-cond', v => {
     tt.needsUpdate = true; ot.needsUpdate = true;
     const hf = HF[c.k]; for (let j = 0; j < pos.count; j++) { const x = base0[j * 3], z = base0[j * 3 + 2]; pos.array[j * 3 + 1] = hf ? hf(x, z) * edge(x, z) : 0; } pos.needsUpdate = true; s.top.geometry.computeVertexNormals();
     const f = FIT[c.fit]; $$('#cBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i));
-    $('#cInfo').innerHTML = `${photo(c.k)}<h3>${c.n}</h3><span class="chip" style="background:${f[1]};color:${f[2]}">Vitamin C: ${f[0]}</span><dl style="margin-top:10px"><div><dt>Nhìn thấy gì</dt><dd>${c.what}</dd></div><div><dt>Nằm ở đâu trong da</dt><dd>${c.where}</dd></div><div><dt>Vitamin C có với tới không?</dt><dd>${c.reach}</dd></div><div><dt>Vitamin C giúp được gì</dt><dd>${c.why}</dd></div><div><dt>Nên kết hợp / cân nhắc</dt><dd>${c.more}</dd></div></dl>`; v.dirty = true; };
+    $('#cInfo').innerHTML = `${photo(c.k)}<h3>${c.n}</h3><span class="chip" style="background:${f[1]};color:${f[2]}">Vitamin C: ${f[0]}</span><dl style="margin-top:10px"><div><dt>Nhìn thấy gì</dt><dd>${bul(c.what)}</dd></div><div><dt>Nằm ở đâu trong da</dt><dd>${c.where}</dd></div><div><dt>Vitamin C có với tới không?</dt><dd>${bul(c.reach)}</dd></div><div><dt>Vitamin C giúp được gì</dt><dd>${bul(c.why)}</dd></div><div><dt>Nên kết hợp / cân nhắc</dt><dd>${bul(c.more)}</dd></div></dl>`; v.dirty = true; };
   const where = {pih: [.6, -.6, 'melanin dư ở lớp đáy'], pihd: [.6, -1.0, 'melanin trong đại thực bào, trung bì'], pie: [.6, -.9, 'mao mạch giãn'], nam: [-1, -.6, 'melanin tăng lan rộng'], lentigo: [.8, -.85, 'mào biểu bì dài, nhiều sắc tố'], freckle: [0, -.55, 'lớp đáy tạo nhiều melanin'], dull: [-1.5, -.6, 'melanin rải rác'], aging: [-1, -1.6, 'collagen đứt gãy, elastin thoái hóa'], acne: [2.4, -1.5, 'viêm quanh nang lông'], scar: [-1.4, -.1, 'mặt da lõm do mất collagen']};
   const vcm = M('#F59E0B', {emissive: '#f97316', emissiveIntensity: .7, roughness: .2}), VCs = [];
   for (let i = 0; i < 26; i++) { const b = ball(.07, vcm, 12); v.root.add(b); VCs.push({b, t: Math.random()}); }
@@ -700,10 +704,8 @@ const COMBO = [
   {n: 'Một serum vitamin C khác', v: 'no', h: 'Thừa', why: 'Lượng vitamin C vào da tăng đến khoảng 20% rồi không tăng nữa; chồng hai sản phẩm chỉ tăng kích ứng và chi phí.', how: 'Chọn một sản phẩm vitamin C chính.'}];
 const VC = {ok: ['✅', '#DCFCE7', '#14532D'], mid: ['🟡', '#FEF3C7', '#78350F'], no: ['⛔', '#FFE4E6', '#9F1239']};
 (() => { const box = $('#combo'); if (!box) return;
-  box.innerHTML = COMBO.map((c, i) => `<button class="cb" data-i="${i}" style="--bg:${VC[c.v][1]};--fg:${VC[c.v][2]}"><span>${VC[c.v][0]}</span>${c.n}</button>`).join('');
-  const show = i => { const c = COMBO[i], s = VC[c.v]; $$('#combo .cb').forEach((b, k) => b.classList.toggle('on', k === i));
-    $('#comboInfo').innerHTML = `<div class="cbh"><span class="chip" style="background:${s[1]};color:${s[2]}">${s[0]} ${c.h}</span></div><h3>Vitamin C + ${c.n}</h3><p>${c.why}</p><p><b>Cách dùng:</b> ${c.how}</p>`; };
-  box.onclick = e => { const b = e.target.closest('[data-i]'); if (b) show(+b.dataset.i); }; show(0); })();
+  const G = [['ok', '✅ Bổ trợ: dùng chung được'], ['mid', '🟡 Được, nhưng tách buổi'], ['no', '⛔ Không thoa cùng lúc']];
+  box.innerHTML = G.map(([k, t]) => `<div class="ccol ${k}"><h3>${t}</h3>${COMBO.filter(c => c.v === k).map(c => `<details><summary><b>${c.n}</b><span>${c.h}</span></summary><dl><dt>Vì sao</dt><dd>${bul(c.why)}</dd><dt>Cách dùng</dt><dd>${bul(c.how)}</dd></dl></details>`).join('')}</div>`).join(''); })();
 
 /* ================= Chu trình skincare (HTML) ================= */
 const RT = {
