@@ -63,9 +63,9 @@ class View {
 }
 
 function lights(s) {
-  s.add(new THREE.HemisphereLight(0xffffff, 0xf3e6ff, 1.25));
-  const d = new THREE.DirectionalLight(0xffffff, 1.7); d.position.set(5, 9, 7); s.add(d);
-  const f = new THREE.DirectionalLight(0xffe2c8, .55); f.position.set(-7, 3, 4); s.add(f);
+  s.add(new THREE.HemisphereLight(0xffffff, 0xfff4f8, 1.7)); s.add(new THREE.AmbientLight(0xffffff, .55));
+  const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(5, 9, 7); s.add(d);
+  const f = new THREE.DirectionalLight(0xffffff, .8); f.position.set(-7, 3, 6); s.add(f);
 }
 
 let last = performance.now();
@@ -94,9 +94,9 @@ function tag(x, v, p, text, o = {}) {
   o = {...o, dark: false};
   const a = v.proj(p); if (a.z > 1) return; const s = DPR, dx = (o.dx ?? 36) * s, dy = (o.dy ?? -26) * s;
   x.font = `${o.w || 600} ${(o.fs || 12.5) * s}px ${FONT}`; const tw = x.measureText(text).width, ph = 22 * s, pw = tw + 16 * s;
-  let bx = a.x + dx - (dx < 0 ? pw : 0), by = a.y + dy - ph / 2; bx = clamp(bx, 4 * s, v.w - pw - 4 * s); by = clamp(by, 4 * s, v.h - ph - 4 * s);
+  let bx = o.edge === 'left' ? 10 * s : o.edge === 'right' ? v.w - pw - 10 * s : a.x + dx - (dx < 0 ? pw : 0), by = a.y + dy - ph / 2; bx = clamp(bx, 4 * s, v.w - pw - 4 * s); by = clamp(by, 4 * s, v.h - ph - 4 * s);
   x.strokeStyle = o.dark ? 'rgba(255,240,220,.75)' : 'rgba(28,18,6,.7)'; x.lineWidth = 1.4 * s;
-  x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(clamp(a.x + dx, bx, bx + pw), by + ph / 2); x.stroke();
+  x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(o.edge === 'left' ? bx + pw : o.edge === 'right' ? bx : clamp(a.x + dx, bx, bx + pw), by + ph / 2); x.stroke();
   x.fillStyle = o.dark ? '#FCD34D' : '#EA7A0C'; x.beginPath(); x.arc(a.x, a.y, 3.2 * s, 0, 7); x.fill();
   x.fillStyle = o.dark ? 'rgba(28,18,6,.86)' : 'rgba(255,255,255,.93)'; rr(x, bx, by, pw, ph, 8 * s); x.fill();
   x.fillStyle = o.color || (o.dark ? '#fff' : '#1C1206'); x.textBaseline = 'middle'; x.fillText(text, bx + 8 * s, by + ph / 2 + .5 * s);
@@ -137,19 +137,19 @@ function paintFace(f) {
   const wavy = (x0, y0, len, ang, amp, ph, step = 6) => { const p = new Path2D(); for (let s = 0; s <= len; s += step) { const ox = Math.cos(ang) * s - Math.sin(ang) * Math.sin(s * .09 + ph) * amp, oy = Math.sin(ang) * s + Math.cos(ang) * Math.sin(s * .09 + ph) * amp; s ? p.lineTo(x0 + ox, y0 + oy) : p.moveTo(x0 + ox, y0 + oy); } return p; };
 
   /* lớp sừng */
-  g.save(); g.clip(paths[0]); g.fillStyle = '#F0D9A8'; g.fillRect(0, 0, cw, C + 2);
-  for (let y = 2; y < C; y += 3.3) { g.setLineDash([sr(28, 70), sr(2, 5)]); g.lineDashOffset = sr(0, 60); g.strokeStyle = (y / 3.3 | 0) % 2 ? '#C98F4E' : '#FFF0C8'; g.lineWidth = 1.2; g.stroke(wavy(-10, y, cw + 20, 0, .8, sr(0, 6), 10)); }
+  g.save(); g.clip(paths[0]); g.fillStyle = '#FBE9C2'; g.fillRect(0, 0, cw, C + 2);
+  for (let y = 2; y < C; y += 3.3) { g.setLineDash([sr(28, 70), sr(2, 5)]); g.lineDashOffset = sr(0, 60); g.strokeStyle = (y / 3.3 | 0) % 2 ? '#E0A960' : '#FFF8DC'; g.lineWidth = 1.2; g.stroke(wavy(-10, y, cw + 20, 0, .8, sr(0, 6), 10)); }
   g.setLineDash([]); g.restore();
 
   /* biểu bì sống */
-  g.save(); g.clip(paths[1]); g.fillStyle = '#FFAF7E'; g.fill(paths[1]);
+  g.save(); g.clip(paths[1]); g.fillStyle = '#FFC79E'; g.fill(paths[1]);
   for (let y = C + 5; y < maxJ; y += 10.5) for (let x = -8; x < cw + 8; x += 12.5) {
     const px = x + sr(-3, 3) + ((y / 10.5 | 0) % 2) * 6, py = y + sr(-2, 2), c = at(px); if (py > c.J - 15) continue;
     const d = (py - C) / (c.J - C);
     if (d < .22) { g.fillStyle = '#FFC48A'; g.strokeStyle = '#E8834A'; g.lineWidth = 1; g.beginPath(); g.ellipse(px, py, 9, 3.3, sr(-.15, .15), 0, 7); g.fill(); g.stroke();
       g.fillStyle = '#8A2E5C'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(px + sr(-6, 6), py + sr(-1.5, 1.5), 1, 0, 7); g.fill(); } }
     else { const n = 6, r0 = 7.4; g.beginPath(); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + sr(-.2, .2), r = r0 + sr(-1.2, 1.2); k ? g.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r * .9) : g.moveTo(px + Math.cos(a) * r, py + Math.sin(a) * r * .9); } g.closePath();
-      g.fillStyle = `hsl(${18 + sr(-4, 4)},${95 + sr(-5, 5)}%,${76 + sr(-4, 4)}%)`; g.fill(); g.strokeStyle = '#F07848'; g.lineWidth = 1.1; g.stroke();
+      g.fillStyle = `hsl(${20 + sr(-4, 4)},100%,${83 + sr(-3, 3)}%)`; g.fill(); g.strokeStyle = '#F07848'; g.lineWidth = 1.1; g.stroke();
       g.fillStyle = '#B23A7E'; g.beginPath(); g.arc(px + sr(-1, 1), py + sr(-1, 1), 2.7, 0, 7); g.fill(); }
   }
   /* hàng tế bào đáy dọc theo màng đáy, xen tế bào sắc tố */
@@ -161,7 +161,7 @@ function paintFace(f) {
     if (idx % 23 === 11) { g.fillStyle = '#FBEDE2'; g.beginPath(); g.ellipse(cx, cy, 6, 7.5, ang, 0, 7); g.fill(); g.fillStyle = '#4A2A3E'; g.beginPath(); g.ellipse(cx, cy + 1, 2.8, 3.4, ang, 0, 7); g.fill();
       g.strokeStyle = '#7B4A2C'; g.lineWidth = 1.5; for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(cx, cy - 4); g.quadraticCurveTo(cx + k * 9, cy - 14, cx + k * 15 + sr(-3, 3), cy - 26 + sr(-3, 3)); g.stroke(); }
       g.fillStyle = '#5A3416'; for (let k = 0; k < 8; k++) { g.beginPath(); g.arc(cx + sr(-12, 12), cy - sr(8, 24), 1.2, 0, 7); g.fill(); } continue; }
-    g.fillStyle = '#FF7A52'; g.strokeStyle = '#D9482E'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, 4.3, 7.6, ang, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#FF9A6E'; g.strokeStyle = '#F2663C'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, 4.3, 7.6, ang, 0, 7); g.fill(); g.stroke();
     g.fillStyle = '#8E1F5E'; g.beginPath(); g.ellipse(cx + nx * -.8, cy + ny * -.8, 2.4, 4.4, ang, 0, 7); g.fill();
     if (sr() < .45) { g.fillStyle = '#6B4226'; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(cx + nx * 4.5 + sr(-2, 2), cy + ny * 4.5 + sr(-2, 2), 1, 0, 7); g.fill(); } }
   }
@@ -169,17 +169,17 @@ function paintFace(f) {
   const jl = new Path2D(); col.forEach((c, i) => i ? jl.lineTo(c.px, c.J) : jl.moveTo(c.px, c.J)); g.strokeStyle = '#E0243E'; g.lineWidth = 3.2; g.stroke(jl);
 
   /* nhú bì (trung bì nhú): sợi mảnh, mao mạch */
-  g.save(); g.clip(pap); g.fillStyle = '#FFB3C2'; g.fill(pap);
+  g.save(); g.clip(pap); g.fillStyle = '#FFCCD8'; g.fill(pap);
   for (let i = 0; i < cw * .32; i++) { const px = sr(0, cw), c = at(px), py = sr(c.J, c.P + 8); g.strokeStyle = 'rgba(232,82,128,.55)'; g.lineWidth = 1; g.stroke(wavy(px, py, sr(10, 26), sr(0, 6.28), 1.5, sr(0, 6), 4)); }
   for (let i = 2; i < col.length - 2; i++) { const c = col[i]; if (c.J < col[i - 2].J && c.J <= col[i + 2].J && c.J < maxJ - 18) { g.fillStyle = '#FF6B7A'; g.beginPath(); g.ellipse(c.px, c.J + 12, 5, 7, 0, 0, 7); g.fill(); g.fillStyle = '#D0102C'; g.beginPath(); g.ellipse(c.px, c.J + 12, 3, 5, 0, 0, 7); g.fill(); g.fillStyle = '#E25A5A'; g.beginPath(); g.arc(c.px - .8, c.J + 10, 1.3, 0, 7); g.fill(); } }
   for (let i = 0; i < cw / 90; i++) { const px = sr(0, cw), c = at(px), py = sr(c.J + 10, c.P); g.fillStyle = '#9B2C8A'; g.beginPath(); g.ellipse(px, py, 5.5, 1.8, sr(-.4, .4), 0, 7); g.fill(); }
   g.restore();
 
   /* trung bì lưới: bó collagen dày, sợi elastin, nguyên bào sợi */
-  g.save(); g.clip(ret); g.fillStyle = '#F98FA8'; g.fill(ret);
+  g.save(); g.clip(ret); g.fillStyle = '#FFB0C4'; g.fill(ret);
   const nb = cw * (maxR - C) / 520;
   for (let i = 0; i < nb; i++) { const px = sr(-60, cw), c = at(px + 40), py = sr(c.P - 6, c.R + 6), len = sr(60, 160), ang = sr(-.28, .28), ph = sr(0, 6), amp = sr(2.5, 6), lw = sr(6, 11);
-    const p = wavy(px, py, len, ang, amp, ph); g.lineCap = 'round'; g.strokeStyle = ['#F2708F', '#EE5F82', '#F7859F', '#E9547A'][i % 4]; g.lineWidth = lw; g.stroke(p);
+    const p = wavy(px, py, len, ang, amp, ph); g.lineCap = 'round'; g.strokeStyle = ['#FF8FAE', '#FF80A4', '#FF9EBA', '#FB7499'][i % 4]; g.lineWidth = lw; g.stroke(p);
     g.strokeStyle = 'rgba(255,205,218,.9)'; g.lineWidth = 1.6; g.save(); g.translate(0, -lw * .28); g.stroke(p); g.restore(); }
   for (let i = 0; i < cw / 14; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P, c.R); g.strokeStyle = 'rgba(160,40,120,.55)'; g.lineWidth = 1; g.stroke(wavy(px, py, sr(30, 90), sr(-.5, .5), 3, sr(0, 6), 5)); }
   for (let i = 0; i < cw / 22; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P, c.R); g.fillStyle = '#8C1F7A'; g.beginPath(); g.ellipse(px, py, 6.5, 1.9, sr(-.3, .3), 0, 7); g.fill(); }
@@ -187,11 +187,11 @@ function paintFace(f) {
   g.restore();
 
   /* hạ bì: tế bào mỡ */
-  g.save(); g.clip(paths[3]); g.fillStyle = '#FFB020'; g.fill(paths[3]);
+  g.save(); g.clip(paths[3]); g.fillStyle = '#FFC640'; g.fill(paths[3]);
   for (let y = minR - 10; y < ch + 20; y += 27) for (let x = -10; x < cw + 20; x += 29) {
     const px = x + sr(-5, 5) + ((y / 27 | 0) % 2) * 14, py = y + sr(-4, 4), r = sr(12.5, 15.5); g.beginPath();
     for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, rr2 = r + sr(-1.6, 1.6); k ? g.lineTo(px + Math.cos(a) * rr2, py + Math.sin(a) * rr2) : g.moveTo(px + Math.cos(a) * rr2, py + Math.sin(a) * rr2); } g.closePath();
-    const gr = g.createRadialGradient(px - 4, py - 5, 1, px, py, r); gr.addColorStop(0, '#FFF6A8'); gr.addColorStop(1, '#FFCB1F'); g.fillStyle = gr; g.fill(); g.strokeStyle = '#F29A00'; g.lineWidth = 1.1; g.stroke();
+    const gr = g.createRadialGradient(px - 4, py - 5, 1, px, py, r); gr.addColorStop(0, '#FFFBD0'); gr.addColorStop(1, '#FFDB3D'); g.fillStyle = gr; g.fill(); g.strokeStyle = '#F29A00'; g.lineWidth = 1.1; g.stroke();
     if (sr() < .3) { g.fillStyle = '#8A6A3A'; g.beginPath(); g.ellipse(px + r * .6, py, 1.2, 3, 0, 0, 7); g.fill(); } }
   for (let i = 0; i < cw / 160; i++) { const px = sr(0, cw); g.strokeStyle = 'rgba(255,140,60,.85)'; g.lineWidth = 3.5; g.stroke(wavy(px, minR, ch, Math.PI / 2 + sr(-.3, .3), 10, sr(0, 6), 8)); }
   g.restore();
@@ -203,7 +203,7 @@ function paintFace(f) {
 
 function paintTop(cv, bump) {
   const PT = cv.width / W, g = cv.getContext('2d'), b = bump && bump.getContext('2d'); seed = 4242;
-  g.fillStyle = '#F1D9AE'; g.fillRect(0, 0, cv.width, cv.height); if (b) { b.fillStyle = '#808080'; b.fillRect(0, 0, cv.width, cv.height); }
+  g.fillStyle = '#FAEBCD'; g.fillRect(0, 0, cv.width, cv.height); if (b) { b.fillStyle = '#808080'; b.fillRect(0, 0, cv.width, cv.height); }
   for (let i = 0; i < 6000; i++) { g.fillStyle = sr() < .5 ? 'rgba(255,240,225,.10)' : 'rgba(140,70,40,.07)'; g.beginPath(); g.arc(sr(0, cv.width), sr(0, cv.height), sr(.6, 2), 0, 7); g.fill(); }
   const grid = (st, alpha, lw) => { const pts = []; for (let y = -st; y < cv.height + st; y += st) { const row = []; for (let x = -st; x < cv.width + st; x += st) row.push([x + sr(-st * .35, st * .35), y + sr(-st * .35, st * .35)]); pts.push(row); }
     const line = (p, q) => { [g, b].forEach((c, k) => { if (!c) return; c.strokeStyle = k ? `rgba(20,20,20,${alpha + .2})` : `rgba(150,96,52,${alpha + .15})`; c.lineWidth = lw; c.beginPath(); c.moveTo(...p); c.quadraticCurveTo((p[0] + q[0]) / 2 + sr(-3, 3), (p[1] + q[1]) / 2 + sr(-3, 3), ...q); c.stroke(); }); };
@@ -218,10 +218,10 @@ let ASSETS = null;
 function skinAssets() {
   if (ASSETS) return ASSETS;
   const faces = {};
-  for (const k in FACES) { const p = paintFace(FACES[k]); p.tex = canvasTex(p.cv); p.mat = new THREE.MeshStandardMaterial({map: p.tex, roughness: .78}); faces[k] = p; }
+  for (const k in FACES) { const p = paintFace(FACES[k]); p.tex = canvasTex(p.cv); p.mat = new THREE.MeshStandardMaterial({map: p.tex, roughness: .7, emissive: '#ffffff', emissiveMap: p.tex, emissiveIntensity: .32}); faces[k] = p; }
   const tc = mkCanvas(960, 600), bc = mkCanvas(960, 600); paintTop(tc, bc);
   const tt = canvasTex(tc), bt = new THREE.CanvasTexture(bc);
-  ASSETS = {faces, topCanvas: tc, bumpTex: bt, topMat: new THREE.MeshStandardMaterial({map: tt, bumpMap: bt, bumpScale: 1.2, roughness: .55})};
+  ASSETS = {faces, topCanvas: tc, bumpTex: bt, topMat: new THREE.MeshStandardMaterial({map: tt, bumpMap: bt, bumpScale: 1.2, roughness: .55, emissive: '#ffffff', emissiveMap: tt, emissiveIntensity: .28})};
   return ASSETS;
 }
 
@@ -233,12 +233,12 @@ function makeSkin(opt = {}) {
   for (const k in FACES) { const f = FACES[k], m = new THREE.Mesh(new THREE.PlaneGeometry(f.len, -BOT), A.faces[k].mat); m.rotation.y = f.rotY; m.position.set(...f.c); m.userData.face = k; grp.add(m); faceMeshes.push(m); }
   const tg = new THREE.PlaneGeometry(W, D, opt.topSeg ? 160 : 1, opt.topSeg ? 100 : 1); tg.rotateX(-Math.PI / 2);
   const top = new THREE.Mesh(tg, opt.topMat || A.topMat); grp.add(top); faceMeshes.push(top);
-  const bot = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M('#FFC21A', {roughness: .5})); bot.rotation.x = Math.PI / 2; bot.position.y = BOT; grp.add(bot);
+  const bot = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M('#FFD84A', {roughness: .5})); bot.rotation.x = Math.PI / 2; bot.position.y = BOT; grp.add(bot);
   /* mỡ phồng ở mặt cắt */
   seed = 777; const fat = []; const fz = (x, z, r, face) => fat.push([x, z, r, face]);
   for (let x = -HX + .12; x < HX; x += .25) for (let y = yR(x, HZ) - .16; y > BOT + .1; y -= .24) { const r = sr(.09, .13); fat.push([x + sr(-.05, .05), y + sr(-.04, .04), HZ + r * .2, r]); }
   for (let z = HZ - .12; z > -HZ; z -= .25) for (let y = yR(HX, z) - .16; y > BOT + .1; y -= .24) { const r = sr(.09, .13); fat.push([HX + r * .2, y + sr(-.04, .04), z + sr(-.05, .05), r]); }
-  const fm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mk('#FFD21F', {roughness: .28, emissive: '#7a4a00', emissiveIntensity: .12}), fat.length); const mm = new THREE.Matrix4();
+  const fm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mk('#FFE03D', {roughness: .3, emissive: '#ffb400', emissiveIntensity: .22}), fat.length); const mm = new THREE.Matrix4();
   fat.forEach((f, i) => { mm.makeScale(f[3], f[3], f[3]); mm.setPosition(f[0], f[1], f[2]); fm.setMatrixAt(i, mm); }); add(fm, 3);
   anchors.push({l: 3, p: V3(-1.8, -3.9, HZ + .1), t: 'Tế bào mỡ'});
   /* nang lông, sợi lông, tuyến bã, cơ dựng lông */
@@ -303,17 +303,28 @@ const DXD = [
 
 const FIT = {ok: ['Phù hợp', '#DCFCE7', '#14532D'], mid: ['Hỗ trợ, nên phối hợp', '#FEF3C7', '#78350F'], low: ['Ít tác dụng', '#FFE4E6', '#9F1239']};
 const CONDS = [
-  {k: 'pih', n: 'Thâm nâu sau mụn', fit: 'ok', where: 'Melanin dư ở biểu bì, quanh lớp đáy', what: 'Vết phẳng màu nâu, nâu đậm còn lại sau khi nốt mụn lành (tăng sắc tố sau viêm, PIH). Ấn vào không mất màu.', why: 'Đây đúng là chỗ vitamin C bôi ngoài với tới dễ nhất và đúng cơ chế: làm chậm tyrosinase, giảm melanin mới. Vết thâm ở biểu bì thường mờ dần sau vài tháng nếu được chống nắng.', more: 'Kết hợp kem chống nắng hằng ngày; có thể thêm niacinamide, azelaic acid hoặc retinoid. Điều trị mụn để không sinh vết mới. Tránh nặn, cạy vì viêm thêm là thâm thêm.'},
-  {k: 'pihd', n: 'Thâm sâu (xám, xanh)', fit: 'low', where: 'Melanin rơi xuống trung bì, nằm trong đại thực bào', what: 'Vết thâm màu xám, xanh xám, ranh giới mờ, rất lâu phai. Hay gặp sau viêm nặng ở da sẫm màu.', why: 'Melanin đã nằm dưới màng đáy, trong đại thực bào ở trung bì. Ức chế tạo melanin mới (cách vitamin C hoạt động) không dọn được sắc tố cũ ở sâu.', more: 'Chống nắng giúp vết không đậm thêm. Các vết sâu, dai dẳng nên được bác sĩ da liễu đánh giá (có thể cần laser hoặc thời gian rất dài).'},
-  {k: 'pie', n: 'Thâm đỏ sau mụn', fit: 'low', where: 'Mao mạch nhú bì giãn sau viêm', what: 'Vết hồng, đỏ hoặc tím, ấn vào thì nhạt đi (ban đỏ sau viêm, PIE). Hay gặp ở da sáng màu.', why: 'Màu đến từ mạch máu giãn, không phải melanin dư. Vitamin C có tác dụng chống viêm nhẹ nhưng bằng chứng riêng cho thâm đỏ còn ít.', more: 'Thường tự nhạt dần. Chống nắng, phục hồi hàng rào da; một số người dùng niacinamide hoặc azelaic acid. Vết kéo dài có thể cần laser mạch máu do bác sĩ thực hiện.'},
-  {k: 'nam', n: 'Nám (melasma)', fit: 'mid', where: 'Melanin tăng lan rộng ở biểu bì, có thể cả trung bì; mạch máu tăng', what: 'Mảng nâu đối xứng ở má, trán, môi trên. Nặng lên khi nắng, nóng, nội tiết thay đổi, dễ tái phát.', why: 'Thử nghiệm ngẫu nhiên mù đôi (Espinal-Perez 2004): kem vitamin C 5% cải thiện tốt ở 62,5% so với 93% của hydroquinone 4%, nhưng tác dụng phụ chỉ 6,2% so với 68,7%. Nên vitamin C hợp làm một phần của phác đồ hoặc duy trì, hơn là điều trị chính.', more: 'Chống nắng nghiêm ngặt, ưu tiên kem chống nắng có màu (oxide sắt) vì ánh sáng nhìn thấy cũng làm nám đậm. Phác đồ chính (hydroquinone, tranexamic acid, công thức phối hợp) nên do bác sĩ chỉ định. Tránh chà xát, kích ứng.'},
-  {k: 'lentigo', n: 'Đốm nâu do nắng, đồi mồi', fit: 'mid', where: 'Mào biểu bì kéo dài, lớp đáy tích nhiều melanin', what: 'Đốm nâu ranh giới rõ ở vùng hay phơi nắng (mặt, mu bàn tay), xuất hiện nhiều sau 30–40 tuổi.', why: 'Vitamin C giúp làm đều màu và phòng đốm mới vì chống oxy hóa và giảm melanin; đốm đã hình thành rõ thường chỉ nhạt bớt một phần.', more: 'Chống nắng; retinoid giúp thêm. Đốm cũ, rõ thường đáp ứng tốt hơn với laser hoặc áp lạnh do bác sĩ thực hiện. Đốm thay đổi hình dạng, màu, chảy máu cần khám ngay.'},
-  {k: 'freckle', n: 'Tàn nhang', fit: 'mid', where: 'Lớp đáy tạo nhiều melanin hơn (số tế bào sắc tố bình thường)', what: 'Chấm nâu nhỏ rải rác, đậm lên vào mùa nắng, nhạt đi khi ít nắng. Có yếu tố di truyền.', why: 'Vitamin C có thể làm chấm nhạt bớt, nhưng chấm sẽ đậm lại nếu phơi nắng vì xu hướng tạo sắc tố là do gen.', more: 'Chống nắng là yếu tố quyết định. Tàn nhang lành tính, không bắt buộc điều trị.'},
-  {k: 'dull', n: 'Da xỉn, không đều màu', fit: 'ok', where: 'Melanin rải rác ở biểu bì, lớp sừng dày, oxy hóa do UV', what: 'Da thiếu sáng, màu loang nhẹ không thành vết rõ.', why: 'Đây là nhóm vitamin C hay được dùng nhất: chống oxy hóa, giảm melanin rải rác, cải thiện độ sáng trong nhiều thử nghiệm nhỏ.', more: 'Kem chống nắng; tẩy tế bào chết nhẹ (AHA) vào buổi tối khác; ngủ đủ, không hút thuốc.'},
-  {k: 'aging', n: 'Nếp nhăn nhỏ, lão hóa do nắng', fit: 'ok', where: 'Collagen trung bì bị cắt vụn, elastin thoái hóa (elastosis)', what: 'Nếp nhăn mảnh, da sần, kém đàn hồi ở vùng hay phơi nắng.', why: 'Vitamin C cần cho tạo collagen. Các thử nghiệm có đối chứng (10% trong 12 tuần; 5% trong 6 tháng) thấy giảm nếp nhăn mảnh, cải thiện kết cấu và mật độ sợi collagen. Nghiên cứu nhỏ, hiệu quả ở mức vừa.', more: 'Kết hợp tốt nhất: vitamin C buổi sáng + kem chống nắng, retinoid buổi tối. Nếp nhăn sâu, chảy xệ cần thủ thuật.'},
-  {k: 'acne', n: 'Mụn viêm', fit: 'mid', where: 'Nang lông bít tắc, viêm quanh nang ở trung bì', what: 'Sẩn đỏ, mụn mủ quanh nang lông.', why: 'Sodium ascorbyl phosphate 5% cải thiện mụn rõ hơn giả dược trong thử nghiệm mù đôi, và giảm oxy hóa bã nhờn. Nhưng nó không thay được thuốc trị mụn chính.', more: 'Hoạt chất chính: benzoyl peroxide, retinoid (adapalene), BHA, hoặc thuốc theo bác sĩ. Đừng thoa benzoyl peroxide cùng lúc với vitamin C.'},
-  {k: 'scar', n: 'Sẹo rỗ', fit: 'low', where: 'Mất mô collagen, bề mặt lõm xuống', what: 'Sẹo lõm hình đáy nhọn, đáy vuông hoặc gợn sóng sau mụn nặng.', why: 'Đây là mất cấu trúc, không phải sắc tố. Bôi vitamin C không làm đầy được chỗ lõm; nó chỉ hỗ trợ khi đi kèm thủ thuật (ví dụ lăn kim) trong một vài nghiên cứu nhỏ.', more: 'Cần thủ thuật tại cơ sở da liễu: lăn kim, laser, bóc tách đáy sẹo, chất làm đầy.'}];
+  {k: 'pih', reach: 'Có. Melanin dư nằm ngay ở biểu bì, trong vùng vitamin C bôi ngoài đi tới.', n: 'Thâm nâu sau mụn', fit: 'ok', where: 'Melanin dư ở biểu bì, quanh lớp đáy', what: 'Vết phẳng màu nâu, nâu đậm còn lại sau khi nốt mụn lành (tăng sắc tố sau viêm, PIH). Ấn vào không mất màu.', why: 'Đây đúng là chỗ vitamin C bôi ngoài với tới dễ nhất và đúng cơ chế: làm chậm tyrosinase, giảm melanin mới. Vết thâm ở biểu bì thường mờ dần sau vài tháng nếu được chống nắng.', more: 'Kết hợp kem chống nắng hằng ngày; có thể thêm niacinamide, azelaic acid hoặc retinoid. Điều trị mụn để không sinh vết mới. Tránh nặn, cạy vì viêm thêm là thâm thêm.'},
+  {k: 'pihd', reach: 'Không. Sắc tố đã nằm dưới màng đáy, sâu hơn vùng vitamin C tác động.', n: 'Thâm sâu (xám, xanh)', fit: 'low', where: 'Melanin rơi xuống trung bì, nằm trong đại thực bào', what: 'Vết thâm màu xám, xanh xám, ranh giới mờ, rất lâu phai. Hay gặp sau viêm nặng ở da sẫm màu.', why: 'Melanin đã nằm dưới màng đáy, trong đại thực bào ở trung bì. Ức chế tạo melanin mới (cách vitamin C hoạt động) không dọn được sắc tố cũ ở sâu.', more: 'Chống nắng giúp vết không đậm thêm. Các vết sâu, dai dẳng nên được bác sĩ da liễu đánh giá (có thể cần laser hoặc thời gian rất dài).'},
+  {k: 'pie', reach: 'Một phần. Mao mạch giãn nằm ở nhú bì, sát giới hạn, nhưng màu đỏ do mạch máu chứ không do melanin nên vitamin C ít tác động.', n: 'Thâm đỏ sau mụn', fit: 'low', where: 'Mao mạch nhú bì giãn sau viêm', what: 'Vết hồng, đỏ hoặc tím, ấn vào thì nhạt đi (ban đỏ sau viêm, PIE). Hay gặp ở da sáng màu.', why: 'Màu đến từ mạch máu giãn, không phải melanin dư. Vitamin C có tác dụng chống viêm nhẹ nhưng bằng chứng riêng cho thâm đỏ còn ít.', more: 'Thường tự nhạt dần. Chống nắng, phục hồi hàng rào da; một số người dùng niacinamide hoặc azelaic acid. Vết kéo dài có thể cần laser mạch máu do bác sĩ thực hiện.'},
+  {k: 'nam', reach: 'Phần nằm ở biểu bì: có. Phần melanin ở trung bì: không.', n: 'Nám (melasma)', fit: 'mid', where: 'Melanin tăng lan rộng ở biểu bì, có thể cả trung bì; mạch máu tăng', what: 'Mảng nâu đối xứng ở má, trán, môi trên. Nặng lên khi nắng, nóng, nội tiết thay đổi, dễ tái phát.', why: 'Thử nghiệm ngẫu nhiên mù đôi (Espinal-Perez 2004): kem vitamin C 5% cải thiện tốt ở 62,5% so với 93% của hydroquinone 4%, nhưng tác dụng phụ chỉ 6,2% so với 68,7%. Nên vitamin C hợp làm một phần của phác đồ hoặc duy trì, hơn là điều trị chính.', more: 'Chống nắng nghiêm ngặt, ưu tiên kem chống nắng có màu (oxide sắt) vì ánh sáng nhìn thấy cũng làm nám đậm. Phác đồ chính (hydroquinone, tranexamic acid, công thức phối hợp) nên do bác sĩ chỉ định. Tránh chà xát, kích ứng.'},
+  {k: 'lentigo', reach: 'Có, nhưng sắc tố tập trung dày ở đầu các mào biểu bì nên chỉ nhạt bớt.', n: 'Đốm nâu do nắng, đồi mồi', fit: 'mid', where: 'Mào biểu bì kéo dài, lớp đáy tích nhiều melanin', what: 'Đốm nâu ranh giới rõ ở vùng hay phơi nắng (mặt, mu bàn tay), xuất hiện nhiều sau 30–40 tuổi.', why: 'Vitamin C giúp làm đều màu và phòng đốm mới vì chống oxy hóa và giảm melanin; đốm đã hình thành rõ thường chỉ nhạt bớt một phần.', more: 'Chống nắng; retinoid giúp thêm. Đốm cũ, rõ thường đáp ứng tốt hơn với laser hoặc áp lạnh do bác sĩ thực hiện. Đốm thay đổi hình dạng, màu, chảy máu cần khám ngay.'},
+  {k: 'freckle', reach: 'Có. Melanin nằm ở lớp đáy biểu bì.', n: 'Tàn nhang', fit: 'mid', where: 'Lớp đáy tạo nhiều melanin hơn (số tế bào sắc tố bình thường)', what: 'Chấm nâu nhỏ rải rác, đậm lên vào mùa nắng, nhạt đi khi ít nắng. Có yếu tố di truyền.', why: 'Vitamin C có thể làm chấm nhạt bớt, nhưng chấm sẽ đậm lại nếu phơi nắng vì xu hướng tạo sắc tố là do gen.', more: 'Chống nắng là yếu tố quyết định. Tàn nhang lành tính, không bắt buộc điều trị.'},
+  {k: 'dull', reach: 'Có. Toàn bộ nằm ở biểu bì.', n: 'Da xỉn, không đều màu', fit: 'ok', where: 'Melanin rải rác ở biểu bì, lớp sừng dày, oxy hóa do UV', what: 'Da thiếu sáng, màu loang nhẹ không thành vết rõ.', why: 'Đây là nhóm vitamin C hay được dùng nhất: chống oxy hóa, giảm melanin rải rác, cải thiện độ sáng trong nhiều thử nghiệm nhỏ.', more: 'Kem chống nắng; tẩy tế bào chết nhẹ (AHA) vào buổi tối khác; ngủ đủ, không hút thuốc.'},
+  {k: 'aging', reach: 'Một phần. Vitamin C tới được phần trên trung bì (nhú bì); collagen sâu hơn ít nhận được.', n: 'Nếp nhăn nhỏ, lão hóa do nắng', fit: 'ok', where: 'Collagen trung bì bị cắt vụn, elastin thoái hóa (elastosis)', what: 'Nếp nhăn mảnh, da sần, kém đàn hồi ở vùng hay phơi nắng.', why: 'Vitamin C cần cho tạo collagen. Các thử nghiệm có đối chứng (10% trong 12 tuần; 5% trong 6 tháng) thấy giảm nếp nhăn mảnh, cải thiện kết cấu và mật độ sợi collagen. Nghiên cứu nhỏ, hiệu quả ở mức vừa.', more: 'Kết hợp tốt nhất: vitamin C buổi sáng + kem chống nắng, retinoid buổi tối. Nếp nhăn sâu, chảy xệ cần thủ thuật.'},
+  {k: 'acne', reach: 'Một phần. Tới lớp trên quanh lỗ nang, không tới ổ viêm sâu.', n: 'Mụn viêm', fit: 'mid', where: 'Nang lông bít tắc, viêm quanh nang ở trung bì', what: 'Sẩn đỏ, mụn mủ quanh nang lông.', why: 'Sodium ascorbyl phosphate 5% cải thiện mụn rõ hơn giả dược trong thử nghiệm mù đôi, và giảm oxy hóa bã nhờn. Nhưng nó không thay được thuốc trị mụn chính.', more: 'Hoạt chất chính: benzoyl peroxide, retinoid (adapalene), BHA, hoặc thuốc theo bác sĩ. Đừng thoa benzoyl peroxide cùng lúc với vitamin C.'},
+  {k: 'scar', reach: 'Không giải quyết được. Đây là mất mô collagen, không phải sắc tố.', n: 'Sẹo rỗ', fit: 'low', where: 'Mất mô collagen, bề mặt lõm xuống', what: 'Sẹo lõm hình đáy nhọn, đáy vuông hoặc gợn sóng sau mụn nặng.', why: 'Đây là mất cấu trúc, không phải sắc tố. Bôi vitamin C không làm đầy được chỗ lõm; nó chỉ hỗ trợ khi đi kèm thủ thuật (ví dụ lăn kim) trong một vài nghiên cứu nhỏ.', more: 'Cần thủ thuật tại cơ sở da liễu: lăn kim, laser, bóc tách đáy sẹo, chất làm đầy.'}];
 
+const CW = 'https://commons.wikimedia.org/wiki/File:';
+const IMGS = {
+  pih: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Postinflammatory_Hyperpigmentation_PIH.png/640px-Postinflammatory_Hyperpigmentation_PIH.png', page: 'Postinflammatory_Hyperpigmentation_PIH.png', by: 'AlyssaCVC', lic: 'CC0', note: 'Các chấm nâu, tím nâu rải rác trên má và cằm là thâm sau mụn. Ảnh có cả vết hơi đỏ (thâm đỏ) lẫn vết nâu.'},
+  pie: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Postinflammatory_Hyperpigmentation_PIH.png/640px-Postinflammatory_Hyperpigmentation_PIH.png', page: 'Postinflammatory_Hyperpigmentation_PIH.png', by: 'AlyssaCVC', lic: 'CC0', note: 'Chưa có ảnh mở riêng cho thâm đỏ. Trong ảnh này, các vết hồng đỏ (nhất là trên má) là kiểu thâm đỏ; các vết nâu là thâm nâu.'},
+  nam: {src: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/0501_Melasma.jpg', page: '0501_Melasma.jpg', by: 'Dr. Gandikota Raghurama Rao', lic: 'CC BY 4.0', note: 'Mảng nâu loang, đối xứng ở trán, má, sống mũi.'},
+  lentigo: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lentigo_s%C3%A9nile.jpg/640px-Lentigo_s%C3%A9nile.jpg', page: 'Lentigo_s%C3%A9nile.jpg', by: 'Alain Gérard', lic: 'CC BY-SA 4.0', note: 'Đốm nâu ranh giới rõ trên mu bàn tay, vùng hay phơi nắng.'},
+  freckle: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/FrecklesAfterSummertime.jpg/640px-FrecklesAfterSummertime.jpg', page: 'FrecklesAfterSummertime.jpg', by: 'Drymartini38', lic: 'CC BY-SA 4.0', note: 'Chấm nâu nhỏ, đậm lên sau mùa hè.'},
+  acne: {src: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/0601_Acne_Vulgaris.jpg', page: '0601_Acne_Vulgaris.jpg', by: 'Dr. Gandikota Raghurama Rao', lic: 'CC BY 4.0', note: 'Sẩn đỏ và mụn mủ nhỏ quanh nang lông ở má.'},
+  scar: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Acne_vulgaris%2C_eingesunkene_Narben%2C_%C2%A9WIKIDERM.jpg/640px-Acne_vulgaris%2C_eingesunkene_Narben%2C_%C2%A9WIKIDERM.jpg', page: 'Acne_vulgaris,_eingesunkene_Narben,_%C2%A9WIKIDERM.jpg', by: 'Dr. Thomas Brinkmeier', lic: 'CC BY 4.0', note: 'Sẹo lõm sau mụn: bề mặt có nhiều hố, rãnh nhỏ; một số còn hồng.'}};
+const photo = k => { const m = IMGS[k]; if (!m) return '<div class="ph none">Chưa tìm được ảnh thật có giấy phép mở đủ rõ cho tình trạng này.</div>';
+  return `<figure class="ph"><img src="${m.src}" alt="Ảnh thật: ${CONDS.find(c => c.k === k).n}" loading="lazy"><figcaption>${m.note}<br><small>Ảnh: ${m.by} · ${m.lic} · <a href="${CW}${m.page}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`; };
 /* ================= 1. PHÂN TỬ ================= */
 const ATOMS = {O1: ['O', 0, 1.15, 0], C1: ['C', -1.09, .36, 0], C2: ['C', -.68, -.93, 0], C3: ['C', .68, -.93, 0], C4: ['C', 1.09, .36, 0], Oc: ['O', -2.27, .74, 0], O2: ['O', -1.45, -2.0, 0], H2: ['H', -2.38, -1.85, .1], O3: ['O', 1.45, -2.0, 0], H3: ['H', 1.15, -2.92, .1], H4: ['H', 1.28, .62, -1.02],
   C5: ['C', 2.45, .32, .62], H5: ['H', 2.42, .25, 1.72], O5: ['O', 3.15, 1.52, .32], H5o: ['H', 3.95, 1.48, .85], C6: ['C', 3.28, -.88, .1], H6a: ['H', 3.12, -1.0, -.98], H6b: ['H', 2.95, -1.78, .6], O6: ['O', 4.66, -.72, .3], H6o: ['H', 5.02, -1.52, 0]};
@@ -335,7 +346,7 @@ new View('v-mol', v => {
     const one = cyl(a, b, V3()), two = [cyl(a, b, perp), cyl(a, b, perp.clone().negate())]; bm.push({a, b, d, one, two}); });
   const minus = textSprite('−', '#fff', .55, '#2563EB'), dot = textSprite('•', '#1C1206', .55, '#FCD34D'); v.root.add(minus, dot);
   const ros = new THREE.Group(); const rm = M('#EF4444', {emissive: '#7f1d1d', emissiveIntensity: .6, flatShading: true});
-  const o1 = new THREE.Mesh(new THREE.OctahedronGeometry(.32), rm), o2 = o1.clone(); o2.rotation.set(.8, .8, 0); ros.add(o1, o2, glow('#ff5555', 1.6, .6)); ros.position.set(-3.4, -2.8, .6); v.root.add(ros);
+  const o1 = new THREE.Mesh(new THREE.OctahedronGeometry(.32), rm), o2 = o1.clone(); o2.rotation.set(.8, .8, 0); ros.add(o1, o2, glow('#ff5555', 1.6, .6)); ros.position.set(6.3, -2.4, .6); v.root.add(ros);
   const el = ball(.12, M('#60A5FA', {emissive: '#2563EB', emissiveIntensity: 1.2})); el.add(glow('#93C5FD', .9, .9)); v.root.add(el);
   let st = 0, tr = 1, auto = true, autoT = 0, leaving = null;
   const apply = () => { const s = MOLS[st]; ['H2', 'H3'].forEach(h => am[h].visible = s.h.includes(h) || (leaving && leaving.h === h && tr < 1));
@@ -354,10 +365,11 @@ new View('v-mol', v => {
     else { el.visible = false; ros.scale.setScalar(Math.min(1, ros.scale.x + dt * .8)); }
   };
   v.overlay = (x) => { const s = MOLS[st]; corner(x, v, [s.n, s.f], {dark: true});
-    tag(x, v, V3(0, .1, 0), 'vòng lacton', {dark: true, dx: -40, dy: -70}); tag(x, v, V3(0, -.93, 0), st === 3 ? 'hai nhóm C=O' : 'nhóm enediol: nơi cho electron', {dark: true, dx: 30, dy: 70}); };
+    tag(x, v, V3(-.4, .25, 0), 'vòng lacton', {edge: 'left', dy: -60}); tag(x, v, V3(0, -.93, 0), st === 3 ? 'hai nhóm C=O' : 'nhóm enediol: nơi cho electron', {edge: 'left', dy: 90});
+    tag(x, v, ros.position.clone(), 'gốc tự do (cần 1 electron)', {edge: 'right', dy: 40}); tag(x, v, V3(3.8, -.4, .3), 'chuỗi bên 2 carbon', {edge: 'right', dy: -80}); };
   v.setMol(0); v.molAuto = () => { auto = true; autoT = 0; };
   $('#molBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) v.setMol(+b.dataset.i, true); };
-}, {cam: [1.2, 1.6, 15], look: [0, 0, 0], center: [1.3, -.35, 0], fov: 32, sway: .5, refAspect: 1.5, dark: true});
+}, {cam: [1.2, 1.6, 17], center: [1.9, -.5, 0], fov: 32, sway: .5, refAspect: 1.3});
 
 /* ================= HERO ================= */
 new View('v-hero', v => {
@@ -376,7 +388,7 @@ new View('v-hero', v => {
     dots.forEach((d, i) => { const q = clamp((k - .5 - i * .008) / .45, 0, 1); d.visible = q > 0 && q < 1; const u = d.userData; d.position.set(u.x, -.02 + (u.d + .02) * (1 - Math.pow(1 - q, 2)), u.z); d.scale.setScalar(1 - q * .4); });
   };
   v.overlay = x => { tag(x, v, V3(-3.6, -.06, HZ), 'lớp sừng', {dark: true, dx: -10, dy: -36}); tag(x, v, V3(-3.4, -.5, HZ), 'biểu bì', {dark: true, dx: -26, dy: 18}); tag(x, v, V3(-3.4, -2.2, HZ), 'trung bì', {dark: true, dx: -26, dy: 0}); tag(x, v, V3(-3.4, -3.9, HZ), 'hạ bì (mỡ)', {dark: true, dx: -26, dy: 0}); };
-}, {cam: [6.4, 5.2, 13.5], look: [0, .4, 0], center: [0, -2.1, 0], fov: 30, yaw: -.38, sway: .32, refAspect: 1.15, dark: true});
+}, {cam: [6.4, 4.8, 13.8], center: [0, -1.5, 0], fov: 30, yaw: -.38, sway: .32, refAspect: 1.1});
 
 /* ================= 2. CẤU TRÚC DA ================= */
 new View('v-skin', v => {
@@ -400,7 +412,7 @@ new View('v-skin', v => {
   $('#lBtns').innerHTML = LAYERS.map((d, i) => `<button class="btn" data-i="${i}">${d.n}</button>`).join('');
   $('#lBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) v.setLayer(+b.dataset.i); };
   v.setLayer(1);
-}, {cam: [6.8, 5.4, 13.8], look: [0, .1, 0], center: [0, -2.1, 0], fov: 30, yaw: -.42, sway: .22, refAspect: 1.2});
+}, {cam: [6.8, 5.3, 14], center: [0, -2.0, 0], fov: 30, yaw: -.42, sway: .22, refAspect: 1.15});
 
 /* ================= 3. pH & LỚP SỪNG ================= */
 const frac = p => 1 / (1 + Math.pow(10, p - 4.2));
@@ -439,7 +451,7 @@ new View('v-ph', v => {
   const setUI = val => { $$('#phBtns .btn').forEach(b => b.classList.toggle('on', +b.dataset.v === val)); const f = frac(val);
     $('#phStat').innerHTML = `<div><b>${Math.round(f * 100)}%</b>không mang điện</div><div><b>${Math.round((1 - f) * 100)}%</b>mang điện âm</div><div><b>${val <= 3.5 ? 'Thấm tốt' : val <= 4.2 ? 'Một nửa bị chặn' : 'Hầu như bị chặn'}</b>qua lớp sừng</div>`; v.setPH(val); };
   $('#phBtns').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setUI(+b.dataset.v); }; setUI(3.0);
-}, {cam: [0, 3.9, 10.2], look: [0, .45, 0], center: [0, .1, 0], fov: 30, sway: .2, yaw: .15, refAspect: 1.7, dark: true, yawLim: .7});
+}, {cam: [0, 3.5, 10.4], center: [0, .35, 0], fov: 30, sway: .2, yaw: .15, refAspect: 1.7, yawLim: .7});
 
 /* ================= 4. HAI ĐƯỜNG VÀO DA ================= */
 new View('v-route', v => {
@@ -455,7 +467,7 @@ new View('v-route', v => {
   v.update = dt => { top.forEach(p => { p.t += dt * .32; if (p.t > 1) { p.t = 0; resetT(p); } const k = 1 - Math.pow(1 - p.t, 2); p.b.position.set(p.x, .35 + (p.d - .35) * k, FZ); p.b.scale.setScalar(p.t > .85 ? (1 - p.t) / .15 : 1); });
     blood.forEach(p => { p.t += dt * .28; if (p.t > 1) { p.t = 0; resetB(p); } const k = 1 - Math.pow(1 - p.t, 3); p.b.position.set(p.x + Math.sin(p.t * 9) * .05, p.y0 + (p.cap - p.y0) * k, FZ); p.b.scale.setScalar(p.t > .85 ? (1 - p.t) / .15 : 1); }); };
   v.overlay = x => { tag(x, v, V3(-2.2, .4, FZ), '🧴 Bôi ngoài: vào từ trên, nhiều nhất ở biểu bì', {dx: -20, dy: -46}); tag(x, v, V3(2.2, -2.95, FZ), '🍊 Uống → máu → mao mạch', {dx: 20, dy: 50}); tag(x, v, V3(2.9, -.55, FZ), 'trần: máu bão hòa thì uống thêm không tăng', {dx: 16, dy: -40}); };
-}, {cam: [2.6, 2.2, 13.2], look: [0, -.2, 0], center: [0, -1.9, 0], fov: 30, yaw: -.12, sway: .14, refAspect: 1.45, yawLim: .6});
+}, {cam: [2.6, 2.4, 13.4], center: [0, -2.0, 0], fov: 30, yaw: -.12, sway: .14, refAspect: 1.45, yawLim: .6});
 
 /* ================= 5. COLLAGEN ================= */
 new View('v-helix', v => {
@@ -493,7 +505,7 @@ new View('v-helix', v => {
   const setUI = val => { $('#kYes').classList.toggle('on', val); $('#kNo').classList.toggle('on', !val);
     $('#kTxt').innerHTML = val ? '<b>Đủ vitamin C:</b> các gốc proline/lysine được gắn –OH (chấm cam). Nhờ đó 3 chuỗi tạo liên kết hydro, xoắn chặt thành bó collagen bền ở nhiệt độ cơ thể và được tiết ra ngoài tế bào.' : '<b>Thiếu vitamin C:</b> sắt trong enzym kẹt ở Fe³⁺, chuỗi thiếu –OH nên không xoắn chặt được; collagen kém bền và bị tế bào phân hủy bớt trước khi kịp tiết ra.'; v.setK(val); };
   $('#kYes').onclick = () => setUI(true); $('#kNo').onclick = () => setUI(false); setUI(true);
-}, {cam: [0, 1.5, 8.6], look: [0, -.15, 0], center: [0, 0, 0], fov: 30, sway: .3, yaw: .25, refAspect: 2.3, dark: true});
+}, {cam: [0, 1.6, 8.6], center: [0, 0, 0], fov: 30, sway: .3, yaw: .25, refAspect: 2.3});
 
 /* ================= 6. UV ================= */
 new View('v-uv', v => {
@@ -516,11 +528,14 @@ new View('v-uv', v => {
       const life = uC ? Math.max(0, 1 - k * 2.5) : Math.min(1, k * 4); r.g.position.set(r.x, r.y, FZ + .02); r.g.scale.setScalar(.5 + .7 * life); r.g.rotation.z += dt * 2; r.g.visible = life > .02;
       const c = C_[i]; if (uC) { const q = Math.min(1, k * 2.5); c.visible = k < .55; c.position.set(r.x - .45 + .45 * q, r.y - .3 + .3 * q, FZ + .03); } else c.visible = false; });
   };
-  v.overlay = x => { tag(x, v, sun.position.clone(), 'tia UV', {dx: 40, dy: -10}); corner(x, v, [uC ? 'Có vitamin C' : 'Không có vitamin C', uC ? 'gốc tự do (đỏ) bị trung hòa ngay' : 'gốc tự do tích tụ, phá tế bào'], {right: true, bottom: true}); };
+  v.overlay = x => { tag(x, v, sun.position.clone(), 'tia UV', {dx: 40, dy: -10});
+    const r0 = R_.filter(r => r.g.visible).sort((a, b) => b.g.scale.x - a.g.scale.x)[0]; if (r0) tag(x, v, r0.g.position.clone(), 'gốc tự do (ROS)', {edge: 'left', dy: -20});
+    const c0 = C_.find(c => c.visible); if (c0) tag(x, v, c0.position.clone(), 'vitamin C', {edge: 'right', dy: -30});
+    corner(x, v, ['Chú thích', '★ đỏ: gốc tự do (dạng oxy phản ứng)', '● cam: vitamin C', '— tím: tia UV'], {right: true}); corner(x, v, [uC ? 'Có vitamin C' : 'Không có vitamin C', uC ? 'gốc tự do (đỏ) bị trung hòa ngay' : 'gốc tự do tích tụ, phá tế bào'], {right: true, bottom: true}); };
   const setUI = val => { $('#uYes').classList.toggle('on', val); $('#uNo').classList.toggle('on', !val);
     $('#uTxt').textContent = val ? 'Tia UV (tím) vẫn vào da, vì vitamin C không chặn tia. Nhưng mỗi gốc tự do (sao đỏ) vừa sinh ra đã bị vitamin C (cầu cam) trung hòa.' : 'Không có chất chống oxy hóa đủ mạnh, gốc tự do tồn tại lâu hơn và tấn công màng tế bào, collagen, DNA. Bản thân tia UV cũng làm giảm vitamin C sẵn có trong da.'; v.setU(val); };
   $('#uYes').onclick = () => setUI(true); $('#uNo').onclick = () => setUI(false); setUI(true);
-}, {cam: [1.2, 1.6, 7.2], look: [-.9, .25, 0], center: [-.6, -.9, 2.2], fov: 32, yaw: .1, sway: .1, refAspect: 1.3, yawLim: .5});
+}, {cam: [2.1, 1.4, 8.2], center: [-1.3, -.3, 2.2], fov: 32, yaw: .1, sway: .1, refAspect: 1.3, yawLim: .5});
 const PF = [['Không bôi (nền)', 1, '#78716C'], ['Vitamin C + E', 4, '#FB923C'], ['C + E + ferulic acid', 8, '#F59E0B']];
 $('#pf').innerHTML = PF.map(([t, val, c]) => `<div class="b"><span class="lab">${t}</span><div class="track"><i style="background:${c}" data-w="${val / 8 * 100}"></i></div><b style="color:#fff">~${val}×</b></div>`).join('');
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#pf i').forEach(i => i.style.width = i.dataset.w + '%'); }), {threshold: .4}).observe($('#pfBox'));
@@ -558,7 +573,7 @@ new View('v-mel', v => {
     $('#mBack').style.color = val ? '#EA7A0C' : ''; $('#mBack').textContent = val ? '⇇' : '→'; $('#mM').classList.toggle('dim', val); $('#mBar').setAttribute('width', val ? 360 : 800);
     $('#mTxt').innerHTML = val ? '<b>Có vitamin C:</b> tyrosinase bị kìm, dopaquinone bị khử ngược về DOPA, nên ít hạt melanin (melanosome) được tạo và chuyền sang tế bào sừng. Đây là cơ chế đứng sau tác dụng làm đều màu da được báo cáo trong các nghiên cứu.' : '<b>Không có vitamin C:</b> dây chuyền chạy trọn vẹn, nhất là khi tia UV kích thích. Tế bào sắc tố đẩy nhiều melanosome qua các tua sang tế bào sừng, nơi chúng tụ thành “mũ” che nhân.'; v.setM(val); };
   $('#mYes').onclick = () => setUI(true); $('#mNo').onclick = () => setUI(false); setUI(true);
-}, {cam: [0, 3.4, 8.6], look: [0, .75, 0], center: [0, .9, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6, dark: true});
+}, {cam: [0, 2.7, 8.8], center: [0, 1.0, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6});
 
 /* ================= 8. CHAI SERUM ================= */
 const OXS = [[254, 249, 195], [253, 224, 71], [217, 119, 6], [120, 53, 15]];
@@ -578,7 +593,7 @@ new View('v-bottle', v => {
   v.update = (dt, t) => { v.root.rotation.y = t * .4; };
   const setUI = val => { v.setOx(val); $('#oxTxt').innerHTML = val < 20 ? '<b>Gần như trong:</b> phần lớn còn là L-ascorbic acid.' : val < 55 ? '<b>Ngả vàng:</b> đã bắt đầu oxy hóa thành dehydroascorbic acid.' : val < 80 ? '<b>Vàng cam:</b> oxy hóa nhiều, hoạt tính giảm rõ.' : '<b>Nâu:</b> đã phân hủy phần lớn.'; };
   $('#ox').oninput = e => setUI(+e.target.value); setUI(+$('#ox').value);
-}, {cam: [0, 2.6, 9], look: [0, 1.75, 0], center: [0, 0, 0], fov: 30, sway: 0, refAspect: .8, dark: true});
+}, {cam: [0, 1.0, 9.5], center: [0, 1.85, 0], fov: 30, sway: 0, refAspect: .8});
 
 /* ================= 9. DẪN XUẤT ================= */
 new View('v-dx', v => {
@@ -612,15 +627,15 @@ new View('v-dx', v => {
       <dl style="margin-top:10px"><div><dt>Vào da thế nào</dt><dd>${d.vao}</dd></div><div><dt>Thành vitamin C ra sao</dt><dd>${d.doi}</dd></div><div><dt>Tác dụng có nghiên cứu</dt><dd>${d.tac}</dd></div><div><dt>Độ chắc của bằng chứng</dt><dd>${d.bc}</dd></div></dl>`; };
   $('#dxBtns').innerHTML = DXD.map((d, i) => `<button class="btn" data-i="${i}">${d.n.replace(/ \(.*\)/, '')}</button>`).join('');
   $('#dxBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) setUI(+b.dataset.i); }; setUI(1);
-}, {cam: [1.4, 1.5, 7.6], look: [0, .05, 0], center: [0, -.45, 2.2], fov: 32, yaw: .08, sway: .08, refAspect: 1.25, dark: true, yawLim: .45});
+}, {cam: [1.4, 1.5, 8.2], center: [0, -.25, 2.2], fov: 32, yaw: .08, sway: .08, refAspect: 1.25, yawLim: .45});
 
 /* ================= 11. TÌNH TRẠNG DA ================= */
 new View('v-cond', v => {
   const A = skinAssets(), base = A.topCanvas, tc = mkCanvas(base.width, base.height), tt = canvasTex(tc), PT = tc.width / W;
-  const topMat = new THREE.MeshStandardMaterial({map: tt, bumpMap: A.bumpTex, bumpScale: 1.2, roughness: .55});
+  const topMat = new THREE.MeshStandardMaterial({map: tt, bumpMap: A.bumpTex, bumpScale: 1.2, roughness: .55, emissive: '#ffffff', emissiveMap: tt, emissiveIntensity: .28});
   const s = makeSkin({topSeg: true, topMat}); v.root.add(s.group);
   const fa = A.faces.front, oc = mkCanvas(fa.cw, fa.ch), ot = canvasTex(oc);
-  const ov = new THREE.Mesh(new THREE.PlaneGeometry(W, -BOT), new THREE.MeshStandardMaterial({map: ot, transparent: true, roughness: .75, depthWrite: false})); ov.position.set(0, BOT / 2, HZ + .004); v.root.add(ov);
+  const ov = new THREE.Mesh(new THREE.PlaneGeometry(W, -BOT), new THREE.MeshStandardMaterial({map: ot, transparent: true, roughness: .75, depthWrite: false, emissive: '#ffffff', emissiveMap: ot, emissiveIntensity: .3})); ov.position.set(0, BOT / 2, HZ + .004); v.root.add(ov);
   const pos = s.top.geometry.attributes.position, base0 = Float32Array.from(pos.array);
   const X = x => (x + HX) * PX, Y = y => -y * PX, Jp = x => Y(yJ(x, HZ)), tX = x => (x + HX) * PT, tZ = z => (z + HZ) * PT;
   const blob = (g, x, z, r, c, soft = .6) => { const gr = g.createRadialGradient(tX(x), tZ(z), 0, tX(x), tZ(z), r * PT); gr.addColorStop(0, c); gr.addColorStop(soft, c); gr.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); g.fillStyle = gr; g.beginPath(); g.arc(tX(x), tZ(z), r * PT, 0, 7); g.fill(); };
@@ -650,15 +665,24 @@ new View('v-cond', v => {
   const HF = {acne: (x, z) => .13 * gauss(x, z, 2.52, 2.2, .2), scar: (x, z) => -.5 * gauss(x, z, -1.4, 1.3, .32), aging: (x, z) => -.035 * (Math.exp(-((z - .3 - .12 * Math.sin(x)) ** 2) / .003) + Math.exp(-((z - .9 - .12 * Math.sin(x)) ** 2) / .003) + Math.exp(-((z - 1.5 - .12 * Math.sin(x * 1.2)) ** 2) / .003))};
   let cur = 0;
   v.setCond = i => { cur = i; const c = CONDS[i], g = tc.getContext('2d'), o = oc.getContext('2d'); g.drawImage(base, 0, 0); o.clearRect(0, 0, oc.width, oc.height);
-    DRAW[c.k](g, o); tt.needsUpdate = true; ot.needsUpdate = true;
+    DRAW[c.k](g, o); o.save(); const band = new Path2D(); fa.col.forEach((q, i) => i ? band.lineTo(q.px, q.P) : band.moveTo(q.px, q.P)); const edgeP = new Path2D(band); band.lineTo(oc.width, 0); band.lineTo(0, 0); band.closePath();
+    o.fillStyle = 'rgba(245,158,11,.13)'; o.fill(band); o.setLineDash([14, 9]); o.strokeStyle = '#EA7A0C'; o.lineWidth = 4; o.stroke(edgeP); o.restore();
+    tt.needsUpdate = true; ot.needsUpdate = true;
     const hf = HF[c.k]; for (let j = 0; j < pos.count; j++) { const x = base0[j * 3], z = base0[j * 3 + 2]; pos.array[j * 3 + 1] = hf ? hf(x, z) * edge(x, z) : 0; } pos.needsUpdate = true; s.top.geometry.computeVertexNormals();
     const f = FIT[c.fit]; $$('#cBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i));
-    $('#cInfo').innerHTML = `<h3>${c.n}</h3><span class="chip" style="background:${f[1]};color:${f[2]}">Vitamin C: ${f[0]}</span><dl style="margin-top:10px"><div><dt>Nhìn thấy gì</dt><dd>${c.what}</dd></div><div><dt>Nằm ở đâu trong da</dt><dd>${c.where}</dd></div><div><dt>Vitamin C giúp được gì</dt><dd>${c.why}</dd></div><div><dt>Nên kết hợp / cân nhắc</dt><dd>${c.more}</dd></div></dl>`; v.dirty = true; };
+    $('#cInfo').innerHTML = `${photo(c.k)}<h3>${c.n}</h3><span class="chip" style="background:${f[1]};color:${f[2]}">Vitamin C: ${f[0]}</span><dl style="margin-top:10px"><div><dt>Nhìn thấy gì</dt><dd>${c.what}</dd></div><div><dt>Nằm ở đâu trong da</dt><dd>${c.where}</dd></div><div><dt>Vitamin C có với tới không?</dt><dd>${c.reach}</dd></div><div><dt>Vitamin C giúp được gì</dt><dd>${c.why}</dd></div><div><dt>Nên kết hợp / cân nhắc</dt><dd>${c.more}</dd></div></dl>`; v.dirty = true; };
   const where = {pih: [.6, -.6, 'melanin dư ở lớp đáy'], pihd: [.6, -1.0, 'melanin trong đại thực bào, trung bì'], pie: [.6, -.9, 'mao mạch giãn'], nam: [-1, -.6, 'melanin tăng lan rộng'], lentigo: [.8, -.85, 'mào biểu bì dài, nhiều sắc tố'], freckle: [0, -.55, 'lớp đáy tạo nhiều melanin'], dull: [-1.5, -.6, 'melanin rải rác'], aging: [-1, -1.6, 'collagen đứt gãy, elastin thoái hóa'], acne: [2.4, -1.5, 'viêm quanh nang lông'], scar: [-1.4, -.1, 'mặt da lõm do mất collagen']};
-  v.overlay = x => { const w = where[CONDS[cur].k]; tag(x, v, V3(w[0], w[1], CONDS[cur].k === 'scar' ? 1.3 : HZ + .02), w[2], {dx: 46, dy: -40}); };
+  const vcm = M('#F59E0B', {emissive: '#f97316', emissiveIntensity: .7, roughness: .2}), VCs = [];
+  for (let i = 0; i < 26; i++) { const b = ball(.07, vcm, 12); v.root.add(b); VCs.push({b, t: Math.random()}); }
+  const rsp = p => { p.x = rnd(-3.7, 3.7); p.d = Math.random() < .8 ? rnd(-.15, yJ(p.x, HZ)) : rnd(yJ(p.x, HZ), yP(p.x, HZ)); };
+  VCs.forEach(rsp);
+  v.update = dt => VCs.forEach(p => { p.t += dt * .28; if (p.t > 1) { p.t = 0; rsp(p); } const k = 1 - Math.pow(1 - Math.min(1, p.t * 1.3), 2); p.b.position.set(p.x, .5 + (p.d - .5) * k, FZ + .02); p.b.scale.setScalar(p.t > .85 ? Math.max(.01, (1 - p.t) / .15) : 1); });
+  v.overlay = x => { const w = where[CONDS[cur].k]; tag(x, v, V3(w[0], w[1], CONDS[cur].k === 'scar' ? 1.3 : HZ + .02), w[2], {edge: 'right', dy: -10});
+    tag(x, v, V3(-3.5, yP(-3.5, HZ) + .02, HZ + .02), 'giới hạn vitamin C bôi ngoài với tới', {edge: 'left', dy: 40});
+    corner(x, v, ['Chú thích', '● cam: vitamin C bôi ngoài', 'vùng cam nhạt: nơi nó tác động được'], {}); };
   $('#cBtns').innerHTML = CONDS.map((c, i) => `<button class="btn" data-i="${i}">${c.n}</button>`).join('');
   $('#cBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) v.setCond(+b.dataset.i); }; v.setCond(0);
-}, {cam: [5.6, 5.6, 12.4], look: [0, .3, 0], center: [0, -1.9, 0], fov: 30, yaw: -.3, sway: .16, refAspect: 1.15, dark: true});
+}, {cam: [5.6, 5.3, 12.8], center: [0, -2.0, 0], fov: 30, yaw: -.3, sway: .16, refAspect: 1.45});
 
 /* ================= Kết hợp hoạt chất (HTML) ================= */
 const COMBO = [
