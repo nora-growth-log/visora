@@ -63,7 +63,7 @@ class View {
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     if (w > RW || h > RH) { RW = Math.max(RW, w); RH = Math.max(RH, h); R.setSize(RW, RH, false); }
     const asp = w / h, cam = this.camera, o = this.opt, look = V3(...(o.look || [0, 0, 0]));
-    const k = Math.max(1, Math.pow((o.refAspect || 1.6) / asp, .85)) * this.zoom;
+    const k = Math.max(1, Math.pow((o.refAspect || 1.6) / asp, .85)) * this.zoom * (c.clientWidth < 480 && !c.closest('.pair') ? 1.12 : 1);
     cam.aspect = asp; cam.position.copy(V3(...(o.cam || [0, 0, 10])).sub(look).multiplyScalar(k).add(look)); cam.lookAt(look); cam.updateProjectionMatrix();
     R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(this.scene, cam);
     const x = this.ctx; x.clearRect(0, 0, w, h); x.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h);
@@ -103,7 +103,7 @@ const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
 /* nhãn có đường dẫn, vẽ trên canvas 2D sau khi render */
 function tag(x, v, p, text) { const a = v.proj(p); if (a.z <= 1) v._lg.push({a, text}); }
 function drawLabels(x, v) {
-  const S = DPR, small = v.w / S < 340, fs = (small ? 10 : 12.5) * S, ph = (small ? 17 : 22) * S, pad = (small ? 6 : 8) * S, gap = 4 * S, m = 6 * S;
+  const S = DPR, cw = v.w / S, small = cw < 340, fs = (cw < 300 ? 9.5 : cw < 480 ? 11 : 12.5) * S, ph = fs * 1.75, pad = fs * .55, gap = 3 * S, m = 2 * S;
   if (small && v.canvas.closest('.pair')) return;
   x.font = `600 ${fs}px ${FONT}`; x.textBaseline = 'middle';
   let top = m;
@@ -111,7 +111,7 @@ function drawLabels(x, v) {
     x.fillStyle = 'rgba(255,255,255,.94)'; x.strokeStyle = '#E7E1D6'; x.lineWidth = S; rr(x, m, m, tw + pad * 2, bh, 8 * S); x.fill(); x.stroke();
     L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 500 : 700} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + fs * .75 + k * fs * 1.45); });
     top = m + bh + gap * 2; x.font = `600 ${fs}px ${FONT}`; }
-  const sides = [[], []]; v._lg.forEach(l => sides[l.a.x < v.w / 2 ? 0 : 1].push(l));
+  const sides = [[], []]; v._lg.slice().sort((p, q) => p.a.y - q.a.y).forEach((l, i) => sides[i % 2].push(l));
   sides.forEach((arr, si) => { arr.sort((p, q) => p.a.y - q.a.y); let y = top;
     arr.forEach(l => { l.w = x.measureText(l.text).width + pad * 2; l.y = Math.max(y, l.a.y - ph / 2); y = l.y + ph + gap; });
     const over = y - gap - (v.h - 48 * S); if (over > 0) arr.forEach(l => { l.y -= over; }); for (let k = 1; k < arr.length; k++) arr[k].y = Math.max(arr[k].y, arr[k - 1].y + ph + gap); arr.forEach(l => { l.y = Math.max(l.y, top); });
