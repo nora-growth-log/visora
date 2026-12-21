@@ -30,8 +30,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pr
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:60px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,23,42,.12)}
-.thumb{height:150px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:56px}
+.thumb{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:56px}
 .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb .tbg{position:absolute;inset:0}
+.thumb .ti{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s ease}
+.thumb .ti.cover{object-fit:cover;object-position:50% 28%}.thumb .ti.vc{object-fit:contain;height:165%;top:-18%;inset:auto 0 auto 0;filter:drop-shadow(0 10px 18px rgba(124,45,18,.2))}
+.thumb .ti.contain{object-fit:contain;padding:12px 0 0;filter:drop-shadow(0 10px 16px rgba(124,45,18,.18))}
+.card:hover .thumb .ti{transform:scale(1.05)}
 .thumb .em{position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:bob 4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -70,32 +75,8 @@ const wave = c => `<svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hi
   <path fill="${c}" opacity=".28"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M0 120 Q75 140 150 120 T300 120 V150 H0Z;M0 120 Q75 100 150 120 T300 120 V150 H0Z;M0 120 Q75 140 150 120 T300 120 V150 H0Z"/></path>
   <circle r="4" fill="${c}"><animateMotion dur="7s" repeatCount="indefinite" path="M20 40 C 90 10, 200 70, 280 30"/></circle></svg>`;
 const ART = {
-  'giac-ngu': `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <defs><linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1B4B"/><stop offset="1" stop-color="#3730A3"/></linearGradient></defs>
-    <rect x="-200" width="700" height="150" fill="url(#gn)"/>
-    ${[[24,22],[62,48],[110,18],[150,40],[196,14],[232,52],[276,26],[88,70],[258,80],[-40,30],[-90,60],[-130,20],[320,40],[360,70],[410,24],[-60,90],[340,100]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.2:1.8}" fill="#E0E7FF"><animate attributeName="opacity" values=".2;1;.2" dur="${2+i%4}s" begin="${i*.3}s" repeatCount="indefinite"/></circle>`).join('')}
-    <path d="M246 20a18 18 0 1 0 22 26a14 14 0 1 1 -22 -26z" fill="#FDE68A"/>
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-120 60 H52 V84 H76 V104 H104 V126 H136 V104 H160 V72 H184 V96 H208 V126 H232 V100 H254 V66 H420" stroke="#A5B4FC" stroke-width="3" stroke-dasharray="700" stroke-dashoffset="700"><animate attributeName="stroke-dashoffset" values="700;0;0" keyTimes="0;.7;1" dur="6s" repeatCount="indefinite"/></path>
-      <path d="M160 72 H184" stroke="#F472B6" stroke-width="4"/><path d="M254 66 H420" stroke="#F472B6" stroke-width="4"/>
-    </g>
-    <g font-family="Be Vietnam Pro,system-ui" font-size="8" font-weight="700" fill="#C7D2FE"><text x="20" y="56">Thức</text><text x="164" y="68" fill="#F9A8D4">REM</text><text x="110" y="141">Ngủ sâu</text></g>
-  </svg>`,
-  'vitamin-c-da': `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <rect x="-200" width="700" height="150" fill="#FFF7ED"/>
-    <rect x="-200" y="62" width="700" height="10" fill="#F1D9AE"/>
-    <rect x="-200" y="72" width="700" height="30" fill="#FFB98C"/>
-    <path d="M-160 92 Q-145 104 -130 92 Q-115 104 -100 92 Q-85 104 -70 92 Q-55 104 -40 92 Q-25 104 -10 92 Q5 104 20 92 Q35 104 50 92 Q65 104 80 92 Q95 104 110 92 Q125 104 140 92 Q155 104 170 92 Q185 104 200 92 Q215 104 230 92 Q245 104 260 92 Q275 104 290 92 Q305 104 320 92 Q335 104 350 92 Q365 104 380 92 Q395 104 410 92 Q425 104 440 92 Q455 104 470 92 V124 H-160Z" fill="#FFA9BF"/>
-    <g stroke="#F27A9B" stroke-width="2" fill="none" opacity=".7"><path d="M-160 108 Q-145 101 -130 108 Q-115 101 -100 108 Q-85 101 -70 108 Q-55 101 -40 108 Q-25 101 -10 108 Q5 101 20 108 Q35 101 50 108 Q65 101 80 108 Q95 101 110 108 Q125 101 140 108 Q155 101 170 108 Q185 101 200 108 Q215 101 230 108 Q245 101 260 108 Q275 101 290 108 Q305 101 320 108 Q335 101 350 108 Q365 101 380 108 Q395 101 410 108 Q425 101 440 108 Q455 101 470 108"/><path d="M-160 118 Q-145 113 -130 118 Q-115 113 -100 118 Q-85 113 -70 118 Q-55 113 -40 118 Q-25 113 -10 118 Q5 113 20 118 Q35 113 50 118 Q65 113 80 118 Q95 113 110 118 Q125 113 140 118 Q155 113 170 118 Q185 113 200 118 Q215 113 230 118 Q245 113 260 118 Q275 113 290 118 Q305 113 320 118 Q335 113 350 118 Q365 113 380 118 Q395 113 410 118 Q425 113 440 118 Q455 113 470 118"/></g>
-    <path d="M-200 116 C80 112 200 122 500 114" stroke="#E8213D" stroke-width="3" fill="none"/>
-    <rect x="-200" y="124" width="700" height="26" fill="#FFD84A"/>
-    ${Array.from({length:50},(_,i)=>`<circle cx="${-193+i*14}" cy="${133+(i%2)*7}" r="7" fill="#FFE57A" stroke="#F2B200" stroke-width="1"/>`).join('')}
-    <path d="M84 72 L96 124" stroke="#8B5A3C" stroke-width="4"/><path d="M96 66 L108 30" stroke="#3A2214" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M214 72 L224 124" stroke="#8B5A3C" stroke-width="4"/><path d="M224 66 L238 34" stroke="#3A2214" stroke-width="2.5" stroke-linecap="round"/>
-    <g><path d="M150 6 q-8 11 -8 17 a8 8 0 0 0 16 0 q0 -6 -8 -17z" fill="#F59E0B"><animateTransform attributeName="transform" type="translate" values="0 0;0 40;0 40" keyTimes="0;.45;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.44;.46;1" dur="3.2s" repeatCount="indefinite"/></path></g>
-    ${[[-14,82],[-4,90],[8,86],[16,100],[-8,104],[2,112]].map(([dx,y],i)=>`<circle cx="${150+dx}" cy="${y}" r="2.6" fill="#EA580C"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.45;.7;1" dur="3.2s" begin="${i*.05}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 -18;0 -18;0 0;0 4" keyTimes="0;.45;.8;1" dur="3.2s" repeatCount="indefinite"/></circle>`).join('')}
-    <ellipse cx="150" cy="62" rx="14" ry="3" fill="#F59E0B" opacity="0"><animate attributeName="opacity" values="0;0;.6;0" keyTimes="0;.44;.5;.7" dur="3.2s" repeatCount="indefinite"/></ellipse>
-  </svg>`};
+  'giac-ngu': `<img class="ti cover" src="/thumbs/giac-ngu.webp" alt="" loading="lazy">`,
+  'vitamin-c-da': `<div class="tbg" style="background:radial-gradient(120% 90% at 50% 20%,#FFF7ED,#FED7AA)"></div><img class="ti cover vc" src="/thumbs/vitamin-c-da.webp" alt="" loading="lazy">`};
 function render() {
   const cats = ['Tất cả', ...new Set(topics.map(t => t.category))];
   $('#chips').innerHTML = cats.map(c => `<button class="${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
