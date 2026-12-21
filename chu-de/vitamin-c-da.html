@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitamin C và làn da · Visora</title>
 <link rel="icon" href="/favicon.svg">
-<meta name="theme-color" content="#1C1206">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -152,6 +152,30 @@ section.dark .hint,.hero .hint{background:rgba(28,18,6,.7);color:#E7D9C4}
 .darkc b{color:#fff}
 .mkt{display:grid;gap:10px;margin-top:10px}
 .mkt div{border:1px dashed #F0A36B;border-radius:12px;padding:10px 14px;background:#FFF8F1;font-size:15px}
+
+/* ===== toàn trang nền trắng ===== */
+body{background:#fff}
+.top{background:rgba(255,255,255,.92);color:var(--head);border-bottom:1px solid var(--line)}
+.top a,.toc a{color:var(--head)}.toc a:hover{background:var(--soft)}
+.hero{background:#fff;color:var(--ink)}.hero h1{color:var(--head)}.hero .lead{color:var(--ink)}.kick{color:var(--acc)}
+.facts span{background:var(--soft);border-color:var(--line)}.facts b{color:var(--head)}
+section.s,section.dark{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+section.dark h2,section.dark h3,section.dark b{color:var(--head)}
+section.dark .num{background:var(--pri)}
+section.dark .card{background:#fff;border-color:var(--line)}
+section.dark .cap{color:var(--mute)}
+section.dark .btn{background:#fff;border-color:var(--line);color:var(--head)}
+section.dark .btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section.dark .note{background:var(--soft)}
+section.dark .stat div{background:var(--soft);color:var(--ink)}
+section.dark th{color:var(--head)}section.dark th,section.dark td{border-color:var(--line)}
+.stage,section.dark .stage,.hero .stage{background:#fff;border:1px solid var(--line)}
+section.dark .hint,.hero .hint,.hint{background:rgba(255,255,255,.9);color:var(--mute);border:1px solid var(--line)}
+.track{background:#F1E9DC}
+#pf b{color:var(--head)!important}
+.part{background:#fff;color:var(--head);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.part span{color:var(--acc);opacity:1}.part h2{color:var(--head)}.part p{color:var(--ink)}
+.cb{background:#fff;color:var(--head);border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -220,19 +244,19 @@ section.dark .hint,.hero .hint{background:rgba(28,18,6,.7);color:#E7D9C4}
   <div class="two fig">
     <div class="card"><h3>Nồng độ: nhiều hơn không phải tốt hơn</h3>
       <svg viewBox="0 0 400 210" aria-label="Xu hướng hấp thu theo nồng độ">
-        <line x1="40" y1="170" x2="380" y2="170" stroke="#6B5537"/><line x1="40" y1="20" x2="40" y2="170" stroke="#6B5537"/>
+        <line x1="40" y1="170" x2="380" y2="170" stroke="#B8A890"/><line x1="40" y1="20" x2="40" y2="170" stroke="#B8A890"/>
         <path d="M40 165 C 120 140, 180 70, 245 45 C 290 30, 320 70, 370 95" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-        <line x1="245" y1="45" x2="245" y2="170" stroke="#FCD34D" stroke-dasharray="4 5"/>
-        <g font-size="12" fill="#E7D9C4"><text x="230" y="188">20%</text><text x="34" y="188">0</text><text x="352" y="188">30%</text><text x="46" y="18">lượng vào da</text><text x="252" y="40" fill="#FCD34D" font-weight="700">đỉnh</text></g>
+        <line x1="245" y1="45" x2="245" y2="170" stroke="#F59E0B" stroke-dasharray="4 5"/>
+        <g font-size="12" fill="#3F3A33"><text x="230" y="188">20%</text><text x="34" y="188">0</text><text x="352" y="188">30%</text><text x="46" y="18">lượng vào da</text><text x="252" y="40" fill="#C2410C" font-weight="700">đỉnh</text></g>
       </svg>
       <p class="cap">Xu hướng (không vẽ theo số liệu gốc): trong nghiên cứu trên da heo, lượng vitamin C trong da tăng theo nồng độ đến 20%, rồi lại giảm khi cao hơn. Nhiều tổng quan coi khoảng 8% là ngưỡng tối thiểu để có tác dụng sinh học.</p>
     </div>
     <div class="card"><h3>Da “tích trữ” được vài ngày</h3>
       <svg viewBox="0 0 400 210" aria-label="Mức vitamin C trong da khi bôi mỗi ngày rồi ngừng">
-        <line x1="40" y1="170" x2="380" y2="170" stroke="#6B5537"/><line x1="40" y1="20" x2="40" y2="170" stroke="#6B5537"/>
+        <line x1="40" y1="170" x2="380" y2="170" stroke="#B8A890"/><line x1="40" y1="20" x2="40" y2="170" stroke="#B8A890"/>
         <rect x="40" y="20" width="102" height="150" fill="#F59E0B" opacity=".08"/>
         <path d="M40 160 L74 100 L108 66 L142 52 L176 70 L210 86 L244 100 L278 112 L312 122 L346 130 L380 137" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/>
-        <g font-size="12" fill="#E7D9C4"><text x="50" y="38" fill="#FCD34D" font-weight="700">bôi mỗi ngày</text><text x="180" y="58">ngừng bôi → giảm dần</text><text x="34" y="188">ngày 0</text><text x="130" y="188">3</text><text x="340" y="188">ngày 10</text></g>
+        <g font-size="12" fill="#3F3A33"><text x="50" y="38" fill="#C2410C" font-weight="700">bôi mỗi ngày</text><text x="180" y="58">ngừng bôi → giảm dần</text><text x="34" y="188">ngày 0</text><text x="130" y="188">3</text><text x="340" y="188">ngày 10</text></g>
       </svg>
       <p class="cap">Minh họa từ kết quả Pinnell 2001: mức trong da bão hòa sau khoảng 3 lần bôi hằng ngày, và sau khi ngừng thì giảm một nửa trong khoảng 4 ngày.</p>
     </div>
@@ -276,11 +300,11 @@ section.dark .hint,.hero .hint{background:rgba(28,18,6,.7);color:#E7D9C4}
       <div class="stage" style="margin-top:12px"><canvas class="v3d" id="v-uv" aria-label="Tia UV tạo gốc tự do trong biểu bì 3D và vitamin C trung hòa chúng"></canvas><span class="hint">↔ Kéo để xoay</span></div>
       <p class="cap" id="uTxt"></p>
     </div>
-    <div class="card" style="background:var(--night);border-color:var(--night);color:#E7D9C4" id="pfBox">
-      <h3 style="color:#fff">Bảo vệ khỏi UV gấp bao nhiêu lần?</h3>
-      <p class="cap" style="color:#B3A28B">Thí nghiệm trên da heo, đo bằng mức đỏ da và tế bào cháy nắng (Lin 2003, 2005)</p>
+    <div class="card" id="pfBox">
+      <h3>Bảo vệ khỏi UV gấp bao nhiêu lần?</h3>
+      <p class="cap">Thí nghiệm trên da heo, đo bằng mức đỏ da và tế bào cháy nắng (Lin 2003, 2005)</p>
       <div class="bars" id="pf"></div>
-      <p class="cap" style="color:#B3A28B">Công thức: 15% L-ascorbic acid + 1% vitamin E (+ 0,5% ferulic acid). Ferulic acid vừa làm dung dịch bền hơn vừa nhân đôi khả năng bảo vệ. Một thử nghiệm trên người (2008) với cùng công thức cũng cho thấy bảo vệ rõ rệt, nhưng số người tham gia ít.</p>
+      <p class="cap">Công thức: 15% L-ascorbic acid + 1% vitamin E (+ 0,5% ferulic acid). Ferulic acid vừa làm dung dịch bền hơn vừa nhân đôi khả năng bảo vệ. Một thử nghiệm trên người (2008) với cùng công thức cũng cho thấy bảo vệ rõ rệt, nhưng số người tham gia ít.</p>
     </div>
   </div>
 </div></section>
@@ -296,7 +320,7 @@ section.dark .hint,.hero .hint{background:rgba(28,18,6,.7);color:#E7D9C4}
     <div class="path" style="margin-top:16px" id="mPath">
       <span class="bx">Tyrosine</span><span class="ar">→</span><span class="bx" id="mT">⚙️ tyrosinase</span><span class="ar">→</span><span class="bx">DOPA</span><span class="ar" id="mBack">⇄</span><span class="bx">Dopaquinone</span><span class="ar">→</span><span class="bx" id="mM">🟤 Melanin</span>
     </div>
-    <svg viewBox="0 0 860 120" style="margin-top:14px" aria-label="Lượng melanin tạo ra"><rect x="0" y="40" width="860" height="40" rx="20" fill="#3D2B15"/><rect id="mBar" x="0" y="40" width="800" height="40" rx="20" fill="#A0622D" style="transition:width 1.2s"/><text x="10" y="28" font-size="14" font-weight="700" fill="#F3E8D8">Lượng melanin tạo ra (minh họa)</text></svg>
+    <svg viewBox="0 0 860 120" style="margin-top:14px" aria-label="Lượng melanin tạo ra"><rect x="0" y="40" width="860" height="40" rx="20" fill="#FBF3E4"/><rect id="mBar" x="0" y="40" width="800" height="40" rx="20" fill="#A0622D" style="transition:width 1.2s"/><text x="10" y="28" font-size="14" font-weight="700" fill="#1C1206">Lượng melanin tạo ra (minh họa)</text></svg>
     <p id="mTxt"></p>
   </div>
 </div></section>
@@ -309,7 +333,7 @@ section.dark .hint,.hero .hint{background:rgba(28,18,6,.7);color:#E7D9C4}
   <h2>Mạnh nhất cũng là dễ hỏng nhất</h2>
   <p class="intro">L-ascorbic acid có tác dụng sinh học trực tiếp mạnh nhất, nhưng bị không khí, ánh sáng, nhiệt và ion kim loại oxy hóa thành dehydroascorbic acid rồi phân hủy tiếp, dung dịch ngả vàng rồi nâu. Kéo thanh trượt để xem chai serum đổi màu khi bị phơi lâu (minh họa).</p>
   <div class="two wide fig">
-    <div class="card darkc" style="text-align:center;background:var(--night);border-color:var(--night);color:#E7D9C4">
+    <div class="card" style="text-align:center">
       <canvas class="v3d short" id="v-bottle" aria-label="Chai serum 3D đổi màu theo mức oxy hóa"></canvas>
       <input type="range" id="ox" min="0" max="100" value="0" aria-label="Mức phơi không khí và ánh sáng">
       <p id="oxTxt" style="margin:6px 0 0"></p>
@@ -412,9 +436,9 @@ section.dark .hint,.hero .hint{background:rgba(28,18,6,.7);color:#E7D9C4}
   <div class="cbs fig" id="combo"></div>
   <div class="card fig" id="comboInfo" aria-live="polite"></div>
   <div class="three fig">
-    <div class="card"><h3 style="color:#86EFAC">✅ Bổ trợ</h3><p>Vitamin E, ferulic acid, kem chống nắng, niacinamide, dưỡng ẩm, azelaic acid, tranexamic acid.</p></div>
-    <div class="card"><h3 style="color:#FCD34D">🟡 Tách buổi</h3><p>Retinoid, AHA/BHA, thuốc kê đơn như hydroquinone. Lý do chủ yếu là kích ứng cộng dồn, không phải “triệt tiêu”.</p></div>
-    <div class="card"><h3 style="color:#FDA4AF">⛔ Không thoa cùng lúc</h3><p>Benzoyl peroxide (chất oxy hóa), copper peptide (ion đồng xúc tác oxy hóa), và một serum vitamin C thứ hai (thừa).</p></div>
+    <div class="card"><h3 style="color:#16A34A">✅ Bổ trợ</h3><p>Vitamin E, ferulic acid, kem chống nắng, niacinamide, dưỡng ẩm, azelaic acid, tranexamic acid.</p></div>
+    <div class="card"><h3 style="color:#B45309">🟡 Tách buổi</h3><p>Retinoid, AHA/BHA, thuốc kê đơn như hydroquinone. Lý do chủ yếu là kích ứng cộng dồn, không phải “triệt tiêu”.</p></div>
+    <div class="card"><h3 style="color:#E11D48">⛔ Không thoa cùng lúc</h3><p>Benzoyl peroxide (chất oxy hóa), copper peptide (ion đồng xúc tác oxy hóa), và một serum vitamin C thứ hai (thừa).</p></div>
   </div>
 </div></section>
 

@@ -62,8 +62,8 @@ class View {
   proj(p) { const v = this.root.localToWorld(p.clone()).project(this.camera); return {x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h, z: v.z}; }
 }
 
-function lights(s, dark) {
-  s.add(new THREE.HemisphereLight(0xffffff, dark ? 0x553311 : 0xd9b89a, dark ? 1.25 : 1.15));
+function lights(s) {
+  s.add(new THREE.HemisphereLight(0xffffff, 0xf3e6ff, 1.25));
   const d = new THREE.DirectionalLight(0xffffff, 1.7); d.position.set(5, 9, 7); s.add(d);
   const f = new THREE.DirectionalLight(0xffe2c8, .55); f.position.set(-7, 3, 4); s.add(f);
 }
@@ -83,7 +83,7 @@ const canvasTex = cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = 
 const tube = (pts, r, mat, seg = 64, rs = 10) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), seg, r, rs), mat);
 const ball = (r, mat, seg = 18) => new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * .7)), mat);
 const glowTex = (() => { let t; return () => t || (t = (() => { const c = mkCanvas(128, 128), g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return canvasTex(c); })()); })();
-const glow = (color, size, op = .8) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex(), color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending})); s.scale.set(size, size, 1); return s; };
+const glow = (color, size, op = .8) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex(), color, transparent: true, opacity: op, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
   const c = mkCanvas(128, 128), g = c.getContext('2d'); if (bg) { g.fillStyle = bg; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); }
   g.fillStyle = color; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 70);
@@ -91,6 +91,7 @@ const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
 
 /* nhãn có đường dẫn, vẽ trên canvas 2D sau khi render */
 function tag(x, v, p, text, o = {}) {
+  o = {...o, dark: false};
   const a = v.proj(p); if (a.z > 1) return; const s = DPR, dx = (o.dx ?? 36) * s, dy = (o.dy ?? -26) * s;
   x.font = `${o.w || 600} ${(o.fs || 12.5) * s}px ${FONT}`; const tw = x.measureText(text).width, ph = 22 * s, pw = tw + 16 * s;
   let bx = a.x + dx - (dx < 0 ? pw : 0), by = a.y + dy - ph / 2; bx = clamp(bx, 4 * s, v.w - pw - 4 * s); by = clamp(by, 4 * s, v.h - ph - 4 * s);
@@ -102,6 +103,7 @@ function tag(x, v, p, text, o = {}) {
 }
 function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 function corner(x, v, lines, o = {}) {
+  o = {...o, dark: false};
   const s = DPR; x.font = `700 ${13 * s}px ${FONT}`; x.textBaseline = 'top';
   const tw = Math.max(...lines.map(l => x.measureText(l).width)); const pw = tw + 20 * s, ph = lines.length * 19 * s + 12 * s;
   const bx = o.right ? v.w - pw - 10 * s : 10 * s, by = o.bottom ? v.h - ph - 10 * s : 10 * s;
@@ -135,20 +137,20 @@ function paintFace(f) {
   const wavy = (x0, y0, len, ang, amp, ph, step = 6) => { const p = new Path2D(); for (let s = 0; s <= len; s += step) { const ox = Math.cos(ang) * s - Math.sin(ang) * Math.sin(s * .09 + ph) * amp, oy = Math.sin(ang) * s + Math.cos(ang) * Math.sin(s * .09 + ph) * amp; s ? p.lineTo(x0 + ox, y0 + oy) : p.moveTo(x0 + ox, y0 + oy); } return p; };
 
   /* lớp sừng */
-  g.save(); g.clip(paths[0]); g.fillStyle = '#E8C29F'; g.fillRect(0, 0, cw, C + 2);
-  for (let y = 2; y < C; y += 3.3) { g.setLineDash([sr(28, 70), sr(2, 5)]); g.lineDashOffset = sr(0, 60); g.strokeStyle = (y / 3.3 | 0) % 2 ? '#D49D74' : '#F6DDC3'; g.lineWidth = 1.2; g.stroke(wavy(-10, y, cw + 20, 0, .8, sr(0, 6), 10)); }
+  g.save(); g.clip(paths[0]); g.fillStyle = '#F0D9A8'; g.fillRect(0, 0, cw, C + 2);
+  for (let y = 2; y < C; y += 3.3) { g.setLineDash([sr(28, 70), sr(2, 5)]); g.lineDashOffset = sr(0, 60); g.strokeStyle = (y / 3.3 | 0) % 2 ? '#C98F4E' : '#FFF0C8'; g.lineWidth = 1.2; g.stroke(wavy(-10, y, cw + 20, 0, .8, sr(0, 6), 10)); }
   g.setLineDash([]); g.restore();
 
   /* biểu bì sống */
-  g.save(); g.clip(paths[1]); g.fillStyle = '#F2C4AA'; g.fill(paths[1]);
+  g.save(); g.clip(paths[1]); g.fillStyle = '#FFAF7E'; g.fill(paths[1]);
   for (let y = C + 5; y < maxJ; y += 10.5) for (let x = -8; x < cw + 8; x += 12.5) {
     const px = x + sr(-3, 3) + ((y / 10.5 | 0) % 2) * 6, py = y + sr(-2, 2), c = at(px); if (py > c.J - 15) continue;
     const d = (py - C) / (c.J - C);
-    if (d < .22) { g.fillStyle = '#ECB197'; g.strokeStyle = '#CF8C72'; g.lineWidth = 1; g.beginPath(); g.ellipse(px, py, 9, 3.3, sr(-.15, .15), 0, 7); g.fill(); g.stroke();
-      g.fillStyle = '#5E2F4C'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(px + sr(-6, 6), py + sr(-1.5, 1.5), 1, 0, 7); g.fill(); } }
+    if (d < .22) { g.fillStyle = '#FFC48A'; g.strokeStyle = '#E8834A'; g.lineWidth = 1; g.beginPath(); g.ellipse(px, py, 9, 3.3, sr(-.15, .15), 0, 7); g.fill(); g.stroke();
+      g.fillStyle = '#8A2E5C'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(px + sr(-6, 6), py + sr(-1.5, 1.5), 1, 0, 7); g.fill(); } }
     else { const n = 6, r0 = 7.4; g.beginPath(); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + sr(-.2, .2), r = r0 + sr(-1.2, 1.2); k ? g.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r * .9) : g.moveTo(px + Math.cos(a) * r, py + Math.sin(a) * r * .9); } g.closePath();
-      g.fillStyle = `hsl(${21 + sr(-3, 3)},${66 + sr(-5, 5)}%,${82 + sr(-3, 3)}%)`; g.fill(); g.strokeStyle = '#D89A80'; g.lineWidth = 1.1; g.stroke();
-      g.fillStyle = '#8C5A80'; g.beginPath(); g.arc(px + sr(-1, 1), py + sr(-1, 1), 2.7, 0, 7); g.fill(); }
+      g.fillStyle = `hsl(${18 + sr(-4, 4)},${95 + sr(-5, 5)}%,${76 + sr(-4, 4)}%)`; g.fill(); g.strokeStyle = '#F07848'; g.lineWidth = 1.1; g.stroke();
+      g.fillStyle = '#B23A7E'; g.beginPath(); g.arc(px + sr(-1, 1), py + sr(-1, 1), 2.7, 0, 7); g.fill(); }
   }
   /* hàng tế bào đáy dọc theo màng đáy, xen tế bào sắc tố */
   let acc = 0, idx = 0;
@@ -159,55 +161,55 @@ function paintFace(f) {
     if (idx % 23 === 11) { g.fillStyle = '#FBEDE2'; g.beginPath(); g.ellipse(cx, cy, 6, 7.5, ang, 0, 7); g.fill(); g.fillStyle = '#4A2A3E'; g.beginPath(); g.ellipse(cx, cy + 1, 2.8, 3.4, ang, 0, 7); g.fill();
       g.strokeStyle = '#7B4A2C'; g.lineWidth = 1.5; for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(cx, cy - 4); g.quadraticCurveTo(cx + k * 9, cy - 14, cx + k * 15 + sr(-3, 3), cy - 26 + sr(-3, 3)); g.stroke(); }
       g.fillStyle = '#5A3416'; for (let k = 0; k < 8; k++) { g.beginPath(); g.arc(cx + sr(-12, 12), cy - sr(8, 24), 1.2, 0, 7); g.fill(); } continue; }
-    g.fillStyle = '#E8A98F'; g.strokeStyle = '#CB8468'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, 4.3, 7.6, ang, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = '#6A3B62'; g.beginPath(); g.ellipse(cx + nx * -.8, cy + ny * -.8, 2.4, 4.4, ang, 0, 7); g.fill();
+    g.fillStyle = '#FF7A52'; g.strokeStyle = '#D9482E'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, 4.3, 7.6, ang, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#8E1F5E'; g.beginPath(); g.ellipse(cx + nx * -.8, cy + ny * -.8, 2.4, 4.4, ang, 0, 7); g.fill();
     if (sr() < .45) { g.fillStyle = '#6B4226'; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(cx + nx * 4.5 + sr(-2, 2), cy + ny * 4.5 + sr(-2, 2), 1, 0, 7); g.fill(); } }
   }
   g.restore();
-  const jl = new Path2D(); col.forEach((c, i) => i ? jl.lineTo(c.px, c.J) : jl.moveTo(c.px, c.J)); g.strokeStyle = '#B85E5E'; g.lineWidth = 2; g.stroke(jl);
+  const jl = new Path2D(); col.forEach((c, i) => i ? jl.lineTo(c.px, c.J) : jl.moveTo(c.px, c.J)); g.strokeStyle = '#E0243E'; g.lineWidth = 3.2; g.stroke(jl);
 
   /* nhú bì (trung bì nhú): sợi mảnh, mao mạch */
-  g.save(); g.clip(pap); g.fillStyle = '#F6CBC0'; g.fill(pap);
-  for (let i = 0; i < cw * .32; i++) { const px = sr(0, cw), c = at(px), py = sr(c.J, c.P + 8); g.strokeStyle = 'rgba(226,140,138,.55)'; g.lineWidth = 1; g.stroke(wavy(px, py, sr(10, 26), sr(0, 6.28), 1.5, sr(0, 6), 4)); }
-  for (let i = 2; i < col.length - 2; i++) { const c = col[i]; if (c.J < col[i - 2].J && c.J <= col[i + 2].J && c.J < maxJ - 18) { g.fillStyle = '#E99090'; g.beginPath(); g.ellipse(c.px, c.J + 12, 5, 7, 0, 0, 7); g.fill(); g.fillStyle = '#B3243A'; g.beginPath(); g.ellipse(c.px, c.J + 12, 3, 5, 0, 0, 7); g.fill(); g.fillStyle = '#E25A5A'; g.beginPath(); g.arc(c.px - .8, c.J + 10, 1.3, 0, 7); g.fill(); } }
-  for (let i = 0; i < cw / 90; i++) { const px = sr(0, cw), c = at(px), py = sr(c.J + 10, c.P); g.fillStyle = '#76406F'; g.beginPath(); g.ellipse(px, py, 5.5, 1.8, sr(-.4, .4), 0, 7); g.fill(); }
+  g.save(); g.clip(pap); g.fillStyle = '#FFB3C2'; g.fill(pap);
+  for (let i = 0; i < cw * .32; i++) { const px = sr(0, cw), c = at(px), py = sr(c.J, c.P + 8); g.strokeStyle = 'rgba(232,82,128,.55)'; g.lineWidth = 1; g.stroke(wavy(px, py, sr(10, 26), sr(0, 6.28), 1.5, sr(0, 6), 4)); }
+  for (let i = 2; i < col.length - 2; i++) { const c = col[i]; if (c.J < col[i - 2].J && c.J <= col[i + 2].J && c.J < maxJ - 18) { g.fillStyle = '#FF6B7A'; g.beginPath(); g.ellipse(c.px, c.J + 12, 5, 7, 0, 0, 7); g.fill(); g.fillStyle = '#D0102C'; g.beginPath(); g.ellipse(c.px, c.J + 12, 3, 5, 0, 0, 7); g.fill(); g.fillStyle = '#E25A5A'; g.beginPath(); g.arc(c.px - .8, c.J + 10, 1.3, 0, 7); g.fill(); } }
+  for (let i = 0; i < cw / 90; i++) { const px = sr(0, cw), c = at(px), py = sr(c.J + 10, c.P); g.fillStyle = '#9B2C8A'; g.beginPath(); g.ellipse(px, py, 5.5, 1.8, sr(-.4, .4), 0, 7); g.fill(); }
   g.restore();
 
   /* trung bì lưới: bó collagen dày, sợi elastin, nguyên bào sợi */
-  g.save(); g.clip(ret); g.fillStyle = '#EBAEA8'; g.fill(ret);
+  g.save(); g.clip(ret); g.fillStyle = '#F98FA8'; g.fill(ret);
   const nb = cw * (maxR - C) / 520;
   for (let i = 0; i < nb; i++) { const px = sr(-60, cw), c = at(px + 40), py = sr(c.P - 6, c.R + 6), len = sr(60, 160), ang = sr(-.28, .28), ph = sr(0, 6), amp = sr(2.5, 6), lw = sr(6, 11);
-    const p = wavy(px, py, len, ang, amp, ph); g.lineCap = 'round'; g.strokeStyle = ['#E59E9C', '#E39595', '#EAA9A5', '#DE918F'][i % 4]; g.lineWidth = lw; g.stroke(p);
-    g.strokeStyle = 'rgba(250,214,208,.85)'; g.lineWidth = 1.5; g.save(); g.translate(0, -lw * .28); g.stroke(p); g.restore(); }
-  for (let i = 0; i < cw / 14; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P, c.R); g.strokeStyle = 'rgba(128,70,108,.55)'; g.lineWidth = 1; g.stroke(wavy(px, py, sr(30, 90), sr(-.5, .5), 3, sr(0, 6), 5)); }
-  for (let i = 0; i < cw / 22; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P, c.R); g.fillStyle = '#6C3A69'; g.beginPath(); g.ellipse(px, py, 6.5, 1.9, sr(-.3, .3), 0, 7); g.fill(); }
-  for (let i = 0; i < cw / 130; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P + 20, c.R - 20), r = sr(4, 8); g.fillStyle = '#DB7474'; g.beginPath(); g.arc(px, py, r + 2, 0, 7); g.fill(); g.fillStyle = '#A51E30'; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); }
+    const p = wavy(px, py, len, ang, amp, ph); g.lineCap = 'round'; g.strokeStyle = ['#F2708F', '#EE5F82', '#F7859F', '#E9547A'][i % 4]; g.lineWidth = lw; g.stroke(p);
+    g.strokeStyle = 'rgba(255,205,218,.9)'; g.lineWidth = 1.6; g.save(); g.translate(0, -lw * .28); g.stroke(p); g.restore(); }
+  for (let i = 0; i < cw / 14; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P, c.R); g.strokeStyle = 'rgba(160,40,120,.55)'; g.lineWidth = 1; g.stroke(wavy(px, py, sr(30, 90), sr(-.5, .5), 3, sr(0, 6), 5)); }
+  for (let i = 0; i < cw / 22; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P, c.R); g.fillStyle = '#8C1F7A'; g.beginPath(); g.ellipse(px, py, 6.5, 1.9, sr(-.3, .3), 0, 7); g.fill(); }
+  for (let i = 0; i < cw / 130; i++) { const px = sr(0, cw), c = at(px), py = sr(c.P + 20, c.R - 20), r = sr(4, 8); g.fillStyle = '#FF5A6A'; g.beginPath(); g.arc(px, py, r + 2, 0, 7); g.fill(); g.fillStyle = '#C8001E'; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); }
   g.restore();
 
   /* hạ bì: tế bào mỡ */
-  g.save(); g.clip(paths[3]); g.fillStyle = '#E4B08A'; g.fill(paths[3]);
+  g.save(); g.clip(paths[3]); g.fillStyle = '#FFB020'; g.fill(paths[3]);
   for (let y = minR - 10; y < ch + 20; y += 27) for (let x = -10; x < cw + 20; x += 29) {
     const px = x + sr(-5, 5) + ((y / 27 | 0) % 2) * 14, py = y + sr(-4, 4), r = sr(12.5, 15.5); g.beginPath();
     for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, rr2 = r + sr(-1.6, 1.6); k ? g.lineTo(px + Math.cos(a) * rr2, py + Math.sin(a) * rr2) : g.moveTo(px + Math.cos(a) * rr2, py + Math.sin(a) * rr2); } g.closePath();
-    const gr = g.createRadialGradient(px - 4, py - 5, 1, px, py, r); gr.addColorStop(0, '#FFF2B8'); gr.addColorStop(1, '#F1C04B'); g.fillStyle = gr; g.fill(); g.strokeStyle = '#D9993A'; g.lineWidth = 1.1; g.stroke();
+    const gr = g.createRadialGradient(px - 4, py - 5, 1, px, py, r); gr.addColorStop(0, '#FFF6A8'); gr.addColorStop(1, '#FFCB1F'); g.fillStyle = gr; g.fill(); g.strokeStyle = '#F29A00'; g.lineWidth = 1.1; g.stroke();
     if (sr() < .3) { g.fillStyle = '#8A6A3A'; g.beginPath(); g.ellipse(px + r * .6, py, 1.2, 3, 0, 0, 7); g.fill(); } }
-  for (let i = 0; i < cw / 160; i++) { const px = sr(0, cw); g.strokeStyle = 'rgba(214,150,130,.9)'; g.lineWidth = 3.5; g.stroke(wavy(px, minR, ch, Math.PI / 2 + sr(-.3, .3), 10, sr(0, 6), 8)); }
+  for (let i = 0; i < cw / 160; i++) { const px = sr(0, cw); g.strokeStyle = 'rgba(255,140,60,.85)'; g.lineWidth = 3.5; g.stroke(wavy(px, minR, ch, Math.PI / 2 + sr(-.3, .3), 10, sr(0, 6), 8)); }
   g.restore();
   /* viền & bóng nhẹ */
-  const sh = g.createLinearGradient(0, 0, 0, ch); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(90,50,20,.12)'); g.fillStyle = sh; g.fillRect(0, 0, cw, ch);
+  const sh = g.createLinearGradient(0, 0, 0, ch); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(90,50,20,.04)'); g.fillStyle = sh; g.fillRect(0, 0, cw, ch);
   g.fillStyle = 'rgba(90,45,20,.18)'; g.fillRect(0, 0, 2, ch); g.fillRect(cw - 2, 0, 2, ch);
   return {cv, paths, col, at, cw, ch};
 }
 
 function paintTop(cv, bump) {
   const PT = cv.width / W, g = cv.getContext('2d'), b = bump && bump.getContext('2d'); seed = 4242;
-  g.fillStyle = '#E6B394'; g.fillRect(0, 0, cv.width, cv.height); if (b) { b.fillStyle = '#808080'; b.fillRect(0, 0, cv.width, cv.height); }
+  g.fillStyle = '#F1D9AE'; g.fillRect(0, 0, cv.width, cv.height); if (b) { b.fillStyle = '#808080'; b.fillRect(0, 0, cv.width, cv.height); }
   for (let i = 0; i < 6000; i++) { g.fillStyle = sr() < .5 ? 'rgba(255,240,225,.10)' : 'rgba(140,70,40,.07)'; g.beginPath(); g.arc(sr(0, cv.width), sr(0, cv.height), sr(.6, 2), 0, 7); g.fill(); }
   const grid = (st, alpha, lw) => { const pts = []; for (let y = -st; y < cv.height + st; y += st) { const row = []; for (let x = -st; x < cv.width + st; x += st) row.push([x + sr(-st * .35, st * .35), y + sr(-st * .35, st * .35)]); pts.push(row); }
-    const line = (p, q) => { [g, b].forEach((c, k) => { if (!c) return; c.strokeStyle = k ? `rgba(20,20,20,${alpha + .2})` : `rgba(176,112,82,${alpha})`; c.lineWidth = lw; c.beginPath(); c.moveTo(...p); c.quadraticCurveTo((p[0] + q[0]) / 2 + sr(-3, 3), (p[1] + q[1]) / 2 + sr(-3, 3), ...q); c.stroke(); }); };
+    const line = (p, q) => { [g, b].forEach((c, k) => { if (!c) return; c.strokeStyle = k ? `rgba(20,20,20,${alpha + .2})` : `rgba(150,96,52,${alpha + .15})`; c.lineWidth = lw; c.beginPath(); c.moveTo(...p); c.quadraticCurveTo((p[0] + q[0]) / 2 + sr(-3, 3), (p[1] + q[1]) / 2 + sr(-3, 3), ...q); c.stroke(); }); };
     for (let j = 0; j < pts.length; j++) for (let i = 0; i < pts[j].length; i++) { if (i + 1 < pts[j].length) line(pts[j][i], pts[j][i + 1]); if (j + 1 < pts.length) line(pts[j][i], pts[j + 1][i]); if (j + 1 < pts.length && i + 1 < pts[j].length && sr() < .5) line(pts[j][i], pts[j + 1][i + 1]); } };
   grid(46, .55, 1.5); grid(23, .22, .8);
-  for (let i = 0; i < 380; i++) { g.fillStyle = 'rgba(150,90,62,.55)'; g.beginPath(); g.arc(sr(0, cv.width), sr(0, cv.height), sr(.8, 1.6), 0, 7); g.fill(); }
+  for (let i = 0; i < 380; i++) { g.fillStyle = 'rgba(150,96,52,.5)'; g.beginPath(); g.arc(sr(0, cv.width), sr(0, cv.height), sr(.8, 1.6), 0, 7); g.fill(); }
   const sh = g.createLinearGradient(0, 0, 0, cv.height); sh.addColorStop(0, 'rgba(255,255,255,.05)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(0, 0, cv.width, cv.height);
   return PT;
 }
@@ -231,23 +233,23 @@ function makeSkin(opt = {}) {
   for (const k in FACES) { const f = FACES[k], m = new THREE.Mesh(new THREE.PlaneGeometry(f.len, -BOT), A.faces[k].mat); m.rotation.y = f.rotY; m.position.set(...f.c); m.userData.face = k; grp.add(m); faceMeshes.push(m); }
   const tg = new THREE.PlaneGeometry(W, D, opt.topSeg ? 160 : 1, opt.topSeg ? 100 : 1); tg.rotateX(-Math.PI / 2);
   const top = new THREE.Mesh(tg, opt.topMat || A.topMat); grp.add(top); faceMeshes.push(top);
-  const bot = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M('#E9B957', {roughness: .7})); bot.rotation.x = Math.PI / 2; bot.position.y = BOT; grp.add(bot);
+  const bot = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M('#FFC21A', {roughness: .5})); bot.rotation.x = Math.PI / 2; bot.position.y = BOT; grp.add(bot);
   /* mỡ phồng ở mặt cắt */
   seed = 777; const fat = []; const fz = (x, z, r, face) => fat.push([x, z, r, face]);
   for (let x = -HX + .12; x < HX; x += .25) for (let y = yR(x, HZ) - .16; y > BOT + .1; y -= .24) { const r = sr(.09, .13); fat.push([x + sr(-.05, .05), y + sr(-.04, .04), HZ + r * .2, r]); }
   for (let z = HZ - .12; z > -HZ; z -= .25) for (let y = yR(HX, z) - .16; y > BOT + .1; y -= .24) { const r = sr(.09, .13); fat.push([HX + r * .2, y + sr(-.04, .04), z + sr(-.05, .05), r]); }
-  const fm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mk('#F6CF5A', {roughness: .35}), fat.length); const mm = new THREE.Matrix4();
+  const fm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mk('#FFD21F', {roughness: .28, emissive: '#7a4a00', emissiveIntensity: .12}), fat.length); const mm = new THREE.Matrix4();
   fat.forEach((f, i) => { mm.makeScale(f[3], f[3], f[3]); mm.setPosition(f[0], f[1], f[2]); fm.setMatrixAt(i, mm); }); add(fm, 3);
   anchors.push({l: 3, p: V3(-1.8, -3.9, HZ + .1), t: 'Tế bào mỡ'});
   /* nang lông, sợi lông, tuyến bã, cơ dựng lông */
   const zf = HZ - .07;
   FOL.forEach((F, i) => {
     const x0 = F.x, path = [[x0, -3.0, zf], [x0 + .14, -2.2, zf], [x0 + .3, -1.2, zf], [x0 + .44, -.4, zf], [x0 + .52, .02, zf]];
-    add(tube(path.slice(0, 5).map((p, k) => k === 4 ? [p[0], -.12, p[2]] : p), .15, mk('#E2A989')), 2);
+    add(tube(path.slice(0, 5).map((p, k) => k === 4 ? [p[0], -.12, p[2]] : p), .15, mk('#D9925C')), 2);
     add(tube([[x0 - .02, -3.05, zf + .02], ...path.slice(1), [x0 + .8, .6, zf + .02], [x0 + 1.1, 1.35, zf + .05]], .052, mk('#3A2214', {roughness: .3}), 80), -1);
-    const bulb = ball(.21, mk('#B7765A')); bulb.scale.set(1, 1.3, 1); bulb.position.set(x0 - .02, -3.05, zf); add(bulb, 2);
+    const bulb = ball(.21, mk('#B8582E')); bulb.scale.set(1, 1.3, 1); bulb.position.set(x0 - .02, -3.05, zf); add(bulb, 2);
     const dp = ball(.085, mk('#E37E8A')); dp.position.set(x0 - .02, -3.27, zf + .06); add(dp, 2);
-    for (let k = 0; k < 8; k++) { const s = ball(sr(.07, .11), mk('#F0DC92', {roughness: .3})); s.position.set(x0 + .42 + sr(-.07, .12), -1.05 - sr(0, .4), zf + .05 + sr(-.02, .04)); add(s, 2); }
+    for (let k = 0; k < 8; k++) { const s = ball(sr(.07, .11), mk('#FFD84A', {roughness: .25})); s.position.set(x0 + .42 + sr(-.07, .12), -1.05 - sr(0, .4), zf + .05 + sr(-.02, .04)); add(s, 2); }
     add(tube([[x0 + .2, -1.65, zf + .02], [x0 - .15, -1.35, zf + .03], [x0 - .55, yJ(x0 - .55, HZ) - .14, zf + .02]], .036, mk('#C24B57')), 2);
     if (i === 0) { anchors.push({l: 2, p: V3(x0 + .16, -2.1, HZ + .08), t: 'Nang lông'}, {l: 2, p: V3(x0 + .5, -1.25, HZ + .12), t: 'Tuyến bã'}, {l: 2, p: V3(x0 - .25, -1.32, HZ + .05), t: 'Cơ dựng lông'}); }
   });
@@ -257,10 +259,10 @@ function makeSkin(opt = {}) {
   for (let a = 0; a <= 5 * Math.PI; a += .25) coil.push([sx + .24 * Math.cos(a) + .06 * Math.cos(3.1 * a), sy + .13 * Math.sin(1.7 * a), sz + .09 * Math.sin(a)]);
   const duct = [[sx + .15, -3.0, sz + .02], [sx + .05, -2.3, sz + .03], [sx + .16, -1.5, sz + .03], [sx + .06, -.95, sz + .03]];
   const jj = yJ(sx + .06, HZ); for (let k = 0; k <= 24; k++) { const f = k / 24, a = f * 5 * Math.PI; duct.push([sx + .06 + .06 * Math.cos(a), jj + (0 - jj) * f, sz + .05 + .03 * Math.sin(a)]); }
-  add(tube([...coil, ...duct], .042, mk('#EE97AD'), 260, 8), 2);
+  add(tube([...coil, ...duct], .042, mk('#FF6FA0'), 260, 8), 2);
   anchors.push({l: 2, p: V3(sx + .25, sy + .05, HZ + .05), t: 'Tuyến mồ hôi'});
   /* mạch máu: đám rối sâu, đám rối nông, mao mạch trong nhú bì */
-  const art = mk('#D2303A', {roughness: .3}), vein = mk('#3553CF', {roughness: .3}), cap = mk('#E0414E', {roughness: .3}), capv = mk('#7A5BC7', {roughness: .3});
+  const art = mk('#F0142A', {roughness: .22, emissive: '#6b0010', emissiveIntensity: .25}), vein = mk('#1F4FF0', {roughness: .22, emissive: '#001a6b', emissiveIntensity: .25}), cap = mk('#FF2E46', {roughness: .25}), capv = mk('#6A4CF0', {roughness: .25});
   const along = (y, r, m, dz = 0) => { const zc = HZ - .05 + dz, xc = HX - .05 + dz;
     add(tube([[-HX, y, zc], [-1.5, y + .06, zc + .01], [1.5, y - .05, zc], [xc - .4, y + .01, zc], [xc, y, zc]], r, m, 90), 2);
     add(tube([[xc, y, zc], [xc, y + .01, zc - .4], [xc, y - .04, 0], [xc, y + .02, -HZ + .3], [xc, y, -HZ]], r, m, 60), 2);
@@ -271,7 +273,7 @@ function makeSkin(opt = {}) {
   tops.forEach(xp => { const yt = yJ(xp, HZ) - .07; add(tube([[xp - .06, -1.33, HZ - .02], [xp - .07, (yt - 1.33) / 2, HZ - .01], [xp - .03, yt, HZ]], .022, cap, 20, 6), 2); add(tube([[xp - .03, yt, HZ], [xp + .03, yt - .01, HZ], [xp + .07, (yt - 1.45) / 2, HZ - .01], [xp + .06, -1.45, HZ - .02]], .024, capv, 20, 6), 2); });
   anchors.push({l: 2, p: V3(tops[3] || 0, yJ(tops[3] || 0, HZ) - .12, HZ + .03), t: 'Mao mạch nhú bì'}, {l: 2, p: V3(-3.2, -2.93, HZ + .05), t: 'Động mạch'}, {l: 2, p: V3(-2.9, -3.2, HZ + .07), t: 'Tĩnh mạch'}, {l: 2, p: V3(-.9, -2.4, HZ), t: 'Bó collagen'});
   /* dây thần kinh */
-  add(tube([[-HX, -2.35, HZ - .04], [-2.6, -2.25, HZ - .03], [-1.6, -2.4, HZ - .03], [-.6, -2.2, HZ - .03], [-.2, -1.7, HZ - .03], [-.35, -1.0, HZ - .03]], .03, mk('#F4C430'), 50, 6), 2);
+  add(tube([[-HX, -2.35, HZ - .04], [-2.6, -2.25, HZ - .03], [-1.6, -2.4, HZ - .03], [-.6, -2.2, HZ - .03], [-.2, -1.7, HZ - .03], [-.35, -1.0, HZ - .03]], .03, mk('#FFC400', {emissive: '#6b4a00', emissiveIntensity: .2}), 50, 6), 2);
   anchors.push({l: 0, p: V3(2.9, -.06, HZ), t: 'Lớp sừng'}, {l: 1, p: V3(-3.0, -.35, HZ), t: 'Tế bào sừng'}, {l: 1, p: V3(-1.2, yJ(-1.2, HZ) + .06, HZ), t: 'Lớp đáy (tế bào sắc tố)'});
   return {group: grp, parts, anchors, faceMeshes, top};
 }
@@ -386,7 +388,7 @@ new View('v-skin', v => {
   const topW = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({color: '#FBFAF7', transparent: true, opacity: .6, depthWrite: false})); topW.rotation.x = -Math.PI / 2; topW.position.y = .006; v.root.add(topW);
   let sel = 0;
   v.setLayer = i => { sel = i; washes.forEach(({cv, tex, a}) => { const g = cv.getContext('2d'); g.setTransform(.5, 0, 0, .5, 0, 0); g.clearRect(0, 0, a.cw, a.ch);
-      g.fillStyle = 'rgba(251,250,247,.7)'; g.fillRect(0, 0, a.cw, a.ch); g.globalCompositeOperation = 'destination-out'; g.fill(a.paths[i]); g.globalCompositeOperation = 'source-over';
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, 0, a.cw, a.ch); g.globalCompositeOperation = 'destination-out'; g.fill(a.paths[i]); g.globalCompositeOperation = 'source-over';
       g.strokeStyle = '#EA7A0C'; g.lineWidth = 7; g.stroke(a.paths[i]); tex.needsUpdate = true; });
     topW.visible = i !== 0;
     s.parts.forEach(p => { const on = p.layer === i || p.layer < 0; p.obj.material.transparent = !on; p.obj.material.opacity = on ? 1 : .16; p.obj.material.depthWrite = on; });
@@ -405,18 +407,18 @@ const frac = p => 1 / (1 + Math.pow(10, p - 4.2));
 new View('v-ph', v => {
   seed = 31; const r = v.root;
   const serum = new THREE.Mesh(new THREE.BoxGeometry(8.4, 1.3, 3.2), new THREE.MeshStandardMaterial({color: '#FDE68A', transparent: true, opacity: .14, depthWrite: false, roughness: .1})); serum.position.y = 1.65; r.add(serum);
-  const lip = new THREE.Mesh(new THREE.BoxGeometry(8.4, .95, 3.2), new THREE.MeshStandardMaterial({color: '#FFF0C2', transparent: true, opacity: .28, depthWrite: false})); lip.position.y = .48; r.add(lip);
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(8.4, .95, 3.2), new THREE.MeshStandardMaterial({color: '#FFE38A', transparent: true, opacity: .3, depthWrite: false})); lip.position.y = .48; r.add(lip);
   const hexG = new THREE.CylinderGeometry(.6, .6, .1, 6); const plates = [];
   for (let l = 0; l < 5; l++) for (let x = -4.2 + (l % 2) * .55; x < 4.3; x += 1.1) for (let z = -1.2 + (l % 2) * .4; z < 1.4; z += 1.05) plates.push([x + sr(-.04, .04), .1 + l * .18, z]);
-  const pm = new THREE.InstancedMesh(hexG, new THREE.MeshStandardMaterial({color: '#DDA97E', roughness: .6, transparent: true, opacity: .8, depthWrite: false}), plates.length); const mt = new THREE.Matrix4(), q = new THREE.Quaternion();
-  plates.forEach((p, i) => { q.setFromEuler(new THREE.Euler(sr(-.05, .05), sr(0, 1), sr(-.05, .05))); mt.compose(V3(...p), q, V3(1, 1, 1)); pm.setMatrixAt(i, mt); pm.setColorAt(i, new THREE.Color().setHSL(.07, .5, sr(.62, .7))); }); r.add(pm);
+  const pm = new THREE.InstancedMesh(hexG, new THREE.MeshStandardMaterial({color: '#F2C27A', roughness: .5, transparent: true, opacity: .85, depthWrite: false}), plates.length); const mt = new THREE.Matrix4(), q = new THREE.Quaternion();
+  plates.forEach((p, i) => { q.setFromEuler(new THREE.Euler(sr(-.05, .05), sr(0, 1), sr(-.05, .05))); mt.compose(V3(...p), q, V3(1, 1, 1)); pm.setMatrixAt(i, mt); pm.setColorAt(i, new THREE.Color().setHSL(.1, .75, sr(.66, .74))); }); r.add(pm);
   const gran = []; for (let x = -3.8; x < 4; x += .82) for (let z = -1.1; z < 1.3; z += .8) gran.push([x + sr(-.1, .1), -.22, z]);
-  const gm = new THREE.InstancedMesh(new THREE.SphereGeometry(.42, 20, 14), M('#E9AE93', {roughness: .55}), gran.length);
+  const gm = new THREE.InstancedMesh(new THREE.SphereGeometry(.42, 20, 14), M('#FF9F6E', {roughness: .45}), gran.length);
   gran.forEach((p, i) => { mt.compose(V3(...p), q.identity(), V3(1, .38, 1)); gm.setMatrixAt(i, mt); }); r.add(gm);
   const spin = []; for (let y = -.85; y > -2.1; y -= .62) for (let x = -3.9 + (Math.round(-y * 3) % 2) * .35; x < 4; x += .76) for (let z = -1.1; z < 1.3; z += .76) spin.push([x + sr(-.08, .08), y + sr(-.05, .05), z]);
-  const sm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.37, 1), M('#F2C2A6', {roughness: .6, flatShading: true}), spin.length);
+  const sm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.37, 1), M('#FFB98C', {roughness: .5, flatShading: true}), spin.length);
   spin.forEach((p, i) => { q.setFromEuler(new THREE.Euler(sr(0, 3), sr(0, 3), 0)); mt.compose(V3(...p), q, V3(1, .9, 1)); sm.setMatrixAt(i, mt); }); r.add(sm);
-  const nm = new THREE.InstancedMesh(new THREE.SphereGeometry(.13, 12, 9), M('#8C5A80'), spin.length); spin.forEach((p, i) => { mt.compose(V3(p[0], p[1], p[2] + .3), q.identity(), V3(1, 1, 1)); nm.setMatrixAt(i, mt); }); r.add(nm);
+  const nm = new THREE.InstancedMesh(new THREE.SphereGeometry(.13, 12, 9), M('#B23A7E'), spin.length); spin.forEach((p, i) => { mt.compose(V3(p[0], p[1], p[2] + .3), q.identity(), V3(1, 1, 1)); nm.setMatrixAt(i, mt); }); r.add(nm);
   const neuM = M('#F59E0B', {emissive: '#b45309', emissiveIntensity: .35, roughness: .15}), chM = M('#FBBF24', {emissive: '#92400e', emissiveIntensity: .2, roughness: .2});
   const P = []; let pH = 3, passed = 0, total = 0;
   for (let i = 0; i < 44; i++) { const g = new THREE.Group(); const b = ball(.13, neuM, 16); const m = textSprite('−', '#fff', .24, '#2563EB'); m.position.set(.12, .12, .12); g.add(b, m); r.add(g); P.push({g, b, m}); }
@@ -496,7 +498,7 @@ new View('v-helix', v => {
 /* ================= 6. UV ================= */
 new View('v-uv', v => {
   const s = makeSkin(); v.root.add(s.group); let uC = true;
-  const sun = ball(.45, new THREE.MeshBasicMaterial({color: '#FDE047'})); sun.add(glow('#FDE68A', 3.2, .9)); sun.position.set(-3.6, 2.6, HZ + .6); v.root.add(sun);
+  const sun = ball(.45, new THREE.MeshBasicMaterial({color: '#F59E0B'})); sun.add(glow('#FBBF24', 2.2, .55)); sun.position.set(-3.6, 2.6, HZ + .6); v.root.add(sun);
   const rays = [], R_ = [], C_ = [];
   const rm = new THREE.MeshBasicMaterial({color: '#A855F7', transparent: true, opacity: .55});
   for (let i = 0; i < 7; i++) { const end = V3(-2.3 + i * .75, -.35 - (i % 3) * .22, FZ); const st = sun.position.clone(); const L = st.distanceTo(end);
@@ -526,9 +528,9 @@ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#pf i
 /* ================= 7. MELANIN ================= */
 new View('v-mel', v => {
   seed = 55; const r = v.root;
-  const bm = new THREE.Mesh(new THREE.BoxGeometry(8.6, .07, 3.6), M('#D98C8C', {roughness: .5})); bm.position.y = -.04; r.add(bm);
-  const der = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.1, 3.6), M('#F2C0B6', {roughness: .8})); der.position.y = -.62; r.add(der);
-  const cellM = new THREE.MeshStandardMaterial({color: '#F3C2A6', transparent: true, opacity: .26, roughness: .35, depthWrite: false}), nucM = M('#7A4A72', {roughness: .4});
+  const bm = new THREE.Mesh(new THREE.BoxGeometry(8.6, .07, 3.6), M('#E8213D', {roughness: .4})); bm.position.y = -.04; r.add(bm);
+  const der = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.1, 3.6), M('#FF9AB2', {roughness: .6})); der.position.y = -.62; r.add(der);
+  const cellM = new THREE.MeshStandardMaterial({color: '#FFAA7A', transparent: true, opacity: .32, roughness: .3, depthWrite: false}), nucM = M('#B02F7A', {roughness: .35});
   const cells = []; const addCell = (x, y, z, sx, sy) => { const c = ball(1, cellM, 22); c.scale.set(sx, sy, sx); c.position.set(x, y, z); r.add(c); const n = ball(1, nucM, 16); n.scale.set(sx * .4, sy * .42, sx * .4); n.position.set(x, y - sy * .05, z); r.add(n); cells.push({x, y, z, sy, caps: []}); };
   for (let x = -3.8; x < 3.9; x += .78) for (const z of [-1.1, 0, 1.1]) { if (Math.abs(x) < .4 && z === 0) continue; addCell(x + sr(-.05, .05), .55, z, .36, .55); }
   for (let x = -3.6; x < 3.8; x += 1.02) for (const z of [-1, .2, 1.2]) addCell(x + sr(-.08, .08), 1.55, z - .1, .5, .44);
