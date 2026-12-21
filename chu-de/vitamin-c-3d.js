@@ -28,7 +28,7 @@ class View {
     this.pivot = new THREE.Group(); this.root = new THREE.Group(); this.scene.add(this.pivot); this.pivot.add(this.root);
     const c = opt.center || [0, 0, 0]; this.root.position.set(-c[0], -c[1], -c[2]);
     this.yaw = this.ty = this.baseYaw = opt.yaw || 0; this.pitch = this.tp = opt.pitch || 0;
-    this.zoom = opt.zoom || 1.12; this.sway = opt.sway ?? .12; this.t = 0; this.userAt = -1e9; this.ready = false; this.visible = false; this.dirty = true;
+    this.zoom = opt.zoom || 1.4; this.sway = opt.sway ?? .12; this.t = 0; this.userAt = -1e9; this.ready = false; this.visible = false; this.dirty = true;
     views.push(this); vio.observe(this.canvas); this.bind();
   }
   init() { if (this.ready || !R) return; this.ready = true; lights(this.scene, this.opt.dark); this.setup(this); }
@@ -37,9 +37,9 @@ class View {
     const zm = f => { this.zoom = clamp(this.zoom * f, .45, 2.6); this.dirty = true; this.userAt = performance.now(); };
     let act = false; c.addEventListener('pointerdown', () => { act = true; }); c.addEventListener('pointerleave', () => { act = false; });
     c.addEventListener('wheel', e => { if (!(e.ctrlKey || act)) return; e.preventDefault(); zm(Math.exp(e.deltaY * .0015)); }, {passive: false});
-    const st = c.closest('.stage'); if (st) { this.lgd = document.createElement('div'); this.lgd.className = 'lgd'; c.after(this.lgd); const b = document.createElement('div'); b.className = 'zbar';
+    const st = c.closest('.stage'); if (st) {  const b = document.createElement('div'); b.className = 'zbar';
       b.innerHTML = '<button type="button" aria-label="Phóng to">＋</button><button type="button" aria-label="Thu nhỏ">－</button><button type="button" aria-label="Đặt lại góc nhìn">⟲</button>';
-      const [bi, bo, br] = b.children; bi.onclick = () => zm(.82); bo.onclick = () => zm(1.22); br.onclick = () => { this.zoom = this.opt.zoom || 1.12; this.ty = this.baseYaw; this.tp = this.opt.pitch || 0; this.userAt = -1e9; this.dirty = true; };
+      const [bi, bo, br] = b.children; bi.onclick = () => zm(.82); bo.onclick = () => zm(1.22); br.onclick = () => { this.zoom = this.opt.zoom || 1.4; this.ty = this.baseYaw; this.tp = this.opt.pitch || 0; this.userAt = -1e9; this.dirty = true; };
       st.appendChild(b); }
     const pts = new Map(); let pd = 0;
     c.addEventListener('pointerdown', e => { pts.set(e.pointerId, e); }); c.addEventListener('pointerup', e => { pts.delete(e.pointerId); pd = 0; }); c.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pd = 0; });
@@ -68,8 +68,7 @@ class View {
     R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(this.scene, cam);
     const x = this.ctx; x.clearRect(0, 0, w, h); x.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h);
     this.w = w; this.h = h; this._lg = []; this._st = null; if (this.overlay) { x.save(); this.overlay(x, w, h); x.restore(); }
-    if (this.lgd) { const st = this._st, html = (st ? `<div class="stt"><b>${st[0]}</b>${st.slice(1).map(l => ` · ${l}`).join('')}</div>` : '') + this._lg.map((t, k) => `<span><i>${k + 1}</i>${t}</span>`).join('');
-      if (html !== this._lgh) { this._lgh = html; this.lgd.innerHTML = html; this.lgd.style.display = html ? '' : 'none'; } }
+    drawLabels(x, this);
   }
   proj(p) { const v = this.root.localToWorld(p.clone()).project(this.camera); return {x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h, z: v.z}; }
 }
@@ -102,10 +101,25 @@ const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: canvasTex(c), transparent: true, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 
 /* nhãn có đường dẫn, vẽ trên canvas 2D sau khi render */
-function tag(x, v, p, text) {
-  const a = v.proj(p); v._lg.push(text); const n = v._lg.length; if (a.z > 1) return; const S = DPR;
-  x.fillStyle = '#EA7A0C'; x.strokeStyle = '#fff'; x.lineWidth = 2.5 * S; x.beginPath(); x.arc(a.x, a.y, 10 * S, 0, 7); x.fill(); x.stroke();
-  x.fillStyle = '#fff'; x.font = `800 ${12 * S}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, a.x, a.y + .5 * S); x.textAlign = 'left';
+function tag(x, v, p, text) { const a = v.proj(p); if (a.z <= 1) v._lg.push({a, text}); }
+function drawLabels(x, v) {
+  const S = DPR, small = v.w / S < 340, fs = (small ? 10 : 12.5) * S, ph = (small ? 17 : 22) * S, pad = (small ? 6 : 8) * S, gap = 4 * S, m = 6 * S;
+  if (small && v.canvas.closest('.pair')) return;
+  x.font = `600 ${fs}px ${FONT}`; x.textBaseline = 'middle';
+  let top = m;
+  if (v._st) { const L = v._st; x.font = `700 ${fs}px ${FONT}`; const tw = Math.max(...L.map(l => x.measureText(l).width)); const bh = L.length * (fs * 1.45) + pad * 1.2;
+    x.fillStyle = 'rgba(255,255,255,.94)'; x.strokeStyle = '#E7E1D6'; x.lineWidth = S; rr(x, m, m, tw + pad * 2, bh, 8 * S); x.fill(); x.stroke();
+    L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 500 : 700} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + fs * .75 + k * fs * 1.45); });
+    top = m + bh + gap * 2; x.font = `600 ${fs}px ${FONT}`; }
+  const sides = [[], []]; v._lg.forEach(l => sides[l.a.x < v.w / 2 ? 0 : 1].push(l));
+  sides.forEach((arr, si) => { arr.sort((p, q) => p.a.y - q.a.y); let y = top;
+    arr.forEach(l => { l.w = x.measureText(l.text).width + pad * 2; l.y = Math.max(y, l.a.y - ph / 2); y = l.y + ph + gap; });
+    const over = y - gap - (v.h - 48 * S); if (over > 0) arr.forEach(l => { l.y -= over; }); for (let k = 1; k < arr.length; k++) arr[k].y = Math.max(arr[k].y, arr[k - 1].y + ph + gap); arr.forEach(l => { l.y = Math.max(l.y, top); });
+    arr.forEach(l => { const bx = si ? v.w - m - l.w : m, cy = l.y + ph / 2, ex = si ? bx : bx + l.w;
+      x.strokeStyle = 'rgba(28,18,6,.55)'; x.lineWidth = 1.2 * S; x.beginPath(); x.moveTo(l.a.x, l.a.y); x.lineTo(ex, cy); x.stroke();
+      x.fillStyle = '#EA7A0C'; x.beginPath(); x.arc(l.a.x, l.a.y, 3 * S, 0, 7); x.fill();
+      x.fillStyle = 'rgba(255,255,255,.95)'; x.strokeStyle = '#E7E1D6'; rr(x, bx, l.y, l.w, ph, 7 * S); x.fill(); x.stroke();
+      x.fillStyle = '#1C1206'; x.fillText(l.text, bx + pad, cy + .5 * S); }); });
 }
 function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 function corner(x, v, lines) { v._st = lines; }
@@ -451,7 +465,7 @@ new View('v-ph', v => {
   const setUI = val => { $$('#phBtns .btn').forEach(b => b.classList.toggle('on', +b.dataset.v === val)); const f = frac(val);
     $('#phStat').innerHTML = `<div><b>${Math.round(f * 100)}%</b>không mang điện</div><div><b>${Math.round((1 - f) * 100)}%</b>mang điện âm</div><div><b>${val <= 3.5 ? 'Thấm tốt' : val <= 4.2 ? 'Một nửa bị chặn' : 'Hầu như bị chặn'}</b>qua lớp sừng</div>`; v.setPH(val); };
   $('#phBtns').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setUI(+b.dataset.v); }; setUI(3.0);
-}, {cam: [0, 3.5, 10.4], center: [0, .35, 0], fov: 30, sway: .2, yaw: .15, refAspect: 1.7, yawLim: .7, zoom: .78});
+}, {cam: [0, 3.5, 10.4], center: [0, .35, 0], fov: 30, sway: .2, yaw: .15, refAspect: 1.7, yawLim: .7, zoom: 1.25});
 
 /* ================= 4. HAI ĐƯỜNG VÀO DA ================= */
 new View('v-route', v => {
@@ -528,7 +542,7 @@ const uvView = (id, C0) => new View(id, v => {
   };
   v.overlay = x => { tag(x, v, sun.position.clone(), 'Mặt trời: tia UV', {dx: 40, dy: 10});
  corner(x, v, [uC ? 'Có vitamin C' : 'Không có vitamin C', uC ? 'gốc tự do bị trung hòa ngay' : 'gốc tự do tích tụ'], {right: true}); };
-}, {cam: [2.1, 1.4, 8.2], center: [-1.3, -.3, 2.2], fov: 32, yaw: .1, sway: .1, refAspect: 1.3, yawLim: .5, zoom: 1.5});
+}, {cam: [2.1, 1.4, 8.2], center: [-1.3, -.3, 2.2], fov: 32, yaw: .1, sway: .1, refAspect: 1.3, yawLim: .5, zoom: 1.7});
 uvView('v-uv-no', false); uvView('v-uv-yes', true);
 const PF = [['Không bôi (nền)', 1, '#78716C'], ['Vitamin C + E', 4, '#FB923C'], ['C + E + ferulic acid', 8, '#F59E0B']];
 $('#pf').innerHTML = PF.map(([t, val, c]) => `<div class="b"><span class="lab">${t}</span><div class="track"><i style="background:${c}" data-w="${val / 8 * 100}"></i></div><b style="color:#fff">~${val}×</b></div>`).join('');
@@ -562,7 +576,7 @@ const melView = (id, C0) => new View(id, v => {
   for (let i = 0; i < 260; i++) v.update(.05, i * .05);
   v.overlay = x => { tag(x, v, V3(0, .3, .45), 'tế bào sắc tố', {edge: 'right', dy: 60}); tag(x, v, V3(...tips[3]), 'tua chuyền melanin', {edge: 'right', dy: -40}); tag(x, v, V3(-3.0, 1.55, 1.25), 'tế bào sừng', {edge: 'left', dy: -30}); tag(x, v, V3(-3.4, -.04, 1.6), 'màng đáy', {edge: 'left', dy: 30});
     corner(x, v, [withC ? 'Tyrosinase bị kìm (chấm xám)' : 'Tyrosinase hoạt động (chấm xanh)', `hạt melanin: ${v.melCount || 0}`], {}); };
-}, {cam: [0, 2.7, 8.8], center: [0, 1.0, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6, zoom: .85});
+}, {cam: [0, 2.7, 8.8], center: [0, 1.0, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6, zoom: 1.1});
 melView('v-mel-no', false); melView('v-mel-yes', true);
 
 /* ================= 8. CHAI SERUM ================= */
