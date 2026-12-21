@@ -37,7 +37,7 @@ class View {
     const zm = f => { this.zoom = clamp(this.zoom * f, .45, 2.6); this.dirty = true; this.userAt = performance.now(); };
     let act = false; c.addEventListener('pointerdown', () => { act = true; }); c.addEventListener('pointerleave', () => { act = false; });
     c.addEventListener('wheel', e => { if (!(e.ctrlKey || act)) return; e.preventDefault(); zm(Math.exp(e.deltaY * .0015)); }, {passive: false});
-    const st = c.closest('.stage'); if (st) { const b = document.createElement('div'); b.className = 'zbar';
+    const st = c.closest('.stage'); if (st) { this.lgd = document.createElement('div'); this.lgd.className = 'lgd'; c.after(this.lgd); const b = document.createElement('div'); b.className = 'zbar';
       b.innerHTML = '<button type="button" aria-label="Phóng to">＋</button><button type="button" aria-label="Thu nhỏ">－</button><button type="button" aria-label="Đặt lại góc nhìn">⟲</button>';
       const [bi, bo, br] = b.children; bi.onclick = () => zm(.82); bo.onclick = () => zm(1.22); br.onclick = () => { this.zoom = this.opt.zoom || 1.12; this.ty = this.baseYaw; this.tp = this.opt.pitch || 0; this.userAt = -1e9; this.dirty = true; };
       st.appendChild(b); }
@@ -67,7 +67,9 @@ class View {
     cam.aspect = asp; cam.position.copy(V3(...(o.cam || [0, 0, 10])).sub(look).multiplyScalar(k).add(look)); cam.lookAt(look); cam.updateProjectionMatrix();
     R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(this.scene, cam);
     const x = this.ctx; x.clearRect(0, 0, w, h); x.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h);
-    this.w = w; this.h = h; this._boxes = []; if (this.overlay) { x.save(); this.overlay(x, w, h); x.restore(); }
+    this.w = w; this.h = h; this._lg = []; this._st = null; if (this.overlay) { x.save(); this.overlay(x, w, h); x.restore(); }
+    if (this.lgd) { const st = this._st, html = (st ? `<div class="stt"><b>${st[0]}</b>${st.slice(1).map(l => ` · ${l}`).join('')}</div>` : '') + this._lg.map((t, k) => `<span><i>${k + 1}</i>${t}</span>`).join('');
+      if (html !== this._lgh) { this._lgh = html; this.lgd.innerHTML = html; this.lgd.style.display = html ? '' : 'none'; } }
   }
   proj(p) { const v = this.root.localToWorld(p.clone()).project(this.camera); return {x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h, z: v.z}; }
 }
@@ -100,29 +102,13 @@ const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: canvasTex(c), transparent: true, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 
 /* nhãn có đường dẫn, vẽ trên canvas 2D sau khi render */
-function tag(x, v, p, text, o = {}) {
-  o = {...o, dark: false};
-  const a = v.proj(p); if (a.z > 1) return; const s = DPR, dx = (o.dx ?? 36) * s, dy = (o.dy ?? -26) * s;
-  x.font = `${o.w || 600} ${(o.fs || 12.5) * s}px ${FONT}`; const tw = x.measureText(text).width, ph = 22 * s, pw = tw + 16 * s;
-  if (!v._boxes) v._boxes = [];
-  let bx = o.edge === 'left' ? 10 * s : o.edge === 'right' ? v.w - pw - 10 * s : a.x + dx - (dx < 0 ? pw : 0), by = a.y + dy - ph / 2; bx = clamp(bx, 4 * s, v.w - pw - 4 * s); by = clamp(by, 4 * s, v.h - ph - 4 * s);
-  for (let k = 0; k < 12; k++) { const hit = v._boxes.find(b => bx < b[0] + b[2] && bx + pw > b[0] && by < b[1] + b[3] + 3 * s && by + ph + 3 * s > b[1]); if (!hit) break; by = hit[1] + hit[3] + 4 * s; if (by + ph > v.h - 4 * s) by = 4 * s; }
-  v._boxes.push([bx, by, pw, ph]);
-  x.strokeStyle = o.dark ? 'rgba(255,240,220,.75)' : 'rgba(28,18,6,.7)'; x.lineWidth = 1.4 * s;
-  x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(o.edge === 'left' ? bx + pw : o.edge === 'right' ? bx : clamp(a.x + dx, bx, bx + pw), by + ph / 2); x.stroke();
-  x.fillStyle = o.dark ? '#FCD34D' : '#EA7A0C'; x.beginPath(); x.arc(a.x, a.y, 3.2 * s, 0, 7); x.fill();
-  x.fillStyle = o.dark ? 'rgba(28,18,6,.86)' : 'rgba(255,255,255,.93)'; rr(x, bx, by, pw, ph, 8 * s); x.fill();
-  x.fillStyle = o.color || (o.dark ? '#fff' : '#1C1206'); x.textBaseline = 'middle'; x.fillText(text, bx + 8 * s, by + ph / 2 + .5 * s);
+function tag(x, v, p, text) {
+  const a = v.proj(p); v._lg.push(text); const n = v._lg.length; if (a.z > 1) return; const S = DPR;
+  x.fillStyle = '#EA7A0C'; x.strokeStyle = '#fff'; x.lineWidth = 2.5 * S; x.beginPath(); x.arc(a.x, a.y, 10 * S, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = '#fff'; x.font = `800 ${12 * S}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, a.x, a.y + .5 * S); x.textAlign = 'left';
 }
 function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
-function corner(x, v, lines, o = {}) {
-  o = {...o, dark: false};
-  const s = DPR; x.font = `700 ${13 * s}px ${FONT}`; x.textBaseline = 'top';
-  const tw = Math.max(...lines.map(l => x.measureText(l).width)); const pw = tw + 20 * s, ph = lines.length * 19 * s + 12 * s;
-  const bx = o.right ? v.w - pw - 10 * s : 10 * s, by = o.bottom ? v.h - ph - 10 * s : 10 * s;
-  x.fillStyle = o.dark ? 'rgba(28,18,6,.82)' : 'rgba(255,255,255,.9)'; rr(x, bx, by, pw, ph, 10 * s); x.fill();
-  lines.forEach((l, i) => { x.fillStyle = i === 0 ? (o.dark ? '#FCD34D' : '#7C2D12') : (o.dark ? '#F3E8D8' : '#3F3A33'); x.font = `${i === 0 ? 700 : 500} ${13 * s}px ${FONT}`; x.fillText(l, bx + 10 * s, by + 7 * s + i * 19 * s); });
-}
+function corner(x, v, lines) { v._st = lines; }
 
 /* ================= khối da ================= */
 const W = 8, D = 5, HX = 4, HZ = 2.5, BOT = -4.6, YC = -.13, PX = 150, FZ = HZ + .1;
@@ -330,13 +316,13 @@ const CONDS = [
 
 const CW = 'https://commons.wikimedia.org/wiki/File:';
 const IMGS = {
-  pih: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Postinflammatory_Hyperpigmentation_PIH.png/640px-Postinflammatory_Hyperpigmentation_PIH.png', page: 'Postinflammatory_Hyperpigmentation_PIH.png', by: 'AlyssaCVC', lic: 'CC0', note: 'Các chấm nâu, tím nâu rải rác trên má và cằm là thâm sau mụn. Ảnh có cả vết hơi đỏ (thâm đỏ) lẫn vết nâu.'},
-  pie: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Postinflammatory_Hyperpigmentation_PIH.png/640px-Postinflammatory_Hyperpigmentation_PIH.png', page: 'Postinflammatory_Hyperpigmentation_PIH.png', by: 'AlyssaCVC', lic: 'CC0', note: 'Chưa có ảnh mở riêng cho thâm đỏ. Trong ảnh này, các vết hồng đỏ (nhất là trên má) là kiểu thâm đỏ; các vết nâu là thâm nâu.'},
+  pih: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Postinflammatory_Hyperpigmentation_PIH.png/960px-Postinflammatory_Hyperpigmentation_PIH.png', page: 'Postinflammatory_Hyperpigmentation_PIH.png', by: 'AlyssaCVC', lic: 'CC0', note: 'Các chấm nâu, tím nâu rải rác trên má và cằm là thâm sau mụn. Ảnh có cả vết hơi đỏ (thâm đỏ) lẫn vết nâu.'},
+  pie: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Postinflammatory_Hyperpigmentation_PIH.png/960px-Postinflammatory_Hyperpigmentation_PIH.png', page: 'Postinflammatory_Hyperpigmentation_PIH.png', by: 'AlyssaCVC', lic: 'CC0', note: 'Chưa có ảnh mở riêng cho thâm đỏ. Trong ảnh này, các vết hồng đỏ (nhất là trên má) là kiểu thâm đỏ; các vết nâu là thâm nâu.'},
   nam: {src: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/0501_Melasma.jpg', page: '0501_Melasma.jpg', by: 'Dr. Gandikota Raghurama Rao', lic: 'CC BY 4.0', note: 'Mảng nâu loang, đối xứng ở trán, má, sống mũi.'},
-  lentigo: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lentigo_s%C3%A9nile.jpg/640px-Lentigo_s%C3%A9nile.jpg', page: 'Lentigo_s%C3%A9nile.jpg', by: 'Alain Gérard', lic: 'CC BY-SA 4.0', note: 'Đốm nâu ranh giới rõ trên mu bàn tay, vùng hay phơi nắng.'},
-  freckle: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/FrecklesAfterSummertime.jpg/640px-FrecklesAfterSummertime.jpg', page: 'FrecklesAfterSummertime.jpg', by: 'Drymartini38', lic: 'CC BY-SA 4.0', note: 'Chấm nâu nhỏ, đậm lên sau mùa hè.'},
+  lentigo: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lentigo_s%C3%A9nile.jpg/960px-Lentigo_s%C3%A9nile.jpg', page: 'Lentigo_s%C3%A9nile.jpg', by: 'Alain Gérard', lic: 'CC BY-SA 4.0', note: 'Đốm nâu ranh giới rõ trên mu bàn tay, vùng hay phơi nắng.'},
+  freckle: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/FrecklesAfterSummertime.jpg/960px-FrecklesAfterSummertime.jpg', page: 'FrecklesAfterSummertime.jpg', by: 'Drymartini38', lic: 'CC BY-SA 4.0', note: 'Chấm nâu nhỏ, đậm lên sau mùa hè.'},
   acne: {src: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/0601_Acne_Vulgaris.jpg', page: '0601_Acne_Vulgaris.jpg', by: 'Dr. Gandikota Raghurama Rao', lic: 'CC BY 4.0', note: 'Sẩn đỏ và mụn mủ nhỏ quanh nang lông ở má.'},
-  scar: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Acne_vulgaris%2C_eingesunkene_Narben%2C_%C2%A9WIKIDERM.jpg/640px-Acne_vulgaris%2C_eingesunkene_Narben%2C_%C2%A9WIKIDERM.jpg', page: 'Acne_vulgaris,_eingesunkene_Narben,_%C2%A9WIKIDERM.jpg', by: 'Dr. Thomas Brinkmeier', lic: 'CC BY 4.0', note: 'Sẹo lõm sau mụn: bề mặt có nhiều hố, rãnh nhỏ; một số còn hồng.'}};
+  scar: {src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Acne_vulgaris%2C_eingesunkene_Narben%2C_%C2%A9WIKIDERM.jpg/960px-Acne_vulgaris%2C_eingesunkene_Narben%2C_%C2%A9WIKIDERM.jpg', page: 'Acne_vulgaris,_eingesunkene_Narben,_%C2%A9WIKIDERM.jpg', by: 'Dr. Thomas Brinkmeier', lic: 'CC BY 4.0', note: 'Sẹo lõm sau mụn: bề mặt có nhiều hố, rãnh nhỏ; một số còn hồng.'}};
 const photo = k => { const m = IMGS[k]; if (!m) return '<div class="ph none">Chưa tìm được ảnh thật có giấy phép mở đủ rõ cho tình trạng này.</div>';
   return `<figure class="ph"><img src="${m.src}" alt="Ảnh thật: ${CONDS.find(c => c.k === k).n}" loading="lazy"><figcaption>${m.note}<br><small>Ảnh: ${m.by} · ${m.lic} · <a href="${CW}${m.page}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`; };
 /* ================= 1. PHÂN TỬ ================= */
@@ -422,7 +408,7 @@ new View('v-skin', v => {
     $$('#lBtns .btn').forEach((b, k) => b.classList.toggle('on', k === i)); v.dirty = true; };
   const rc = new THREE.Raycaster();
   v.onPick = (nx, ny) => { rc.setFromCamera({x: nx, y: ny}, v.camera); const h = rc.intersectObjects(s.faceMeshes, false)[0]; if (!h) return; const p = v.root.worldToLocal(h.point.clone()); v.setLayer(h.object === s.top ? 0 : layerAt(p.x, p.y, p.z)); };
-  v.overlay = x => { s.anchors.filter(a => a.l === sel).map(a => ({a, q: v.proj(a.p)})).sort((m, n) => m.q.y - n.q.y).forEach(({a, q}) => tag(x, v, a.p, a.t, {edge: q.x < v.w / 2 ? 'left' : 'right', dy: 0})); };
+  v.overlay = x => { s.anchors.filter(a => a.l === sel).forEach(a => tag(x, v, a.p, a.t)); };
   $('#lBtns').innerHTML = LAYERS.map((d, i) => `<button class="btn" data-i="${i}">${d.n}</button>`).join('');
   $('#lBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) v.setLayer(+b.dataset.i); };
   v.setLayer(1);
@@ -465,7 +451,7 @@ new View('v-ph', v => {
   const setUI = val => { $$('#phBtns .btn').forEach(b => b.classList.toggle('on', +b.dataset.v === val)); const f = frac(val);
     $('#phStat').innerHTML = `<div><b>${Math.round(f * 100)}%</b>không mang điện</div><div><b>${Math.round((1 - f) * 100)}%</b>mang điện âm</div><div><b>${val <= 3.5 ? 'Thấm tốt' : val <= 4.2 ? 'Một nửa bị chặn' : 'Hầu như bị chặn'}</b>qua lớp sừng</div>`; v.setPH(val); };
   $('#phBtns').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setUI(+b.dataset.v); }; setUI(3.0);
-}, {cam: [0, 3.5, 10.4], center: [0, .35, 0], fov: 30, sway: .2, yaw: .15, refAspect: 1.7, yawLim: .7});
+}, {cam: [0, 3.5, 10.4], center: [0, .35, 0], fov: 30, sway: .2, yaw: .15, refAspect: 1.7, yawLim: .7, zoom: .78});
 
 /* ================= 4. HAI ĐƯỜNG VÀO DA ================= */
 new View('v-route', v => {
@@ -576,7 +562,7 @@ const melView = (id, C0) => new View(id, v => {
   for (let i = 0; i < 260; i++) v.update(.05, i * .05);
   v.overlay = x => { tag(x, v, V3(0, .3, .45), 'tế bào sắc tố', {edge: 'right', dy: 60}); tag(x, v, V3(...tips[3]), 'tua chuyền melanin', {edge: 'right', dy: -40}); tag(x, v, V3(-3.0, 1.55, 1.25), 'tế bào sừng', {edge: 'left', dy: -30}); tag(x, v, V3(-3.4, -.04, 1.6), 'màng đáy', {edge: 'left', dy: 30});
     corner(x, v, [withC ? 'Tyrosinase bị kìm (chấm xám)' : 'Tyrosinase hoạt động (chấm xanh)', `hạt melanin: ${v.melCount || 0}`], {}); };
-}, {cam: [0, 2.7, 8.8], center: [0, 1.0, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6});
+}, {cam: [0, 2.7, 8.8], center: [0, 1.0, 0], fov: 32, yaw: .3, sway: .35, refAspect: 1.6, zoom: .85});
 melView('v-mel-no', false); melView('v-mel-yes', true);
 
 /* ================= 8. CHAI SERUM ================= */
