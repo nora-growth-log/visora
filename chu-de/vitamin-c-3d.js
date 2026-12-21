@@ -111,11 +111,11 @@ function drawLabels(x, v) {
     x.fillStyle = 'rgba(255,255,255,.94)'; x.strokeStyle = '#E7E1D6'; x.lineWidth = S; rr(x, m, m, tw + pad * 2, bh, 8 * S); x.fill(); x.stroke();
     L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 500 : 700} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + fs * .75 + k * fs * 1.45); });
     top = m + bh + gap * 2; x.font = `600 ${fs}px ${FONT}`; }
-  const sides = [[], []]; v._lg.slice().sort((p, q) => p.a.y - q.a.y).forEach((l, i) => sides[i % 2].push(l));
+  const sides = [[], []]; v._lg.forEach(l => sides[l.a.x < v.w / 2 ? 0 : 1].push(l));
   sides.forEach((arr, si) => { arr.sort((p, q) => p.a.y - q.a.y); let y = top;
     arr.forEach(l => { l.w = x.measureText(l.text).width + pad * 2; l.y = Math.max(y, l.a.y - ph / 2); y = l.y + ph + gap; });
     const over = y - gap - (v.h - 48 * S); if (over > 0) arr.forEach(l => { l.y -= over; }); for (let k = 1; k < arr.length; k++) arr[k].y = Math.max(arr[k].y, arr[k - 1].y + ph + gap); arr.forEach(l => { l.y = Math.max(l.y, top); });
-    arr.forEach(l => { const bx = si ? v.w - m - l.w : m, cy = l.y + ph / 2, ex = si ? bx : bx + l.w;
+    arr.forEach((l, k) => { const ind = k % 2 ? fs * 2 : 0, bx = si ? v.w - m - l.w - ind : m + ind, cy = l.y + ph / 2, ex = si ? bx : bx + l.w;
       x.strokeStyle = 'rgba(28,18,6,.55)'; x.lineWidth = 1.2 * S; x.beginPath(); x.moveTo(l.a.x, l.a.y); x.lineTo(ex, cy); x.stroke();
       x.fillStyle = '#EA7A0C'; x.beginPath(); x.arc(l.a.x, l.a.y, 3 * S, 0, 7); x.fill();
       x.fillStyle = 'rgba(255,255,255,.95)'; x.strokeStyle = '#E7E1D6'; rr(x, bx, l.y, l.w, ph, 7 * S); x.fill(); x.stroke();
