@@ -252,6 +252,12 @@ th{text-align:center!important;vertical-align:middle}
 .stage{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
 canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
 .pair .stage{max-width:none}
+
+.ptag,.ptag.ok,.ptag.no{background:none!important;padding:0 0 10px!important;margin:0 0 12px;border-radius:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line);width:100%}
+.ptag svg{width:22px;height:22px;flex:none}
+.ptag.ok{color:#15803D!important}.ptag.no{color:#BE123C!important}
+.pair .card:has(.ptag.ok){border-top:4px solid #16A34A}.pair .card:has(.ptag.no){border-top:4px solid #E11D48}
+@media(max-width:700px){.ptag,.ptag.ok,.ptag.no{font-size:12px!important;gap:6px}.ptag svg{width:18px;height:18px}}
 </style>
 </head>
 <body>
@@ -357,9 +363,9 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">5</span><h2>Trong trung bì: vitamin C giúp “bện” collagen</h2></div>
   <ul class="pts intro"><li>Collagen chiếm khoảng <b>3/4 khối lượng khô</b> của trung bì, do <b>nguyên bào sợi</b> tạo ra.</li><li>Mỗi phân tử collagen là <b>3 chuỗi protein xoắn vào nhau</b>; cứ 3 gốc có 1 glycine nhỏ nằm ở trục.</li><li>Để xoắn chặt, proline và lysine phải được gắn –OH bởi <b>prolyl hydroxylase</b> và <b>lysyl hydroxylase</b>.</li><li>Hai enzym này cần ion sắt Fe²⁺; <b>vitamin C giữ sắt ở dạng Fe²⁺</b> để enzym tiếp tục làm việc.</li></ul>
   <div class="pair fig">
-    <div class="card"><div class="ptag ok">✅ Đủ vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-yes" aria-label="Xoắn ba collagen 3D khi đủ vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Đủ vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-yes" aria-label="Xoắn ba collagen 3D khi đủ vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
       <ul class="pts"><li>Các gốc proline, lysine được gắn –OH (chấm cam).</li><li>Ba chuỗi tạo liên kết hydro, xoắn chặt thành phân tử collagen bền.</li><li>Collagen được tiết ra ngoài tế bào để kết thành sợi.</li></ul></div>
-    <div class="card"><div class="ptag no">⛔ Thiếu vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-no" aria-label="Xoắn ba collagen 3D khi thiếu vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Thiếu vitamin C</div><div class="stage"><canvas class="v3d" id="v-helix-no" aria-label="Xoắn ba collagen 3D khi thiếu vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
       <ul class="pts"><li>Sắt trong enzym kẹt ở dạng Fe³⁺, enzym ngừng làm việc.</li><li>Chuỗi thiếu –OH nên xoắn lỏng, kém bền.</li><li>Tế bào phân hủy bớt collagen lỗi trước khi kịp tiết ra.</li></ul></div>
   </div>
   <div class="three fig">
@@ -374,9 +380,9 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">6</span><h2>Chống oxy hóa: dọn gốc tự do do tia UV</h2></div>
   <ul class="pts intro"><li>Tia UV tạo ra <b>gốc tự do</b> (dạng oxy phản ứng) phá hủy tế bào, collagen và DNA.</li><li>Vitamin C cho đi một electron để trung hòa chúng.</li><li>Vitamin C <b>không phải kem chống nắng</b>: nó không hấp thụ UVA hay UVB, mà xử lý hậu quả sau khi tia đã vào da.</li></ul>
   <div class="pair fig">
-    <div class="card"><div class="ptag no">⛔ Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-no" aria-label="Tia UV tạo gốc tự do trong biểu bì khi không có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-no" aria-label="Tia UV tạo gốc tự do trong biểu bì khi không có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
       <ul class="pts"><li>Gốc tự do (sao đỏ) tồn tại lâu hơn.</li><li>Chúng tấn công màng tế bào, collagen, DNA.</li></ul></div>
-    <div class="card"><div class="ptag ok">✅ Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-yes" aria-label="Vitamin C trung hòa gốc tự do do tia UV"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-uv-yes" aria-label="Vitamin C trung hòa gốc tự do do tia UV"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
       <ul class="pts"><li>Tia UV vẫn vào da: vitamin C không chặn tia.</li><li>Gốc tự do vừa sinh ra bị vitamin C (cầu cam) trung hòa.</li></ul></div>
   </div>
   <div class="legend fig"><span><i style="background:#EF4444"></i>gốc tự do (dạng oxy phản ứng, ROS)</span><span><i style="background:#F59E0B"></i>vitamin C</span><span><i style="background:#A855F7"></i>tia UV</span></div>
@@ -396,10 +402,10 @@ canvas.v3d,canvas.v3d.tall,canvas.v3d.short{max-width:none!important}
   <div class="shead"><span class="num">7</span><h2>Sắc tố: làm chậm dây chuyền tạo melanin</h2></div>
   <ul class="pts intro"><li>Melanin được tạo trong <b>tế bào sắc tố</b> (melanocyte) ở lớp đáy, bên trong túi nhỏ gọi là <b>melanosome</b>.</li><li>Mỗi tế bào sắc tố vươn <b>tua</b> sang khoảng 30–40 tế bào sừng và chuyền melanosome cho chúng; melanin tụ thành “mũ” che nhân khỏi UV.</li><li>Enzym <b>tyrosinase</b> (cần ion đồng) biến tyrosine thành DOPA rồi dopaquinone.</li><li>Vitamin C <b>kìm tyrosinase</b> và <b>khử dopaquinone</b> ngược lại, nên dây chuyền chạy chậm.</li></ul>
   <div class="pair fig">
-    <div class="card"><div class="ptag no">⛔ Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-no" aria-label="Tế bào sắc tố tạo nhiều melanin khi không có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E11D48"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Không có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-no" aria-label="Tế bào sắc tố tạo nhiều melanin khi không có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
       <ul class="pts"><li>Tyrosinase hoạt động mạnh (chấm xanh lá).</li><li>Nhiều melanosome được chuyền qua tua sang tế bào sừng.</li><li>Melanin tụ thành “mũ” che nhân → da sẫm hơn.</li></ul>
       <div class="mbar"><i style="width:93%"></i></div><p class="cap">Lượng melanin (minh họa)</p></div>
-    <div class="card"><div class="ptag ok">✅ Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-yes" aria-label="Tế bào sắc tố tạo ít melanin khi có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
+    <div class="card"><div class="ptag ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Có vitamin C</div><div class="stage"><canvas class="v3d" id="v-mel-yes" aria-label="Tế bào sắc tố tạo ít melanin khi có vitamin C"></canvas><span class="hint">Kéo để xoay · ＋/－ phóng to</span></div>
       <ul class="pts"><li>Tyrosinase bị kìm (chấm xám).</li><li>Dopaquinone bị khử ngược về DOPA.</li><li>Ít melanosome hơn → màu da đều hơn.</li></ul>
       <div class="mbar"><i style="width:42%"></i></div><p class="cap">Lượng melanin (minh họa)</p></div>
   </div>

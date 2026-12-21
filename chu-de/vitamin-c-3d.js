@@ -31,7 +31,8 @@ class View {
     this.zoom = opt.zoom || 1.4; this.sway = opt.sway ?? .12; this.t = 0; this.userAt = -1e9; this.ready = false; this.visible = false; this.dirty = true;
     views.push(this); vio.observe(this.canvas); this.bind();
   }
-  init() { if (this.ready || !R) return; this.ready = true; lights(this.scene, this.opt.dark); this.setup(this); }
+  init() { if (this.ready || !R) return; this.ready = true; lights(this.scene, this.opt.dark); this.setup(this); this.pivot.rotation.set(0, 0, 0); this.scene.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(this.root); this.corners = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) this.corners.push(V3(x, y, z)); this.fit = 1; }
   bind() {
     const c = this.canvas; let d = null;
     const zm = f => { this.zoom = clamp(this.zoom * f, .45, 2.6); this.dirty = true; this.userAt = performance.now(); };
@@ -60,10 +61,10 @@ class View {
   }
   draw() {
     const c = this.canvas, w = Math.max(2, Math.round(c.clientWidth * DPR)), h = Math.max(2, Math.round(c.clientHeight * DPR));
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; this.fit = 1; }
     if (w > RW || h > RH) { RW = Math.max(RW, w); RH = Math.max(RH, h); R.setSize(RW, RH, false); }
     const asp = w / h, cam = this.camera, o = this.opt, look = V3(...(o.look || [0, 0, 0]));
-    const k = Math.max(1, Math.pow((o.refAspect || 1.6) / asp, .85)) * this.zoom * (c.clientWidth < 480 && !c.closest('.pair') ? 1.12 : 1);
+    const k = Math.max(1, Math.pow((o.refAspect || 1.6) / asp, .85)) * this.zoom * (this.fit || 1);
     cam.aspect = asp; cam.position.copy(V3(...(o.cam || [0, 0, 10])).sub(look).multiplyScalar(k).add(look)); cam.lookAt(look); cam.updateProjectionMatrix();
     R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(this.scene, cam);
     const x = this.ctx; x.clearRect(0, 0, w, h); x.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h);
@@ -110,8 +111,12 @@ function drawLabels(x, v) {
   if (v._st) { const L = v._st; x.font = `700 ${fs}px ${FONT}`; const tw = Math.max(...L.map(l => x.measureText(l).width)); const bh = L.length * (fs * 1.45) + pad * 1.2;
     x.fillStyle = 'rgba(255,255,255,.94)'; x.strokeStyle = '#E7E1D6'; x.lineWidth = S; rr(x, m, m, tw + pad * 2, bh, 8 * S); x.fill(); x.stroke();
     L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 500 : 700} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + fs * .75 + k * fs * 1.45); });
-    top = m + bh + gap * 2; x.font = `600 ${fs}px ${FONT}`; }
+    top = m + bh + gap * 2; v._stW = m + tw + pad * 2; x.font = `600 ${fs}px ${FONT}`; } else v._stW = 0;
   const sides = [[], []]; v._lg.forEach(l => sides[l.a.x < v.w / 2 ? 0 : 1].push(l));
+  if (v.corners && v._lg.length) { let x0 = 1e9, x1 = -1e9, y0 = 1e9; v.corners.forEach(c => { const q = v.pivot.localToWorld(c.clone()).project(v.camera); const px = (q.x + 1) / 2 * v.w, py = (1 - q.y) / 2 * v.h; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); });
+    const need = si => { const a = sides[si]; return a.length ? Math.max(...a.map(l => x.measureText(l.text).width + pad * 2)) + fs * 2 + m + 6 * S : 0; };
+    const L = need(0), Rr = need(1), stW = v._stW || 0;
+    if (((L && x0 < L) || (Rr && x1 > v.w - Rr) || (stW && x0 < stW && y0 < top)) && v.fit < 3.5) { v.fit *= 1.035; v.dirty = true; } }
   sides.forEach((arr, si) => { arr.sort((p, q) => p.a.y - q.a.y); let y = top;
     arr.forEach(l => { l.w = x.measureText(l.text).width + pad * 2; l.y = Math.max(y, l.a.y - ph / 2); y = l.y + ph + gap; });
     const over = y - gap - (v.h - 48 * S); if (over > 0) arr.forEach(l => { l.y -= over; }); for (let k = 1; k < arr.length; k++) arr[k].y = Math.max(arr[k].y, arr[k - 1].y + ph + gap); arr.forEach(l => { l.y = Math.max(l.y, top); });
@@ -480,7 +485,8 @@ new View('v-route', v => {
   top.forEach(resetT); blood.forEach(resetB);
   v.update = dt => { top.forEach(p => { p.t += dt * .32; if (p.t > 1) { p.t = 0; resetT(p); } const k = 1 - Math.pow(1 - p.t, 2); p.b.position.set(p.x, .35 + (p.d - .35) * k, FZ); p.b.scale.setScalar(p.t > .85 ? (1 - p.t) / .15 : 1); });
     blood.forEach(p => { p.t += dt * .28; if (p.t > 1) { p.t = 0; resetB(p); } const k = 1 - Math.pow(1 - p.t, 3); p.b.position.set(p.x + Math.sin(p.t * 9) * .05, p.y0 + (p.cap - p.y0) * k, FZ); p.b.scale.setScalar(p.t > .85 ? (1 - p.t) / .15 : 1); }); };
-  v.overlay = x => { tag(x, v, V3(-2.2, .4, FZ), '🧴 Bôi ngoài: vào từ trên, nhiều nhất ở biểu bì', {dx: -20, dy: -46}); tag(x, v, V3(2.2, -2.95, FZ), '🍊 Uống → máu → mao mạch', {dx: 20, dy: 50}); tag(x, v, V3(2.9, -.55, FZ), 'trần: máu bão hòa thì uống thêm không tăng', {dx: 16, dy: -40}); };
+  v.overlay = x => { tag(x, v, V3(-2.2, .4, FZ), 'Bôi ngoài'); tag(x, v, V3(2.2, -2.95, FZ), 'Uống → máu'); tag(x, v, V3(2.9, -.55, FZ), 'Trần bão hòa');
+    corner(x, v, ['Hai đường vào da', 'trái: bôi ngoài, nhiều nhất ở biểu bì', 'phải: từ máu, dừng khi máu bão hòa']); };
 }, {cam: [2.6, 2.4, 13.4], center: [0, -2.0, 0], fov: 30, yaw: -.12, sway: .14, refAspect: 1.45, yawLim: .6});
 
 /* ================= 5. COLLAGEN ================= */
