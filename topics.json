@@ -31,5 +31,22 @@
   "path": "chu-de/vitamin-c-da.html",
   "parts": 15,
   "added": "2026-12-17"
+ },
+ {
+  "id": "mun",
+  "title": "Bên trong mỗi loại mụn có gì?",
+  "category": "Khoa học",
+  "emoji": "🔬",
+  "color": "#E11D48",
+  "summary": "Mặt cắt 3D của 8 loại mụn: vi nhân mụn, đầu trắng, đầu đen, sẩn viêm, mụn mủ, mụn bọc, mụn nang, mụn nấm. Xem từng hoạt chất đi tới đâu trong nốt mụn.",
+  "tags": [
+   "làn da",
+   "mụn",
+   "skincare",
+   "3D"
+  ],
+  "path": "chu-de/mun.html",
+  "parts": 8,
+  "added": "2026-12-25"
  }
 ]

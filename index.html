@@ -76,7 +76,8 @@ const wave = c => `<svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hi
   <circle r="4" fill="${c}"><animateMotion dur="7s" repeatCount="indefinite" path="M20 40 C 90 10, 200 70, 280 30"/></circle></svg>`;
 const ART = {
   'giac-ngu': `<img class="ti cover" src="/thumbs/giac-ngu.webp" alt="" loading="lazy">`,
-  'vitamin-c-da': `<div class="tbg" style="background:radial-gradient(120% 90% at 50% 20%,#FFF7ED,#FED7AA)"></div><img class="ti cover vc" src="/thumbs/vitamin-c-da.webp" alt="" loading="lazy">`};
+  'vitamin-c-da': `<div class="tbg" style="background:radial-gradient(120% 90% at 50% 20%,#FFF7ED,#FED7AA)"></div><img class="ti cover vc" src="/thumbs/vitamin-c-da.webp" alt="" loading="lazy">`,
+  'mun': `<div class="tbg" style="background:radial-gradient(120% 90% at 50% 20%,#FFF1F2,#FECDD3)"></div><img class="ti contain" src="/thumbs/mun.webp" alt="" loading="lazy">`};
 function render() {
   const cats = ['Tất cả', ...new Set(topics.map(t => t.category))];
   $('#chips').innerHTML = cats.map(c => `<button class="${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
