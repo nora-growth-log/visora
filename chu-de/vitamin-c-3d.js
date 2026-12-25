@@ -10,7 +10,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let seed = 11; const sr = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-const FONT = '"Be Vietnam Pro", system-ui, sans-serif';
+const FONT = '"Segoe UI","Noto Sans", system-ui, sans-serif';
 
 /* ================= renderer dùng chung ================= */
 let R = null, RW = 1, RH = 1;
@@ -101,16 +101,16 @@ const glowTex = (() => { let t; return () => t || (t = (() => { const c = mkCanv
 const glow = (color, size, op = .8) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex(), color, transparent: true, opacity: op, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
   const c = mkCanvas(128, 128), g = c.getContext('2d'); if (bg) { g.fillStyle = bg; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); }
-  g.fillStyle = color; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 70);
+  g.fillStyle = color; g.font = `600 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 70);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: canvasTex(c), transparent: true, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 
 /* nhãn có đường dẫn, vẽ trên canvas 2D sau khi render */
 function tag(x, v, p, text) { const a = v.proj(p); if (a.z <= 1) v._lg.push({a, text}); }
 function drawLabels(x, v) {
   const S = DPR, cw = v.w / S, fs = (cw < 300 ? 10.5 : cw < 480 ? 12 : 13) * S, pad = fs * .6, m = 6 * S, lh = fs * 1.35;
-  if (v._st && cw >= 340) { const L = v._st; x.font = `700 ${fs}px ${FONT}`; x.textBaseline = 'middle'; const tw = Math.max(...L.map(l => x.measureText(l).width)); const bh = L.length * lh + pad * 1.2;
+  if (v._st && cw >= 340) { const L = v._st; x.font = `600 ${fs}px ${FONT}`; x.textBaseline = 'middle'; const tw = Math.max(...L.map(l => x.measureText(l).width)); const bh = L.length * lh + pad * 1.2;
     x.fillStyle = 'rgba(255,255,255,.9)'; rr(x, m, m, tw + pad * 2, bh, 8 * S); x.fill();
-    L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 500 : 700} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + lh * .5 + k * lh); }); }
+    L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 400 : 600} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + lh * .5 + k * lh); }); }
   const pulse = 1 + .18 * Math.sin(performance.now() / 300);
   v._lg.forEach(l => { const on = v._act === l.text, r = (on ? 7 : 5.5) * S * (on ? 1 : pulse);
     x.fillStyle = on ? '#C2410C' : '#EA7A0C'; x.strokeStyle = '#fff'; x.lineWidth = 2 * S; x.beginPath(); x.arc(l.a.x, l.a.y, r, 0, 7); x.fill(); x.stroke(); });
@@ -593,7 +593,7 @@ new View('v-bottle', v => {
   const cap = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .45, 32), M('#1F1A14', {roughness: .35})); cap.position.y = 3.15; v.root.add(cap);
   const bulb = ball(.36, M('#2A221A', {roughness: .7})); bulb.scale.set(1, 1.35, 1); bulb.position.y = 3.65; v.root.add(bulb);
   const pip = new THREE.Mesh(new THREE.CylinderGeometry(.07, .05, 2.6, 16), glass); pip.position.y = 1.6; v.root.add(pip);
-  const lc = mkCanvas(512, 128), lg = lc.getContext('2d'); lg.fillStyle = '#FFFFFF'; lg.fillRect(0, 0, 512, 128); lg.fillStyle = '#7C2D12'; lg.font = `800 44px ${FONT}`; lg.textAlign = 'center'; lg.fillText('VITAMIN C 15%', 256, 62); lg.font = `500 24px ${FONT}`; lg.fillText('L-ascorbic acid · serum', 256, 100);
+  const lc = mkCanvas(512, 128), lg = lc.getContext('2d'); lg.fillStyle = '#FFFFFF'; lg.fillRect(0, 0, 512, 128); lg.fillStyle = '#7C2D12'; lg.font = `600 44px ${FONT}`; lg.textAlign = 'center'; lg.fillText('VITAMIN C 15%', 256, 62); lg.font = `500 24px ${FONT}`; lg.fillText('L-ascorbic acid · serum', 256, 100);
   const lt = canvasTex(lc); const lab = new THREE.Mesh(new THREE.CylinderGeometry(.915, .915, .7, 48, 1, true, -1.35, 2.7), new THREE.MeshStandardMaterial({map: lt, roughness: .6, transparent: true})); lab.position.y = 1.1; v.root.add(lab);
   v.setOx = val => { const c = oxColor(val); liqM.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace); liqM.emissive.copy(liqM.color); v.dirty = true; };
   v.update = (dt, t) => { v.root.rotation.y = t * .4; };

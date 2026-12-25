@@ -10,7 +10,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let seed = 11; const sr = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-const FONT = '"Be Vietnam Pro", system-ui, sans-serif';
+const FONT = '"Segoe UI","Noto Sans", system-ui, sans-serif';
 
 /* ================= renderer dùng chung ================= */
 let R = null, RW = 1, RH = 1;
@@ -101,16 +101,16 @@ const glowTex = (() => { let t; return () => t || (t = (() => { const c = mkCanv
 const glow = (color, size, op = .8) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex(), color, transparent: true, opacity: op, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 const textSprite = (txt, color = '#fff', size = .2, bg = null) => {
   const c = mkCanvas(128, 128), g = c.getContext('2d'); if (bg) { g.fillStyle = bg; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); }
-  g.fillStyle = color; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 70);
+  g.fillStyle = color; g.font = `600 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 70);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: canvasTex(c), transparent: true, depthWrite: false})); s.scale.set(size, size, 1); return s; };
 
 /* nhãn có đường dẫn, vẽ trên canvas 2D sau khi render */
 function tag(x, v, p, text) { const a = v.proj(p); if (a.z <= 1) v._lg.push({a, text}); }
 function drawLabels(x, v) {
   const S = DPR, cw = v.w / S, fs = (cw < 300 ? 10.5 : cw < 480 ? 12 : 13) * S, pad = fs * .6, m = 6 * S, lh = fs * 1.35;
-  if (v._st && cw >= 340) { const L = v._st; x.font = `700 ${fs}px ${FONT}`; x.textBaseline = 'middle'; const tw = Math.max(...L.map(l => x.measureText(l).width)); const bh = L.length * lh + pad * 1.2;
+  if (v._st && cw >= 340) { const L = v._st; x.font = `600 ${fs}px ${FONT}`; x.textBaseline = 'middle'; const tw = Math.max(...L.map(l => x.measureText(l).width)); const bh = L.length * lh + pad * 1.2;
     x.fillStyle = 'rgba(255,255,255,.9)'; rr(x, m, m, tw + pad * 2, bh, 8 * S); x.fill();
-    L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 500 : 700} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + lh * .5 + k * lh); }); }
+    L.forEach((l, k) => { x.fillStyle = k ? '#3F3A33' : '#7C2D12'; x.font = `${k ? 400 : 600} ${fs}px ${FONT}`; x.fillText(l, m + pad, m + pad * .6 + lh * .5 + k * lh); }); }
   const pulse = 1 + .18 * Math.sin(performance.now() / 300);
   v._lg.forEach(l => { const on = v._act === l.text, r = (on ? 7 : 5.5) * S * (on ? 1 : pulse);
     x.fillStyle = on ? '#C2410C' : '#EA7A0C'; x.strokeStyle = '#fff'; x.lineWidth = 2 * S; x.beginPath(); x.arc(l.a.x, l.a.y, r, 0, 7); x.fill(); x.stroke(); });
@@ -362,13 +362,14 @@ pick('white');
 /* ---------- atlas mặt cắt phẳng ---------- */
 function flat(cv, k) { const L = LS[k], C = cells(L), src = mkCanvas(W * PX, -BOT * PX), s = src.getContext('2d'), X = x => (x + HX) * PX, Y = y => -y * PX; s.drawImage(assets(L).cv, 0, 0);
   C.seb.forEach(([x, y, r]) => { const gr = s.createRadialGradient(X(x) - 5, Y(y) - 5, 1, X(x), Y(y), r * PX); gr.addColorStop(0, '#FFF6B8'); gr.addColorStop(1, '#FFC928'); s.fillStyle = gr; s.strokeStyle = '#E59A12'; s.lineWidth = 1.5; s.beginPath(); s.arc(X(x), Y(y), r * PX, 0, 7); s.fill(); s.stroke(); });
-  s.lineCap = 'round'; C.bac.forEach(([x, y, a]) => { s.strokeStyle = '#1D4ED8'; s.lineWidth = 7.5; s.beginPath(); s.moveTo(X(x) - Math.cos(a) * 6, Y(y) - Math.sin(a) * 6); s.lineTo(X(x) + Math.cos(a) * 6, Y(y) + Math.sin(a) * 6); s.stroke(); });
+  s.lineCap = 'round'; if (L.red > .3 && k !== 'cyst') [[-1.55, 1], [1.5, -1]].forEach(([x, q]) => { s.strokeStyle = '#E11D2E'; s.lineWidth = 17; s.beginPath(); s.moveTo(X(x - .5 * q), Y(-2.9)); s.bezierCurveTo(X(x - .1 * q), Y(-2.4), X(x), Y(-1.6), X(x + .1 * q), Y(-.78)); s.stroke(); });
+  C.bac.forEach(([x, y, a]) => { s.strokeStyle = '#1D4ED8'; s.lineWidth = 7.5; s.beginPath(); s.moveTo(X(x) - Math.cos(a) * 6, Y(y) - Math.sin(a) * 6); s.lineTo(X(x) + Math.cos(a) * 6, Y(y) + Math.sin(a) * 6); s.stroke(); });
   C.yeast.forEach(([x, y, r, a, b]) => { s.fillStyle = '#0D9488'; s.strokeStyle = '#fff'; s.lineWidth = 1.5; [[0, 1]].concat(b ? [[1.25, .6]] : []).forEach(([d, q]) => { s.beginPath(); s.arc(X(x) + Math.cos(a) * r * PX * d, Y(y) + Math.sin(a) * r * PX * d, r * PX * q, 0, 7); s.fill(); s.stroke(); }); });
   C.neu.forEach(([x, y, r, a]) => { s.fillStyle = '#FFFFFF'; s.strokeStyle = '#A78BDA'; s.lineWidth = 1.6; s.beginPath(); s.arc(X(x), Y(y), r * PX, 0, 7); s.fill(); s.stroke(); s.fillStyle = '#6D28D9'; for (let j = 0; j < 3; j++) { s.beginPath(); s.arc(X(x) + Math.cos(a + j * 2.1) * r * PX * .42, Y(y) + Math.sin(a + j * 2.1) * r * PX * .42, r * PX * .33, 0, 7); s.fill(); } });
   const x0 = X(-1.9), cw = 3.8 * PX, top = .5 * PX, dh = 3.2 * PX; cv.width = cw; cv.height = top + dh; const g = cv.getContext('2d');
   for (let px = 0; px < cw; px += 2) { const h = hump(L, (px + x0) / PX - HX) * PX; g.drawImage(src, x0 + px, 0, 2, WD * PX, px, top - h, 2, WD * PX + h + 1); g.drawImage(src, x0 + px, WD * PX, 2, dh - WD * PX, px, top + WD * PX, 2, dh - WD * PX); }
   if (L.dark) { g.fillStyle = '#22140B'; g.beginPath(); g.ellipse(cw / 2, top - hump(L, 0) * PX + 4, .42 * PX, .1 * PX, 0, Math.PI, 0); g.fill(); }
-  const S = cw / 380; TAGS[k].filter(t => Math.abs(t[0]) < 1.85 && t[1] > -2.6).slice(0, 5).forEach(([x, y], i) => { const px = cw / 2 + x * PX, py = top - (y > 0 ? y : wy(L, x, y)) * PX; g.fillStyle = '#EA7A0C'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * S; g.beginPath(); g.arc(px, py, 11 * S, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = `800 ${13 * S}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(i + 1, px, py + 1); }); }
+  const S = cw / 380; TAGS[k].filter(t => Math.abs(t[0]) < 1.85 && t[1] > -2.6).slice(0, 5).forEach(([x, y], i) => { const px = cw / 2 + x * PX, py = top - (y > 0 ? y : wy(L, x, y)) * PX; g.fillStyle = '#EA7A0C'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * S; g.beginPath(); g.arc(px, py, 11 * S, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = `600 ${13 * S}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(i + 1, px, py + 1); }); }
 $('#atlas').innerHTML = MU.slice(1).map(m => `<article class="card at1"><canvas data-k="${m.k}" width="380" height="370" role="img" aria-label="Mặt cắt ${m.n}"></canvas><p class="gg">${m.g}</p><h3>${m.n}</h3><ol>${TAGS[m.k].filter(t => Math.abs(t[0]) < 1.85 && t[1] > -2.6).slice(0, 5).map(t => `<li>${t[2]}</li>`).join('')}</ol><p class="use"><b>${m.k === 'nodule' || m.k === 'cyst' ? 'Cần bác sĩ:' : 'Dùng chính:'}</b> ${m.act.filter(a => a[1] === (m.k === 'nodule' || m.k === 'cyst' ? 'rx' : 'main')).map(a => `<span><i style="background:${AC[a[0]].c}"></i>${AC[a[0]].n}</span>`).join('')}</p><button class="btn" data-go="${m.k}">Soi 3D và hoạt chất</button></article>`).join('');
 const aio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { aio.unobserve(e.target); flat(e.target, e.target.dataset.k); } }), {rootMargin: '300px'}); $$('#atlas canvas').forEach(c => aio.observe(c));
 $('#atlas').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { pick(b.dataset.go); $('#soi').scrollIntoView(); } };

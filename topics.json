@@ -34,7 +34,7 @@
  },
  {
   "id": "mun",
-  "title": "Giải phẫu mụn trứng cá và đích tác động của hoạt chất",
+  "title": "Mụn trứng cá",
   "category": "Khoa học",
   "emoji": "🔬",
   "color": "#E11D48",
@@ -47,6 +47,23 @@
   ],
   "path": "chu-de/mun.html",
   "parts": 8,
+  "added": "2026-12-25"
+ },
+ {
+  "id": "tong-hop-mun",
+  "title": "Tổng hợp các loại mụn",
+  "category": "Khoa học",
+  "emoji": "🔬",
+  "color": "#9333EA",
+  "summary": "Phân loại 14 loại tổn thương hay gọi là mụn theo mô học: mụn trứng cá, viêm nang lông, trứng cá đỏ, hạt kê, hạt cơm… Mặt cắt 3D và bảng phân biệt.",
+  "tags": [
+   "làn da",
+   "mụn",
+   "mô học",
+   "3D"
+  ],
+  "path": "chu-de/tong-hop-mun.html",
+  "parts": 6,
   "added": "2026-12-25"
  }
 ]

@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg">
 <meta name="theme-color" content="#0B1120">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
 --bg:#F8FAFC;--card:#FFFFFF;--line:#DCE3EE;--soft:#EEF3FB;--acc:#2563EB;--pri:#172554;--head:#0B1120;--ink:#334155;--mute:#64748B;
@@ -15,7 +15,7 @@
 --w:#F59E0B;--n1:#A5B4FC;--n2:#6366F1;--n3:#312E81;--rem:#EC4899;--teal:#14B8A6;--green:#22C55E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI","Noto Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{color:var(--head);margin:0;line-height:1.2;text-wrap:balance}
 h2{font-size:clamp(24px,4.2vw,34px);letter-spacing:-.015em}
 h3{font-size:18px}
@@ -34,7 +34,7 @@ a{color:var(--acc)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:radial-gradient(1200px 600px at 70% 10%,#1E2A55 0%,var(--night) 60%);color:#E2E8F0;overflow:hidden;padding:56px 0 40px}
-.hero h1{color:#fff;font-size:clamp(34px,6.5vw,60px);letter-spacing:-.025em;font-weight:800}
+.hero h1{color:#fff;font-size:clamp(34px,6.5vw,60px);letter-spacing:-.025em;font-weight:600}
 .hero .lead{font-size:clamp(16px,2.2vw,19px);color:#CBD5E1;max-width:560px}
 .hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
 @media(max-width:760px){.hero .grid{grid-template-columns:1fr}}
@@ -56,7 +56,7 @@ a{color:var(--acc)}
 section.s{padding:64px 0;border-bottom:1px solid var(--line)}
 section.dark{background:var(--night);color:#CBD5E1;border-bottom:none}
 section.dark h2,section.dark h3,section.dark b{color:#fff}
-.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;font-size:15px;margin-bottom:12px}
 section.dark .num{background:var(--acc)}
 .intro{max-width:720px;font-size:17px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
@@ -89,8 +89,8 @@ section.dark .note{background:#111A2E}
 /* hypnogram */
 .hyp{background:var(--night);border-radius:20px;padding:18px 16px 12px;color:#CBD5E1}
 .hyp .now{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:8px}
-.hyp .clock{font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-.hyp .st{font-weight:700}
+.hyp .clock{font-size:28px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.hyp .st{font-weight:600}
 .hyp svg{touch-action:none;cursor:ew-resize}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -125,6 +125,8 @@ section.dark .note{background:#111A2E}
 .src li{margin:4px 0}
 footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* chữ đậm */
+h1,h2,h3,h4,b,strong,th{font-weight:600}
 </style>
 </head>
 <body>
@@ -180,7 +182,7 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
         <circle r="4" fill="#F9A8D4"><animateMotion dur="4s" begin="1s" repeatCount="indefinite" path="M120 70 C 100 100, 60 100, 40 60"/></circle>
       </g>
       <circle cx="140" cy="200" r="4" fill="#C7D2FE" opacity=".7"/><circle cx="152" cy="185" r="6" fill="#C7D2FE" opacity=".7"/>
-      <g font-weight="800" fill="#C7D2FE" font-family="Be Vietnam Pro">
+      <g font-weight="600" fill="#C7D2FE" font-family="'Segoe UI','Noto Sans',sans-serif">
         <text class="zz" x="120" y="190" font-size="18">z</text><text class="zz" x="126" y="186" font-size="24">z</text><text class="zz" x="132" y="182" font-size="30">Z</text>
       </g>
     </svg>
@@ -288,14 +290,14 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
         <g class="seesaw" id="seesaw">
           <rect x="70" y="160" width="460" height="14" rx="7" fill="#64748B"/>
           <g id="sWake"><rect x="70" y="80" width="160" height="80" rx="16" fill="#F59E0B"/>
-            <text x="150" y="112" text-anchor="middle" fill="#0B1120" font-weight="800" font-size="18">HỆ THỨC TỈNH</text>
+            <text x="150" y="112" text-anchor="middle" fill="#0B1120" font-weight="600" font-size="18">HỆ THỨC TỈNH</text>
             <text x="150" y="136" text-anchor="middle" fill="#0B1120" font-size="12">noradrenaline · histamine</text><text x="150" y="152" text-anchor="middle" fill="#0B1120" font-size="12">serotonin · acetylcholine</text></g>
           <g><rect x="370" y="80" width="160" height="80" rx="16" fill="#6366F1"/>
-            <text x="450" y="114" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">VLPO</text>
+            <text x="450" y="114" text-anchor="middle" fill="#fff" font-weight="600" font-size="18">VLPO</text>
             <text x="450" y="138" text-anchor="middle" fill="#E0E7FF" font-size="13">GABA · galanin</text></g>
-          <circle cx="300" cy="167" r="12" fill="#14B8A6"/><text x="300" y="150" text-anchor="middle" fill="#5EEAD4" font-size="13" font-weight="700">orexin</text>
+          <circle cx="300" cy="167" r="12" fill="#14B8A6"/><text x="300" y="150" text-anchor="middle" fill="#5EEAD4" font-size="13" font-weight="600">orexin</text>
         </g>
-        <text id="sLabel" x="300" y="40" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">☀️ THỨC</text>
+        <text id="sLabel" x="300" y="40" text-anchor="middle" fill="#fff" font-size="26" font-weight="600">☀️ THỨC</text>
       </svg>
       <p class="cap" style="text-align:center">Bập bênh tự đổi bên sau vài giây. Áp lực adenosine và tín hiệu đồng hồ sinh học là “sức nặng” đẩy nó nghiêng.</p>
     </div>
@@ -315,7 +317,7 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
         <rect x="10" y="20" width="210" height="290" rx="20" id="skyBox" fill="#BFDBFE"/>
         <g id="sun"><circle cx="115" cy="95" r="34" fill="#FBBF24"/><g stroke="#FBBF24" stroke-width="5" stroke-linecap="round"><path d="M115 40v-12M115 150v12M60 95H48M170 95h12M76 56l-8-8M154 134l8 8M154 56l8-8M76 134l-8 8"/></g></g>
         <g id="moon" opacity="0"><circle cx="115" cy="95" r="30" fill="#FDE68A"/><circle cx="128" cy="86" r="26" fill="#1E2A55"/></g>
-        <text x="115" y="230" text-anchor="middle" font-weight="800" font-size="22" id="dayTxt" fill="#0B1120">Ban ngày</text>
+        <text x="115" y="230" text-anchor="middle" font-weight="600" font-size="22" id="dayTxt" fill="#0B1120">Ban ngày</text>
         <text x="115" y="258" text-anchor="middle" font-size="14" id="dayTxt2" fill="#334155">ánh sáng xanh mạnh</text>
         <!-- head profile -->
         <path d="M300 300 C 290 220, 280 160, 320 100 C 360 40, 520 30, 600 80 C 660 120, 680 200, 640 260 L 640 300 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
@@ -323,14 +325,14 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
         <path d="M400 120 C 440 80, 560 80, 600 130 C 620 170, 600 210, 560 215 C 520 230, 440 220, 420 200 C 390 180, 385 145, 400 120Z" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="2"/>
         <path id="ray" d="M220 140 L 318 168" stroke="#FBBF24" stroke-width="4" class="flow-dash"/>
         <path d="M336 172 C 380 190, 420 196, 455 196" stroke="#2563EB" stroke-width="4" fill="none" class="flow-dash"/>
-        <circle cx="462" cy="196" r="11" fill="#2563EB"/><text x="462" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">SCN</text><text x="462" y="256" text-anchor="middle" font-size="12" fill="#475569">đồng hồ chủ</text>
+        <circle cx="462" cy="196" r="11" fill="#2563EB"/><text x="462" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#1E3A8A">SCN</text><text x="462" y="256" text-anchor="middle" font-size="12" fill="#475569">đồng hồ chủ</text>
         <path d="M473 192 C 510 175, 530 160, 548 158" stroke="#6366F1" stroke-width="4" fill="none" class="flow-dash"/>
-        <circle cx="556" cy="157" r="10" fill="#6366F1"/><text x="560" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#312E81">tuyến tùng</text>
+        <circle cx="556" cy="157" r="10" fill="#6366F1"/><text x="560" y="135" text-anchor="middle" font-size="14" font-weight="600" fill="#312E81">tuyến tùng</text>
         <g id="melaG"></g>
         <text x="330" y="205" text-anchor="middle" font-size="12" fill="#475569">võng mạc</text>
         <!-- melatonin gauge -->
         <rect x="720" y="40" width="210" height="270" rx="20" fill="#fff" stroke="#DCE3EE"/>
-        <text x="825" y="74" text-anchor="middle" font-weight="800" font-size="17" fill="#0B1120">Melatonin</text>
+        <text x="825" y="74" text-anchor="middle" font-weight="600" font-size="17" fill="#0B1120">Melatonin</text>
         <rect x="800" y="90" width="50" height="190" rx="12" fill="#EEF3FB"/>
         <rect x="800" y="280" width="50" height="0" rx="12" fill="#818CF8" id="melaLevel"/>
         <text x="825" y="300" text-anchor="middle" font-size="13" fill="#64748B" id="melaTxt">thấp</text>
@@ -361,19 +363,19 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
           <path d="M240 200 C 250 240, 255 280, 250 310 L 275 310 C 280 270, 280 235, 265 205Z" fill="#26335E"/>
           <!-- prefrontal dim -->
           <ellipse cx="85" cy="120" rx="40" ry="45" fill="#64748B" opacity=".25"/>
-          <text x="85" y="124" text-anchor="middle" font-size="12" fill="#94A3B8" font-weight="700">vỏ trước trán</text>
+          <text x="85" y="124" text-anchor="middle" font-size="12" fill="#94A3B8" font-weight="600">vỏ trước trán</text>
           <!-- visual cortex lit -->
           <ellipse cx="345" cy="130" rx="30" ry="40" fill="#F472B6" class="glow"/>
-          <text x="345" y="134" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">thị giác</text>
+          <text x="345" y="134" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">thị giác</text>
           <!-- thalamus -->
           <ellipse cx="215" cy="135" rx="26" ry="18" fill="#FBBF24" class="glow" style="animation-delay:.6s"/>
-          <text x="215" y="139" text-anchor="middle" font-size="12" fill="#0B1120" font-weight="700">đồi thị</text>
+          <text x="215" y="139" text-anchor="middle" font-size="12" fill="#0B1120" font-weight="600">đồi thị</text>
           <!-- amygdala -->
           <circle cx="175" cy="185" r="14" fill="#EC4899" class="glow" style="animation-delay:1.2s"/>
-          <text x="140" y="215" text-anchor="middle" font-size="12" fill="#F9A8D4" font-weight="700">hạch hạnh nhân</text>
+          <text x="140" y="215" text-anchor="middle" font-size="12" fill="#F9A8D4" font-weight="600">hạch hạnh nhân</text>
           <!-- pons -->
           <circle cx="258" cy="240" r="12" fill="#14B8A6"/>
-          <text x="300" y="275" font-size="12" fill="#5EEAD4" font-weight="700">cầu não</text>
+          <text x="300" y="275" font-size="12" fill="#5EEAD4" font-weight="600">cầu não</text>
           <!-- signals -->
           <circle r="5" fill="#FDE68A"><animateMotion dur="1.6s" repeatCount="indefinite" path="M215 135 C 260 120, 300 120, 340 130"/></circle>
           <circle r="5" fill="#FDE68A"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" path="M215 135 C 180 100, 150 80, 120 90"/></circle>
@@ -390,7 +392,7 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
           <g><circle cx="50" cy="93" r="2.6" fill="#7C4A2E"><animate attributeName="cx" values="46;56;48;55;46" dur=".9s" repeatCount="indefinite"/></circle></g>
           <!-- lock -->
           <g transform="translate(250 30)"><rect x="0" y="16" width="34" height="28" rx="6" fill="#14B8A6"/><path d="M7 16 v-6 a10 10 0 0 1 20 0 v6" stroke="#14B8A6" stroke-width="5" fill="none"/></g>
-          <text x="300" y="58" font-size="14" fill="#5EEAD4" font-weight="700">cơ bắp bị khóa</text>
+          <text x="300" y="58" font-size="14" fill="#5EEAD4" font-weight="600">cơ bắp bị khóa</text>
           <!-- dream bubble -->
           <g transform="translate(110 -90)">
             <ellipse cx="120" cy="60" rx="130" ry="62" fill="#312E81" opacity=".9"/>
@@ -399,7 +401,7 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
             <rect x="110" y="40" width="30" height="30" rx="6" fill="#FBBF24"><animateTransform attributeName="transform" type="rotate" values="0 125 55;360 125 55" dur="6s" repeatCount="indefinite"/></rect>
             <path d="M170 80 l20 -40 l20 40z" fill="#5EEAD4"><animateTransform attributeName="transform" type="translate" values="0 0;-10 8;0 0" dur="2.4s" repeatCount="indefinite"/></path></g>
           </g>
-          <text x="56" y="160" text-anchor="middle" font-size="13" fill="#F9A8D4" font-weight="700">mắt đảo nhanh</text>
+          <text x="56" y="160" text-anchor="middle" font-size="13" fill="#F9A8D4" font-weight="600">mắt đảo nhanh</text>
         </g>
       </svg></div><p class="swipe">↔ Vuốt ngang để xem toàn bộ hình</p>
     </div>
@@ -455,10 +457,10 @@ footer{padding:28px 0 60px;font-size:14px;color:var(--mute)}
           <rect width="9" height="9" rx="2"><animateMotion dur="4s" begin="1s" repeatCount="indefinite" path="M360 230 C 420 250, 520 270, 600 290"/><animate attributeName="opacity" values="1;1;0" dur="4s" begin="1s" repeatCount="indefinite"/></rect>
           <rect width="9" height="9" rx="2"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" path="M620 230 C 700 250, 800 270, 900 290"/><animate attributeName="opacity" values="1;1;0" dur="4s" begin="2.5s" repeatCount="indefinite"/></rect>
         </g>
-        <text x="30" y="30" font-size="14" font-weight="700" fill="#312E81">mô não</text>
-        <text x="40" y="154" font-size="14" font-weight="700" fill="#fff">mạch máu (co giãn theo nhịp noradrenaline)</text>
-        <text x="740" y="100" font-size="13" font-weight="700" fill="#0369A1">dịch não tủy</text>
-        <text x="740" y="296" font-size="13" font-weight="700" fill="#A16207">chất thải bị cuốn đi</text>
+        <text x="30" y="30" font-size="14" font-weight="600" fill="#312E81">mô não</text>
+        <text x="40" y="154" font-size="14" font-weight="600" fill="#fff">mạch máu (co giãn theo nhịp noradrenaline)</text>
+        <text x="740" y="100" font-size="13" font-weight="600" fill="#0369A1">dịch não tủy</text>
+        <text x="740" y="296" font-size="13" font-weight="600" fill="#A16207">chất thải bị cuốn đi</text>
       </svg></div><p class="swipe">↔ Vuốt ngang để xem toàn bộ hình</p>
     </div>
     <div class="note fig reveal warn"><b>Khoa học đang tranh luận.</b> Năm 2024, một nhóm ở Imperial College London đo bằng phương pháp khác và thấy việc dọn dẹp ở não chuột lại <b>giảm</b> khi ngủ và khi gây mê. Nhóm ủng hộ glymphatic phản biện về phương pháp đo. Hiện chưa có kết luận chung, và phần lớn bằng chứng vẫn đến từ chuột.</div>
@@ -541,7 +543,7 @@ const LV = {W:0, REM:1, N1:2, N2:3, N3:4};
 const seq = [[0,'W'],[6,'N1'],[12,'N2'],[28,'N3'],[70,'N2'],[80,'REM'],[90,'N2'],[118,'N3'],[155,'N2'],[172,'REM'],[192,'N2'],[222,'N3'],[240,'N2'],[262,'REM'],[290,'N1'],[294,'N2'],[338,'REM'],[368,'W'],[371,'N2'],[408,'REM'],[452,'N1'],[458,'N2'],[468,'W'],[480,'W']];
 const H = $('#hyp'), X0 = 70, X1 = 940, Y0 = 30, DY = 50, T = 480;
 const xs = m => X0 + (X1 - X0) * m / T, ys = s => Y0 + LV[s] * DY;
-['W','REM','N1','N2','N3'].forEach(s => { el('line', {x1:X0, x2:X1, y1:ys(s), y2:ys(s), stroke:'#24324d', 'stroke-dasharray':'3 6'}, H); const t = el('text', {x:X0 - 10, y:ys(s) + 5, 'text-anchor':'end', fill:C[s], 'font-size':14, 'font-weight':700}, H); t.textContent = s === 'W' ? 'Thức' : s; });
+['W','REM','N1','N2','N3'].forEach(s => { el('line', {x1:X0, x2:X1, y1:ys(s), y2:ys(s), stroke:'#24324d', 'stroke-dasharray':'3 6'}, H); const t = el('text', {x:X0 - 10, y:ys(s) + 5, 'text-anchor':'end', fill:C[s], 'font-size':14, 'font-weight':600}, H); t.textContent = s === 'W' ? 'Thức' : s; });
 for (let h = 0; h <= 8; h++) { const t = el('text', {x:xs(h * 60), y:290, 'text-anchor':'middle', fill:'#64748B', 'font-size':13}, H); t.textContent = String((23 + h) % 24).padStart(2, '0') + ':00'; }
 // cycle bands
 [[0,90],[90,182],[182,272],[272,368],[368,480]].forEach(([a,b],i) => { const t = el('text', {x:(xs(a)+xs(b))/2, y:20, 'text-anchor':'middle', fill:'#475569', 'font-size':12}, H); t.textContent = 'Chu kỳ ' + (i + 1); el('line', {x1:xs(b), x2:xs(b), y1:26, y2:260, stroke:'#1E293B'}, H); });
@@ -602,11 +604,11 @@ let eegT = 0; const WIN = 6;
 const drawEEG = () => { const W = cv.width, Hh = cv.height; cx.clearRect(0, 0, W, Hh);
   const rows = [['EEG · sóng não', 'eeg', '#A5B4FC', 40], ['EOG · mắt', 'eog', '#5EEAD4', 26], ['EMG · cơ', 'emg', '#FCA5A5', 26]];
   rows.forEach(([lab, k, col, amp], r) => { const y0 = 45 + r * 78; cx.strokeStyle = '#1E293B'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(130, y0); cx.lineTo(W, y0); cx.stroke();
-    cx.fillStyle = col; cx.font = '600 15px "Be Vietnam Pro", sans-serif'; cx.fillText(lab, 6, y0 + 5);
+    cx.fillStyle = col; cx.font = '600 15px "Segoe UI","Noto Sans", sans-serif'; cx.fillText(lab, 6, y0 + 5);
     cx.strokeStyle = col; cx.lineWidth = 2; cx.beginPath();
     for (let x = 130; x <= W; x += 2) { const t = eegT - WIN + (x - 130) / (W - 130) * WIN; const v = sig[eegS][k](t); const y = y0 - Math.max(-1.6, Math.min(1.6, v)) * amp; x === 130 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
     cx.stroke(); });
-  cx.fillStyle = '#475569'; cx.font = '13px "Be Vietnam Pro", sans-serif'; cx.fillText('1 giây', W - 60, 232); cx.fillRect(W - 60 - 0, 236, (W - 130) / WIN, 2); };
+  cx.fillStyle = '#475569'; cx.font = '13px "Segoe UI","Noto Sans", sans-serif'; cx.fillText('1 giây', W - 60, 232); cx.fillRect(W - 60 - 0, 236, (W - 130) / WIN, 2); };
 
 /* ---------- two-process ---------- */
 const P = $('#proc'), PX0 = 50, PX1 = 930, PY0 = 30, PY1 = 260, HRS = 48;
@@ -617,7 +619,7 @@ for (let i = 0; i <= HRS * 10; i++) { const h = i / 10; Sv.push(s); if (asleep(h
 const Cv = h => .55 + .22 * Math.sin(2 * Math.PI * ((h + 7) - 10) / 24); // peak near 16-22h
 for (let d = 0; d < 2; d++) el('rect', {x:pxs(16 + d * 24), y:PY0 - 10, width:pxs(24) - pxs(16), height:PY1 - PY0 + 10, fill:'#EEF2FF'}, P);
 for (let h = 0; h <= HRS; h += 6) { const t = el('text', {x:pxs(h), y:PY1 + 24, 'text-anchor':'middle', fill:'#64748B', 'font-size':13}, P); t.textContent = String((h + 7) % 24).padStart(2, '0') + ':00'; }
-[[pxs(19.5), 'ngủ'], [pxs(43.5), 'ngủ']].forEach(([x, t]) => { const e = el('text', {x, y:PY0 + 10, 'text-anchor':'middle', fill:'#6366F1', 'font-size':13, 'font-weight':700}, P); e.textContent = '🌙 ' + t; });
+[[pxs(19.5), 'ngủ'], [pxs(43.5), 'ngủ']].forEach(([x, t]) => { const e = el('text', {x, y:PY0 + 10, 'text-anchor':'middle', fill:'#6366F1', 'font-size':13, 'font-weight':600}, P); e.textContent = '🌙 ' + t; });
 let sp = '', cp = '';
 Sv.forEach((v, i) => { const h = i / 10; sp += (i ? 'L' : 'M') + pxs(h).toFixed(1) + ' ' + pys(v).toFixed(1); cp += (i ? 'L' : 'M') + pxs(h).toFixed(1) + ' ' + pys(Cv(h)).toFixed(1); });
 const gap = el('path', {fill:'#6366F1', opacity:.13}, P);
@@ -637,14 +639,14 @@ const setP = h => { const i = Math.min(Sv.length - 1, Math.round(h * 10)); const
 /* ---------- caffeine ---------- */
 const SY = $('#syn');
 el('rect', {x:0, y:200, width:960, height:100, rx:16, fill:'#E0E7FF'}, SY);
-const tx = el('text', {x:20, y:285, fill:'#3730A3', 'font-size':14, 'font-weight':700}, SY); tx.textContent = 'tế bào thần kinh vùng thức tỉnh';
+const tx = el('text', {x:20, y:285, fill:'#3730A3', 'font-size':14, 'font-weight':600}, SY); tx.textContent = 'tế bào thần kinh vùng thức tỉnh';
 const recX = [120, 260, 400, 540, 680, 820], recs = [];
 recX.forEach(x => { const g = el('g', {}, SY); el('rect', {x:x - 18, y:170, width:36, height:44, rx:6, fill:'#818CF8'}, g); recs.push(el('path', {d:`M${x - 16} 172 l16 -18 l16 18 Z`, fill:'#C7D2FE', class:'rec'}, g)); });
 const adn = [], caf = [];
 for (let i = 0; i < 9; i++) { const c = el('circle', {r:13, fill:'#3B82F6', class:'mol'}, SY); adn.push(c); }
-for (let i = 0; i < 6; i++) { const g = el('g', {class:'mol', opacity:0}, SY); el('polygon', {points:'0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5', fill:'#92400E'}, g); const t = el('text', {y:5, 'text-anchor':'middle', fill:'#fff', 'font-size':12, 'font-weight':800}, g); t.textContent = 'C'; caf.push(g); }
-const lA = el('text', {x:20, y:30, fill:'#1D4ED8', 'font-size':14, 'font-weight':700}, SY); lA.textContent = '● adenosine';
-const lB = el('text', {x:140, y:30, fill:'#92400E', 'font-size':14, 'font-weight':700}, SY); lB.textContent = '⬢ caffeine';
+for (let i = 0; i < 6; i++) { const g = el('g', {class:'mol', opacity:0}, SY); el('polygon', {points:'0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5', fill:'#92400E'}, g); const t = el('text', {y:5, 'text-anchor':'middle', fill:'#fff', 'font-size':12, 'font-weight':600}, g); t.textContent = 'C'; caf.push(g); }
+const lA = el('text', {x:20, y:30, fill:'#1D4ED8', 'font-size':14, 'font-weight':600}, SY); lA.textContent = '● adenosine';
+const lB = el('text', {x:140, y:30, fill:'#92400E', 'font-size':14, 'font-weight':600}, SY); lB.textContent = '⬢ caffeine';
 let coffee = false;
 const place = () => {
   adn.forEach((c, i) => { let x, y; if (!coffee && i < 6) { x = recX[i]; y = 150; } else { x = 80 + ((i * 137) % 800); y = 60 + ((i * 53) % 70); } c.style.transform = `translate(${x}px,${y}px)`; });
@@ -679,10 +681,10 @@ const mv = $('#mem'), mx = mv.getContext('2d'); let mt = 0;
 const drawMem = () => { const W = mv.width, Hh = mv.height; mx.clearRect(0, 0, W, Hh);
   const so = t => Math.sin(2 * Math.PI * .5 * t); // slowed for viewing
   const lanes = [[70, '#818CF8', 'Vỏ não', t => so(t) * 40], [160, '#FBBF24', 'Đồi thị', t => { const u = Math.max(0, so(t - .15)); return u * u * Math.sin(2 * Math.PI * 6.5 * t) * 32; }], [250, '#F472B6', 'Hồi hải mã', t => { const u = Math.max(0, so(t - .2)); const e = Math.max(0, Math.sin(2 * Math.PI * 6.5 * t)); return u * u * e * e * Math.sin(2 * Math.PI * 45 * t) * 26 + 2 * noise(t); }]];
-  lanes.forEach(([y0, col, lab, f]) => { mx.fillStyle = col; mx.font = '600 15px "Be Vietnam Pro", sans-serif'; mx.fillText(lab, 6, y0 + 5);
+  lanes.forEach(([y0, col, lab, f]) => { mx.fillStyle = col; mx.font = '600 15px "Segoe UI","Noto Sans", sans-serif'; mx.fillText(lab, 6, y0 + 5);
     mx.strokeStyle = col; mx.lineWidth = 2; mx.beginPath(); for (let x = 110; x <= W; x += 1.5) { const t = mt - 4 + (x - 110) / (W - 110) * 4; const y = y0 - f(t); x === 110 ? mx.moveTo(x, y) : mx.lineTo(x, y); } mx.stroke(); });
   // highlight up-states
-  for (let k = Math.floor((mt - 4) * .5) - 1; k <= Math.ceil(mt * .5) + 1; k++) { const tc = k * 2 + .5; const x = 110 + (tc - (mt - 4)) / 4 * (W - 110); if (x < 110 || x > W) continue; mx.fillStyle = 'rgba(253,230,138,.07)'; mx.fillRect(x - 70, 20, 140, 270); mx.fillStyle = '#FDE68A'; mx.font = '12px "Be Vietnam Pro", sans-serif'; mx.fillText('đỉnh sóng chậm → truyền ký ức', x - 80, 292); } };
+  for (let k = Math.floor((mt - 4) * .5) - 1; k <= Math.ceil(mt * .5) + 1; k++) { const tc = k * 2 + .5; const x = 110 + (tc - (mt - 4)) / 4 * (W - 110); if (x < 110 || x > W) continue; mx.fillStyle = 'rgba(253,230,138,.07)'; mx.fillRect(x - 70, 20, 140, 270); mx.fillStyle = '#FDE68A'; mx.font = '12px "Segoe UI","Noto Sans", sans-serif'; mx.fillText('đỉnh sóng chậm → truyền ký ức', x - 80, 292); } };
 
 /* ---------- main loop ---------- */
 let last = performance.now(); let started = false;

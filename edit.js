@@ -12,7 +12,7 @@ const isHome = file === 'index.html';
 
 const css = `
 #vz-fab{position:fixed;right:18px;bottom:18px;z-index:9999;width:52px;height:52px;border-radius:50%;border:none;background:#1C1206;color:#fff;font-size:22px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
-#vz-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:calc(100vw - 24px);background:#1C1206;color:#F3E8D8;padding:8px 10px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.4 "Be Vietnam Pro",system-ui,sans-serif}
+#vz-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:calc(100vw - 24px);background:#1C1206;color:#F3E8D8;padding:8px 10px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.4 "Segoe UI","Noto Sans",system-ui,sans-serif}
 #vz-bar button{min-height:38px;border:1px solid #4A361C;background:#2A1D0E;color:#F3E8D8;border-radius:10px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer}
 #vz-bar button.pri{background:#EA7A0C;border-color:#EA7A0C;color:#fff}
 #vz-bar .msg{padding:0 6px;max-width:320px}
@@ -20,7 +20,7 @@ body.vz-on .reveal{opacity:1!important;transform:none!important}
 body.vz-on [data-vz]{outline:2px dashed rgba(234,122,12,.55);outline-offset:3px;border-radius:4px;cursor:text}
 body.vz-on [data-vz]:focus{outline:2px solid #EA7A0C;background:rgba(234,122,12,.06)}
 body.vz-on [data-vz].vz-dirty{outline-color:#16A34A}
-#vz-dlg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+#vz-dlg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;font:15px/1.6 "Segoe UI","Noto Sans",system-ui,sans-serif}
 #vz-dlg .box{background:#fff;color:#3F3A33;border-radius:18px;padding:22px;max-width:460px;width:100%}
 #vz-dlg h3{margin:0 0 8px;color:#1C1206}
 #vz-dlg ol{padding-left:20px;margin:8px 0}
